@@ -1,0 +1,16 @@
+{
+  "n": 30,
+  "correct": {
+    "identity": 17,
+    "seed_lookup": 17,
+    "resource": 19,
+    "direct": 18
+  },
+  "rules": [
+    [
+      "fh",
+      "f"
+    ]
+  ],
+  "model": "qwen2.5:7b"
+}

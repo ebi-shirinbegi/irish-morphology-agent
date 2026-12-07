@@ -247,6 +247,6 @@ Keep credentials out of version control. Decide which datasets and run artifacts
 
 ## Current decisions and next action
 
-Confirmed: Topic 1; Irish; team members Mohammad Ebrahim SHARIFI, Yawen ZHANG, and Muhammad Ibrar Ul HASSAN; deadline 31 December 2026; free-first budget; limited existing OpenAI credit; local development on the M4/24 GB MacBook selected, with local notebooks and optional Colab experiments. The source review and cleanup are complete. No model calls, dataset downloads, or project implementation have been performed.
+Confirmed: Topic 1; Irish; team members Mohammad Ebrahim SHARIFI, Yawen ZHANG, and Muhammad Ibrar Ul HASSAN; deadline 31 December 2026; free-first budget; limited existing OpenAI credit; local development on the M4/24 GB MacBook selected, with local notebooks and optional Colab experiments. The source review and cleanup are complete. The first local Qwen pilot is complete. See [pilot results](../examples/pilot/README.md).
 
 Next work: prepare the shared repository and a local Python/notebook setup that remains Colab-compatible, audit a pinned UD Irish IDT release, and run a small quantized Qwen3-8B feasibility pilot on the MacBook. Establish the data boundaries and baseline before implementing the full agent. Confirm supporting assignments and the small maximum spend before billable experiments.
