@@ -1,0 +1,50 @@
+{
+  "agent_vs_seed_lookup_dev_full": {
+    "acc_a": 0.5576,
+    "acc_b": 0.7848,
+    "delta": 0.2273,
+    "delta_ci_95": [
+      0.2063,
+      0.2485
+    ],
+    "p_value_bootstrap": 0.0,
+    "b_fixes_a": 657,
+    "b_breaks_a": 57
+  },
+  "agent_vs_naive_prefix_miner_dev_full": {
+    "acc_a": 0.6814,
+    "acc_b": 0.7848,
+    "delta": 0.1034,
+    "delta_ci_95": [
+      0.0888,
+      0.1178
+    ],
+    "p_value_bootstrap": 0.0,
+    "b_fixes_a": 320,
+    "b_breaks_a": 47
+  },
+  "agent_vs_conditioned_prefix_miner_dev_full": {
+    "acc_a": 0.7174,
+    "acc_b": 0.7848,
+    "delta": 0.0674,
+    "delta_ci_95": [
+      0.0551,
+      0.0804
+    ],
+    "p_value_bootstrap": 0.0,
+    "b_fixes_a": 222,
+    "b_breaks_a": 44
+  },
+  "agent_vs_conditioned_corpus_miner_dev_full": {
+    "acc_a": 0.7534,
+    "acc_b": 0.7848,
+    "delta": 0.0314,
+    "delta_ci_95": [
+      0.0236,
+      0.0391
+    ],
+    "p_value_bootstrap": 0.0,
+    "b_fixes_a": 96,
+    "b_breaks_a": 13
+  }
+}

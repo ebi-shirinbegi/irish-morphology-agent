@@ -1,0 +1,16 @@
+{
+  "run_id": "agent_qwen3_graph_full",
+  "model": "qwen3:8b",
+  "prompt_version": "graph_fieldwork_v1",
+  "steps_completed": 38,
+  "stop_reason": "completed_all_stages",
+  "resource_version": 38,
+  "active_rules_count": 31,
+  "rejected_rules_count": 6,
+  "accepted_updates": 31,
+  "invalid_calls": 0,
+  "wall_seconds": 348.2,
+  "total_input_tokens": 33934,
+  "total_output_tokens": 3242,
+  "total_cost_usd": 0.0
+}

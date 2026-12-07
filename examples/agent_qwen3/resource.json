@@ -1,0 +1,7270 @@
+{
+  "version": 38,
+  "language": "ga",
+  "name": "agent_qwen3_8b_full",
+  "description": "Iterative fieldwork agent (qwen3:8b, mode=full).",
+  "seed_manifest_id": "",
+  "lexicon": {
+    "duine": {
+      "form": "duine",
+      "lemma": "duine",
+      "prev_word": null,
+      "support_count": 3,
+      "source": "seed",
+      "evidence_ids": [
+        "932/2",
+        "932/8",
+        "1014/16"
+      ],
+      "confidence": null
+    },
+    "pléisiúr": {
+      "form": "pléisiúr",
+      "lemma": "pléisiúr",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "932/13"
+      ],
+      "confidence": null
+    },
+    "lúcháir": {
+      "form": "lúcháir",
+      "lemma": "lúcháir",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "932/15"
+      ],
+      "confidence": null
+    },
+    "briathra": {
+      "form": "briathra",
+      "lemma": "briathar",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "932/19"
+      ],
+      "confidence": null
+    },
+    "gníomhartha": {
+      "form": "gníomhartha",
+      "lemma": "gníomh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "932/21"
+      ],
+      "confidence": null
+    },
+    "tiarna": {
+      "form": "tiarna",
+      "lemma": "tiarna",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "932/24"
+      ],
+      "confidence": null
+    },
+    "daoine": {
+      "form": "daoine",
+      "lemma": "duine",
+      "prev_word": null,
+      "support_count": 4,
+      "source": "seed",
+      "evidence_ids": [
+        "932/31",
+        "1014/8",
+        "1544/3",
+        "3327/4"
+      ],
+      "confidence": null
+    },
+    "ghráú": {
+      "form": "ghráú",
+      "lemma": "gráú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "932/35"
+      ],
+      "confidence": null
+    },
+    "torann": {
+      "form": "torann",
+      "lemma": "torann",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/3"
+      ],
+      "confidence": null
+    },
+    "gclár": {
+      "form": "gclár",
+      "lemma": "clár",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/5"
+      ],
+      "confidence": null
+    },
+    "pléascadh": {
+      "form": "pléascadh",
+      "lemma": "pléascadh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/7"
+      ],
+      "confidence": null
+    },
+    "aigne": {
+      "form": "aigne",
+      "lemma": "aigne",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/9"
+      ],
+      "confidence": null
+    },
+    "drithlíní": {
+      "form": "drithlíní",
+      "lemma": "drithlín",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/13"
+      ],
+      "confidence": null
+    },
+    "scéine": {
+      "form": "scéine",
+      "lemma": "scéin",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/14"
+      ],
+      "confidence": null
+    },
+    "spochadh": {
+      "form": "spochadh",
+      "lemma": "spochadh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/16"
+      ],
+      "confidence": null
+    },
+    "chnámh": {
+      "form": "chnámh",
+      "lemma": "cnámh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/17"
+      ],
+      "confidence": null
+    },
+    "dhroma": {
+      "form": "dhroma",
+      "lemma": "droim",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/19"
+      ],
+      "confidence": null
+    },
+    "smaoineamh": {
+      "form": "smaoineamh",
+      "lemma": "smaoineamh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/21"
+      ],
+      "confidence": null
+    },
+    "arm": {
+      "form": "arm",
+      "lemma": "arm",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/24"
+      ],
+      "confidence": null
+    },
+    "réabadh": {
+      "form": "réabadh",
+      "lemma": "réabadh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/26"
+      ],
+      "confidence": null
+    },
+    "dhoras": {
+      "form": "dhoras",
+      "lemma": "doras",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/27"
+      ],
+      "confidence": null
+    },
+    "dtí": {
+      "form": "dtí",
+      "lemma": "teach",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/29"
+      ],
+      "confidence": null
+    },
+    "streachailt": {
+      "form": "streachailt",
+      "lemma": "streachailt",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/32"
+      ],
+      "confidence": null
+    },
+    "athar": {
+      "form": "athar",
+      "lemma": "athair",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/34"
+      ],
+      "confidence": null
+    },
+    "ascaill": {
+      "form": "ascaill",
+      "lemma": "ascaill",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/36"
+      ],
+      "confidence": null
+    },
+    "mháthar": {
+      "form": "mháthar",
+      "lemma": "máthair",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/38"
+      ],
+      "confidence": null
+    },
+    "gceartlár": {
+      "form": "gceartlár",
+      "lemma": "ceartlár",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/40"
+      ],
+      "confidence": null
+    },
+    "hoíche": {
+      "form": "hoíche",
+      "lemma": "oíche",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1008/42"
+      ],
+      "confidence": null
+    },
+    "eagraíocht": {
+      "form": "eagraíocht",
+      "lemma": "eagraíocht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1014/4"
+      ],
+      "confidence": null
+    },
+    "scata": {
+      "form": "scata",
+      "lemma": "scata",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1014/7"
+      ],
+      "confidence": null
+    },
+    "babhtáil": {
+      "form": "babhtáil",
+      "lemma": "babhtáil",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1014/10"
+      ],
+      "confidence": null
+    },
+    "teachtaireachtaí": {
+      "form": "teachtaireachtaí",
+      "lemma": "teachtaireacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1014/20"
+      ],
+      "confidence": null
+    },
+    "seoladh": {
+      "form": "seoladh",
+      "lemma": "seoladh",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "1014/23",
+        "1036/12"
+      ],
+      "confidence": null
+    },
+    "léamh": {
+      "form": "léamh",
+      "lemma": "léamh",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "1014/28",
+        "2640/27"
+      ],
+      "confidence": null
+    },
+    "cúpla": {
+      "form": "cúpla",
+      "lemma": "cúpla",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1028/3"
+      ],
+      "confidence": null
+    },
+    "bliain": {
+      "form": "bliain",
+      "lemma": "bliain",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "1028/4",
+        "1028/27"
+      ],
+      "confidence": null
+    },
+    "chónaí": {
+      "form": "chónaí",
+      "lemma": "cónaí",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1028/6"
+      ],
+      "confidence": null
+    },
+    "oileán": {
+      "form": "oileán",
+      "lemma": "oileán",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1028/9"
+      ],
+      "confidence": null
+    },
+    "tír": {
+      "form": "tír",
+      "lemma": "tír",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "1028/17",
+        "3680/26"
+      ],
+      "confidence": null
+    },
+    "bhliain": {
+      "form": "bhliain",
+      "lemma": "bliain",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1028/20"
+      ],
+      "confidence": null
+    },
+    "aois": {
+      "form": "aois",
+      "lemma": "aois",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "1028/29",
+        "1479/47"
+      ],
+      "confidence": null
+    },
+    "n-aghaidh": {
+      "form": "n-aghaidh",
+      "lemma": "aghaidh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1036/4"
+      ],
+      "confidence": null
+    },
+    "áisínteacht": {
+      "form": "áisínteacht",
+      "lemma": "áisínteacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1036/7"
+      ],
+      "confidence": null
+    },
+    "fostaíochta": {
+      "form": "fostaíochta",
+      "lemma": "fostaíocht",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "1036/8",
+        "3142/45"
+      ],
+      "confidence": null
+    },
+    "leabhar": {
+      "form": "leabhar",
+      "lemma": "leabhar",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "1036/16",
+        "1291/3"
+      ],
+      "confidence": null
+    },
+    "nótaí": {
+      "form": "nótaí",
+      "lemma": "nóta",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1036/17"
+      ],
+      "confidence": null
+    },
+    "post": {
+      "form": "post",
+      "lemma": "post",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1264/3"
+      ],
+      "confidence": null
+    },
+    "oifig": {
+      "form": "oifig",
+      "lemma": "oifig",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1264/6"
+      ],
+      "confidence": null
+    },
+    "deoise": {
+      "form": "deoise",
+      "lemma": "deoise",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1264/8"
+      ],
+      "confidence": null
+    },
+    "halla": {
+      "form": "halla",
+      "lemma": "halla",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1264/11"
+      ],
+      "confidence": null
+    },
+    "naomh": {
+      "form": "naomh",
+      "lemma": "naomh",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "1264/12",
+        "1803/10"
+      ],
+      "confidence": null
+    },
+    "choinneáil": {
+      "form": "choinneáil",
+      "lemma": "coinneáil",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "1327/7",
+        "3528/33"
+      ],
+      "confidence": null
+    },
+    "chás": {
+      "form": "chás",
+      "lemma": "cás",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1364/2"
+      ],
+      "confidence": null
+    },
+    "teaghlach": {
+      "form": "teaghlach",
+      "lemma": "teaghlach",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "1364/5",
+        "3680/20"
+      ],
+      "confidence": null
+    },
+    "gcuid": {
+      "form": "gcuid",
+      "lemma": "cuid",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1364/7"
+      ],
+      "confidence": null
+    },
+    "pobal": {
+      "form": "pobal",
+      "lemma": "pobal",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1364/13"
+      ],
+      "confidence": null
+    },
+    "cúram": {
+      "form": "cúram",
+      "lemma": "cúram",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1364/17"
+      ],
+      "confidence": null
+    },
+    "tábhacht": {
+      "form": "tábhacht",
+      "lemma": "tábhacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/5"
+      ],
+      "confidence": null
+    },
+    "gcónaí": {
+      "form": "gcónaí",
+      "lemma": "cónaí",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/7"
+      ],
+      "confidence": null
+    },
+    "hócáid": {
+      "form": "hócáid",
+      "lemma": "ócáid",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/9"
+      ],
+      "confidence": null
+    },
+    "chanta": {
+      "form": "chanta",
+      "lemma": "canta",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/12"
+      ],
+      "confidence": null
+    },
+    "bríonna": {
+      "form": "bríonna",
+      "lemma": "brí",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/18"
+      ],
+      "confidence": null
+    },
+    "ndiaidh": {
+      "form": "ndiaidh",
+      "lemma": "diaidh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/21"
+      ],
+      "confidence": null
+    },
+    "theacht": {
+      "form": "theacht",
+      "lemma": "teacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/23"
+      ],
+      "confidence": null
+    },
+    "tosaigh": {
+      "form": "tosaigh",
+      "lemma": "tosach",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/25"
+      ],
+      "confidence": null
+    },
+    "tréimhse": {
+      "form": "tréimhse",
+      "lemma": "tréimhse",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/27"
+      ],
+      "confidence": null
+    },
+    "ama": {
+      "form": "ama",
+      "lemma": "am",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/28",
+        "1860/2"
+      ],
+      "confidence": null
+    },
+    "réir": {
+      "form": "réir",
+      "lemma": "réir",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/32",
+        "1479/51"
+      ],
+      "confidence": null
+    },
+    "clann": {
+      "form": "clann",
+      "lemma": "clann",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/36"
+      ],
+      "confidence": null
+    },
+    "teacht": {
+      "form": "teacht",
+      "lemma": "teacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/40"
+      ],
+      "confidence": null
+    },
+    "méadaíocht": {
+      "form": "méadaíocht",
+      "lemma": "méadaíocht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/42"
+      ],
+      "confidence": null
+    },
+    "dul": {
+      "form": "dul",
+      "lemma": "dul",
+      "prev_word": null,
+      "support_count": 4,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/45",
+        "1860/20",
+        "3322/22",
+        "3768/6"
+      ],
+      "confidence": null
+    },
+    "spriocanna": {
+      "form": "spriocanna",
+      "lemma": "sprioc",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/55"
+      ],
+      "confidence": null
+    },
+    "saoil": {
+      "form": "saoil",
+      "lemma": "saol",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/57"
+      ],
+      "confidence": null
+    },
+    "athrú": {
+      "form": "athrú",
+      "lemma": "athrú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1479/60"
+      ],
+      "confidence": null
+    },
+    "roinnt": {
+      "form": "roinnt",
+      "lemma": "roinnt",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1544/2"
+      ],
+      "confidence": null
+    },
+    "thuairim": {
+      "form": "thuairim",
+      "lemma": "tuairim",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1544/5"
+      ],
+      "confidence": null
+    },
+    "seapánaigh": {
+      "form": "seapánaigh",
+      "lemma": "seapánach",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1544/12"
+      ],
+      "confidence": null
+    },
+    "ionad": {
+      "form": "ionad",
+      "lemma": "ionad",
+      "prev_word": null,
+      "support_count": 4,
+      "source": "seed",
+      "evidence_ids": [
+        "1544/14",
+        "3322/44",
+        "3925/2",
+        "3942/14"
+      ],
+      "confidence": null
+    },
+    "ngearmánach": {
+      "form": "ngearmánach",
+      "lemma": "gearmánach",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1544/16"
+      ],
+      "confidence": null
+    },
+    "chine": {
+      "form": "chine",
+      "lemma": "cine",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1544/19"
+      ],
+      "confidence": null
+    },
+    "gearmánaigh": {
+      "form": "gearmánaigh",
+      "lemma": "gearmánach",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1544/23"
+      ],
+      "confidence": null
+    },
+    "chaint": {
+      "form": "chaint",
+      "lemma": "caint",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1722/5"
+      ],
+      "confidence": null
+    },
+    "leanbh": {
+      "form": "leanbh",
+      "lemma": "leanbh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1789/6"
+      ],
+      "confidence": null
+    },
+    "cuntas": {
+      "form": "cuntas",
+      "lemma": "cuntas",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1803/2"
+      ],
+      "confidence": null
+    },
+    "caiteachais": {
+      "form": "caiteachais",
+      "lemma": "caiteachas",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1803/3"
+      ],
+      "confidence": null
+    },
+    "fáil": {
+      "form": "fáil",
+      "lemma": "fáil",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1803/5"
+      ],
+      "confidence": null
+    },
+    "ospidéal": {
+      "form": "ospidéal",
+      "lemma": "ospidéal",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1803/9"
+      ],
+      "confidence": null
+    },
+    "ball": {
+      "form": "ball",
+      "lemma": "ball",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1810/2"
+      ],
+      "confidence": null
+    },
+    "choiste": {
+      "form": "choiste",
+      "lemma": "coiste",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1810/4"
+      ],
+      "confidence": null
+    },
+    "turasóireachta": {
+      "form": "turasóireachta",
+      "lemma": "turasóireacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1810/5"
+      ],
+      "confidence": null
+    },
+    "óstlann": {
+      "form": "óstlann",
+      "lemma": "óstlann",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1810/13"
+      ],
+      "confidence": null
+    },
+    "gearradh": {
+      "form": "gearradh",
+      "lemma": "gearradh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1822/5"
+      ],
+      "confidence": null
+    },
+    "misean": {
+      "form": "misean",
+      "lemma": "misean",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1860/1"
+      ],
+      "confidence": null
+    },
+    "claíomh": {
+      "form": "claíomh",
+      "lemma": "claíomh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1860/3"
+      ],
+      "confidence": null
+    },
+    "cheoil": {
+      "form": "cheoil",
+      "lemma": "ceol",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1860/5"
+      ],
+      "confidence": null
+    },
+    "seift": {
+      "form": "seift",
+      "lemma": "seift",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1860/8"
+      ],
+      "confidence": null
+    },
+    "lorg": {
+      "form": "lorg",
+      "lemma": "lorg",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1860/11"
+      ],
+      "confidence": null
+    },
+    "údaráis": {
+      "form": "údaráis",
+      "lemma": "údarás",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "1860/13",
+        "3141/8"
+      ],
+      "confidence": null
+    },
+    "fud": {
+      "form": "fud",
+      "lemma": "fud",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "1860/16",
+        "4829/23"
+      ],
+      "confidence": null
+    },
+    "domhain": {
+      "form": "domhain",
+      "lemma": "domhan",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "1860/18",
+        "4829/25"
+      ],
+      "confidence": null
+    },
+    "ngleic": {
+      "form": "ngleic",
+      "lemma": "gleic",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1860/22"
+      ],
+      "confidence": null
+    },
+    "gcoiriúlacht": {
+      "form": "gcoiriúlacht",
+      "lemma": "coiriúlacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1860/25"
+      ],
+      "confidence": null
+    },
+    "coiriúlacht": {
+      "form": "coiriúlacht",
+      "lemma": "coiriúlacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1860/29"
+      ],
+      "confidence": null
+    },
+    "ndéagóirí": {
+      "form": "ndéagóirí",
+      "lemma": "déagóir",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1860/31"
+      ],
+      "confidence": null
+    },
+    "cuid": {
+      "form": "cuid",
+      "lemma": "cuid",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "1911/5",
+        "2627/10"
+      ],
+      "confidence": null
+    },
+    "laghad": {
+      "form": "laghad",
+      "lemma": "laghad",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1911/9"
+      ],
+      "confidence": null
+    },
+    "mheán": {
+      "form": "mheán",
+      "lemma": "meán",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1911/13"
+      ],
+      "confidence": null
+    },
+    "canúna": {
+      "form": "canúna",
+      "lemma": "canúint",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1911/15"
+      ],
+      "confidence": null
+    },
+    "chlár": {
+      "form": "chlár",
+      "lemma": "clár",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1911/21"
+      ],
+      "confidence": null
+    },
+    "teagaisc": {
+      "form": "teagaisc",
+      "lemma": "teagasc",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "1911/22"
+      ],
+      "confidence": null
+    },
+    "aithne": {
+      "form": "aithne",
+      "lemma": "aithne",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2035/4"
+      ],
+      "confidence": null
+    },
+    "urlabhra": {
+      "form": "urlabhra",
+      "lemma": "urlabhra",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2035/6"
+      ],
+      "confidence": null
+    },
+    "lá": {
+      "form": "lá",
+      "lemma": "lá",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2035/11"
+      ],
+      "confidence": null
+    },
+    "dhiaidh": {
+      "form": "dhiaidh",
+      "lemma": "diaidh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2035/13"
+      ],
+      "confidence": null
+    },
+    "ainneoin": {
+      "form": "ainneoin",
+      "lemma": "ainneoin",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2035/17"
+      ],
+      "confidence": null
+    },
+    "dícheall": {
+      "form": "dícheall",
+      "lemma": "dícheall",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2035/18"
+      ],
+      "confidence": null
+    },
+    "ndochtúirí": {
+      "form": "ndochtúirí",
+      "lemma": "dochtúir",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2035/20"
+      ],
+      "confidence": null
+    },
+    "athamharc": {
+      "form": "athamharc",
+      "lemma": "athamharc",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2047/8"
+      ],
+      "confidence": null
+    },
+    "chinneadh": {
+      "form": "chinneadh",
+      "lemma": "cinneadh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2047/11"
+      ],
+      "confidence": null
+    },
+    "maoiniú": {
+      "form": "maoiniú",
+      "lemma": "maoiniú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2047/13"
+      ],
+      "confidence": null
+    },
+    "thabhairt": {
+      "form": "thabhairt",
+      "lemma": "tabhairt",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2047/15"
+      ],
+      "confidence": null
+    },
+    "scátheagras": {
+      "form": "scátheagras",
+      "lemma": "scátheagras",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2047/17"
+      ],
+      "confidence": null
+    },
+    "oideachais": {
+      "form": "oideachais",
+      "lemma": "oideachas",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2047/18"
+      ],
+      "confidence": null
+    },
+    "snasa": {
+      "form": "snasa",
+      "lemma": "snas",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2048/3"
+      ],
+      "confidence": null
+    },
+    "imirt": {
+      "form": "imirt",
+      "lemma": "imirt",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2048/7"
+      ],
+      "confidence": null
+    },
+    "thús": {
+      "form": "thús",
+      "lemma": "tús",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2048/11"
+      ],
+      "confidence": null
+    },
+    "chomórtais": {
+      "form": "chomórtais",
+      "lemma": "comórtas",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2048/13"
+      ],
+      "confidence": null
+    },
+    "mbealach": {
+      "form": "mbealach",
+      "lemma": "bealach",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2048/18"
+      ],
+      "confidence": null
+    },
+    "claí": {
+      "form": "claí",
+      "lemma": "claí",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2048/25"
+      ],
+      "confidence": null
+    },
+    "bith": {
+      "form": "bith",
+      "lemma": "bith",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "2048/28",
+        "2640/17"
+      ],
+      "confidence": null
+    },
+    "ród": {
+      "form": "ród",
+      "lemma": "ród",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2048/30"
+      ],
+      "confidence": null
+    },
+    "fonn": {
+      "form": "fonn",
+      "lemma": "fonn",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2302/6"
+      ],
+      "confidence": null
+    },
+    "buachaillí": {
+      "form": "buachaillí",
+      "lemma": "buachaill",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2302/8"
+      ],
+      "confidence": null
+    },
+    "leibhéal": {
+      "form": "leibhéal",
+      "lemma": "leibhéal",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2627/4"
+      ],
+      "confidence": null
+    },
+    "oidhreacht": {
+      "form": "oidhreacht",
+      "lemma": "oidhreacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2627/15"
+      ],
+      "confidence": null
+    },
+    "tuismitheoirí": {
+      "form": "tuismitheoirí",
+      "lemma": "tuismitheoir",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2627/18"
+      ],
+      "confidence": null
+    },
+    "chuid": {
+      "form": "chuid",
+      "lemma": "cuid",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2627/21"
+      ],
+      "confidence": null
+    },
+    "pearsantú": {
+      "form": "pearsantú",
+      "lemma": "pearsantú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2637/3"
+      ],
+      "confidence": null
+    },
+    "mí": {
+      "form": "mí",
+      "lemma": "mí",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2637/6"
+      ],
+      "confidence": null
+    },
+    "scríbhneoireacht": {
+      "form": "scríbhneoireacht",
+      "lemma": "scríbhneoireacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2640/5"
+      ],
+      "confidence": null
+    },
+    "tuarascáil": {
+      "form": "tuarascáil",
+      "lemma": "tuarascáil",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2640/8"
+      ],
+      "confidence": null
+    },
+    "fiú": {
+      "form": "fiú",
+      "lemma": "fiú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2640/13"
+      ],
+      "confidence": null
+    },
+    "dhuine": {
+      "form": "dhuine",
+      "lemma": "duine",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "2640/15",
+        "3207/28"
+      ],
+      "confidence": null
+    },
+    "greim": {
+      "form": "greim",
+      "lemma": "greim",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2640/20"
+      ],
+      "confidence": null
+    },
+    "fháil": {
+      "form": "fháil",
+      "lemma": "fáil",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2640/22"
+      ],
+      "confidence": null
+    },
+    "scréach": {
+      "form": "scréach",
+      "lemma": "scréach",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2748/6"
+      ],
+      "confidence": null
+    },
+    "buille": {
+      "form": "buille",
+      "lemma": "buille",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2748/12"
+      ],
+      "confidence": null
+    },
+    "claímh": {
+      "form": "claímh",
+      "lemma": "claíomh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2748/13"
+      ],
+      "confidence": null
+    },
+    "ábhar": {
+      "form": "ábhar",
+      "lemma": "ábhar",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2978/3"
+      ],
+      "confidence": null
+    },
+    "bhailiúcháin": {
+      "form": "bhailiúcháin",
+      "lemma": "bailiúchán",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "2978/5",
+        "4829/27"
+      ],
+      "confidence": null
+    },
+    "iasacht": {
+      "form": "iasacht",
+      "lemma": "iasacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2978/8"
+      ],
+      "confidence": null
+    },
+    "cead": {
+      "form": "cead",
+      "lemma": "cead",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2978/11"
+      ],
+      "confidence": null
+    },
+    "cheadú": {
+      "form": "cheadú",
+      "lemma": "ceadú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "2978/15"
+      ],
+      "confidence": null
+    },
+    "forbairtí": {
+      "form": "forbairtí",
+      "lemma": "forbairt",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3141/3"
+      ],
+      "confidence": null
+    },
+    "gníomhaíochtaí": {
+      "form": "gníomhaíochtaí",
+      "lemma": "gníomhaíocht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3141/6"
+      ],
+      "confidence": null
+    },
+    "réigiúin": {
+      "form": "réigiúin",
+      "lemma": "réigiún",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3141/11"
+      ],
+      "confidence": null
+    },
+    "dhéanamh": {
+      "form": "dhéanamh",
+      "lemma": "déanamh",
+      "prev_word": null,
+      "support_count": 3,
+      "source": "seed",
+      "evidence_ids": [
+        "3141/14",
+        "3374/6",
+        "3768/37"
+      ],
+      "confidence": null
+    },
+    "áit": {
+      "form": "áit",
+      "lemma": "áit",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3141/18"
+      ],
+      "confidence": null
+    },
+    "fhorbartha": {
+      "form": "fhorbartha",
+      "lemma": "forbairt",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3141/19"
+      ],
+      "confidence": null
+    },
+    "thionscail": {
+      "form": "thionscail",
+      "lemma": "tionscal",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3141/21"
+      ],
+      "confidence": null
+    },
+    "déantúsaíochta": {
+      "form": "déantúsaíochta",
+      "lemma": "déantúsaíocht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3141/22"
+      ],
+      "confidence": null
+    },
+    "seirbhísí": {
+      "form": "seirbhísí",
+      "lemma": "seirbhís",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3141/24"
+      ],
+      "confidence": null
+    },
+    "cúlú": {
+      "form": "cúlú",
+      "lemma": "cúlú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/2"
+      ],
+      "confidence": null
+    },
+    "dtionscal": {
+      "form": "dtionscal",
+      "lemma": "tionscal",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/4"
+      ],
+      "confidence": null
+    },
+    "tógála": {
+      "form": "tógála",
+      "lemma": "tógáil",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/6"
+      ],
+      "confidence": null
+    },
+    "tithíochta": {
+      "form": "tithíochta",
+      "lemma": "tithíocht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/7"
+      ],
+      "confidence": null
+    },
+    "cúngú": {
+      "form": "cúngú",
+      "lemma": "cúngú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/10"
+      ],
+      "confidence": null
+    },
+    "théarmaí": {
+      "form": "théarmaí",
+      "lemma": "téarma",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/12"
+      ],
+      "confidence": null
+    },
+    "creidmheasa": {
+      "form": "creidmheasa",
+      "lemma": "creidmheas",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/13"
+      ],
+      "confidence": null
+    },
+    "luaineacht": {
+      "form": "luaineacht",
+      "lemma": "luaineacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/16"
+      ],
+      "confidence": null
+    },
+    "baint": {
+      "form": "baint",
+      "lemma": "baint",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/18"
+      ],
+      "confidence": null
+    },
+    "rátaí": {
+      "form": "rátaí",
+      "lemma": "ráta",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/21"
+      ],
+      "confidence": null
+    },
+    "malairte": {
+      "form": "malairte",
+      "lemma": "malairt",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/22"
+      ],
+      "confidence": null
+    },
+    "euro": {
+      "form": "euro",
+      "lemma": "euro",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/23"
+      ],
+      "confidence": null
+    },
+    "dollair": {
+      "form": "dollair",
+      "lemma": "dollar",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/25"
+      ],
+      "confidence": null
+    },
+    "bheag": {
+      "form": "bheag",
+      "lemma": "beag",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/29"
+      ],
+      "confidence": null
+    },
+    "mhór": {
+      "form": "mhór",
+      "lemma": "mór",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/32"
+      ],
+      "confidence": null
+    },
+    "thionchar": {
+      "form": "thionchar",
+      "lemma": "tionchar",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/34"
+      ],
+      "confidence": null
+    },
+    "nithe": {
+      "form": "nithe",
+      "lemma": "ní",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/37"
+      ],
+      "confidence": null
+    },
+    "phróiseas": {
+      "form": "phróiseas",
+      "lemma": "próiseas",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/43"
+      ],
+      "confidence": null
+    },
+    "cruthaithe": {
+      "form": "cruthaithe",
+      "lemma": "cruthú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3142/44"
+      ],
+      "confidence": null
+    },
+    "oiliúint": {
+      "form": "oiliúint",
+      "lemma": "oiliúint",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "3207/2",
+        "3207/25"
+      ],
+      "confidence": null
+    },
+    "dlíodóir": {
+      "form": "dlíodóir",
+      "lemma": "dlíodóir",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "3207/6",
+        "4036/12"
+      ],
+      "confidence": null
+    },
+    "ndlí": {
+      "form": "ndlí",
+      "lemma": "dlí",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3207/8"
+      ],
+      "confidence": null
+    },
+    "tabhairt": {
+      "form": "tabhairt",
+      "lemma": "tabhairt",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3207/19"
+      ],
+      "confidence": null
+    },
+    "bpróiseas": {
+      "form": "bpróiseas",
+      "lemma": "próiseas",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3207/21"
+      ],
+      "confidence": null
+    },
+    "dlíodóirí": {
+      "form": "dlíodóirí",
+      "lemma": "dlíodóir",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3207/31"
+      ],
+      "confidence": null
+    },
+    "chomhairle": {
+      "form": "chomhairle",
+      "lemma": "comhairle",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3322/3"
+      ],
+      "confidence": null
+    },
+    "gníomhú": {
+      "form": "gníomhú",
+      "lemma": "gníomhú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3322/6"
+      ],
+      "confidence": null
+    },
+    "toil": {
+      "form": "toil",
+      "lemma": "toil",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3322/10"
+      ],
+      "confidence": null
+    },
+    "gcomhréir": {
+      "form": "gcomhréir",
+      "lemma": "comhréir",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3322/13"
+      ],
+      "confidence": null
+    },
+    "nós": {
+      "form": "nós",
+      "lemma": "nós",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3322/15"
+      ],
+      "confidence": null
+    },
+    "imeachta": {
+      "form": "imeachta",
+      "lemma": "imeacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3322/16"
+      ],
+      "confidence": null
+    },
+    "éis": {
+      "form": "éis",
+      "lemma": "éis",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3322/21"
+      ],
+      "confidence": null
+    },
+    "gcomhairle": {
+      "form": "gcomhairle",
+      "lemma": "comhairle",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3322/24"
+      ],
+      "confidence": null
+    },
+    "mbanc": {
+      "form": "mbanc",
+      "lemma": "banc",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3322/32"
+      ],
+      "confidence": null
+    },
+    "ceannais": {
+      "form": "ceannais",
+      "lemma": "ceannas",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3322/33"
+      ],
+      "confidence": null
+    },
+    "forálacha": {
+      "form": "forálacha",
+      "lemma": "foráil",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3322/37"
+      ],
+      "confidence": null
+    },
+    "ghlacadh": {
+      "form": "ghlacadh",
+      "lemma": "glacadh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3322/40"
+      ],
+      "confidence": null
+    },
+    "phrótacail": {
+      "form": "phrótacail",
+      "lemma": "prótacal",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3322/46"
+      ],
+      "confidence": null
+    },
+    "comhairle": {
+      "form": "comhairle",
+      "lemma": "comhairle",
+      "prev_word": null,
+      "support_count": 3,
+      "source": "seed",
+      "evidence_ids": [
+        "3327/5",
+        "3768/15",
+        "3942/2"
+      ],
+      "confidence": null
+    },
+    "dlí": {
+      "form": "dlí",
+      "lemma": "dlí",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "3327/7",
+        "3768/16"
+      ],
+      "confidence": null
+    },
+    "comhaontú": {
+      "form": "comhaontú",
+      "lemma": "comhaontú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3327/12"
+      ],
+      "confidence": null
+    },
+    "féidir": {
+      "form": "féidir",
+      "lemma": "féidir",
+      "prev_word": null,
+      "support_count": 4,
+      "source": "seed",
+      "evidence_ids": [
+        "3374/3",
+        "3768/32",
+        "4036/2",
+        "4036/11"
+      ],
+      "confidence": null
+    },
+    "cinneadh": {
+      "form": "cinneadh",
+      "lemma": "cinneadh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3374/12"
+      ],
+      "confidence": null
+    },
+    "mbliana": {
+      "form": "mbliana",
+      "lemma": "bliain",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3528/8"
+      ],
+      "confidence": null
+    },
+    "duais": {
+      "form": "duais",
+      "lemma": "duais",
+      "prev_word": null,
+      "support_count": 3,
+      "source": "seed",
+      "evidence_ids": [
+        "3528/13",
+        "3528/17",
+        "3528/21"
+      ],
+      "confidence": null
+    },
+    "chontae": {
+      "form": "chontae",
+      "lemma": "contae",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3528/15"
+      ],
+      "confidence": null
+    },
+    "tírdhreach": {
+      "form": "tírdhreach",
+      "lemma": "tírdhreach",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3528/24"
+      ],
+      "confidence": null
+    },
+    "mbonn": {
+      "form": "mbonn",
+      "lemma": "bonn",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3528/30"
+      ],
+      "confidence": null
+    },
+    "cláir": {
+      "form": "cláir",
+      "lemma": "clár",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3570/2"
+      ],
+      "confidence": null
+    },
+    "mhonatóireachta": {
+      "form": "mhonatóireachta",
+      "lemma": "monatóireacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3570/3"
+      ],
+      "confidence": null
+    },
+    "bhfeidhm": {
+      "form": "bhfeidhm",
+      "lemma": "feidhm",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3570/7"
+      ],
+      "confidence": null
+    },
+    "dheireadh": {
+      "form": "dheireadh",
+      "lemma": "deireadh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3570/10"
+      ],
+      "confidence": null
+    },
+    "bhunús": {
+      "form": "bhunús",
+      "lemma": "bunús",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3570/13"
+      ],
+      "confidence": null
+    },
+    "aitheantais": {
+      "form": "aitheantais",
+      "lemma": "aitheantas",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3570/15"
+      ],
+      "confidence": null
+    },
+    "gá": {
+      "form": "gá",
+      "lemma": "gá",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3680/5"
+      ],
+      "confidence": null
+    },
+    "breathnú": {
+      "form": "breathnú",
+      "lemma": "breathnú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3680/6"
+      ],
+      "confidence": null
+    },
+    "nua": {
+      "form": "nua",
+      "lemma": "nua",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3680/9"
+      ],
+      "confidence": null
+    },
+    "gcaoi": {
+      "form": "gcaoi",
+      "lemma": "caoi",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3680/12"
+      ],
+      "confidence": null
+    },
+    "obair": {
+      "form": "obair",
+      "lemma": "obair",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3680/18"
+      ],
+      "confidence": null
+    },
+    "scíth": {
+      "form": "scíth",
+      "lemma": "scíth",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3680/22"
+      ],
+      "confidence": null
+    },
+    "mná": {
+      "form": "mná",
+      "lemma": "bean",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3680/24"
+      ],
+      "confidence": null
+    },
+    "lánúineacha": {
+      "form": "lánúineacha",
+      "lemma": "lánúin",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3768/3"
+      ],
+      "confidence": null
+    },
+    "mbun": {
+      "form": "mbun",
+      "lemma": "bun",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3768/8"
+      ],
+      "confidence": null
+    },
+    "idirghabhála": {
+      "form": "idirghabhála",
+      "lemma": "idirghabháil",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3768/9"
+      ],
+      "confidence": null
+    },
+    "chinntiú": {
+      "form": "chinntiú",
+      "lemma": "cinntiú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3768/11"
+      ],
+      "confidence": null
+    },
+    "airgeadais": {
+      "form": "airgeadais",
+      "lemma": "airgeadas",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3768/18"
+      ],
+      "confidence": null
+    },
+    "idirghabháil": {
+      "form": "idirghabháil",
+      "lemma": "idirghabháil",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3768/23"
+      ],
+      "confidence": null
+    },
+    "fios": {
+      "form": "fios",
+      "lemma": "fios",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3768/26"
+      ],
+      "confidence": null
+    },
+    "gcearta": {
+      "form": "gcearta",
+      "lemma": "ceart",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3768/29"
+      ],
+      "confidence": null
+    },
+    "cinntí": {
+      "form": "cinntí",
+      "lemma": "cinneadh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3768/34"
+      ],
+      "confidence": null
+    },
+    "cruinniú": {
+      "form": "cruinniú",
+      "lemma": "cruinniú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3781/3"
+      ],
+      "confidence": null
+    },
+    "mullaigh": {
+      "form": "mullaigh",
+      "lemma": "mullach",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3781/4"
+      ],
+      "confidence": null
+    },
+    "teilifís": {
+      "form": "teilifís",
+      "lemma": "teilifís",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3781/5"
+      ],
+      "confidence": null
+    },
+    "scannán": {
+      "form": "scannán",
+      "lemma": "scannán",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3781/7"
+      ],
+      "confidence": null
+    },
+    "cluichíocht": {
+      "form": "cluichíocht",
+      "lemma": "cluichíocht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3781/9"
+      ],
+      "confidence": null
+    },
+    "beochan": {
+      "form": "beochan",
+      "lemma": "beochan",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3781/11"
+      ],
+      "confidence": null
+    },
+    "réaltacht": {
+      "form": "réaltacht",
+      "lemma": "réaltacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3781/13"
+      ],
+      "confidence": null
+    },
+    "líonraí": {
+      "form": "líonraí",
+      "lemma": "líonra",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3781/16"
+      ],
+      "confidence": null
+    },
+    "ardáin": {
+      "form": "ardáin",
+      "lemma": "ardán",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3781/19"
+      ],
+      "confidence": null
+    },
+    "chraoltóireachta": {
+      "form": "chraoltóireachta",
+      "lemma": "craoltóireacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3781/21"
+      ],
+      "confidence": null
+    },
+    "gné": {
+      "form": "gné",
+      "lemma": "gné",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3781/24"
+      ],
+      "confidence": null
+    },
+    "scéalaíocht": {
+      "form": "scéalaíocht",
+      "lemma": "scéalaíocht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3781/26"
+      ],
+      "confidence": null
+    },
+    "fhíse": {
+      "form": "fhíse",
+      "lemma": "fís",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3781/27"
+      ],
+      "confidence": null
+    },
+    "cathaoirleach": {
+      "form": "cathaoirleach",
+      "lemma": "cathaoirleach",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3841/5"
+      ],
+      "confidence": null
+    },
+    "ceathrar": {
+      "form": "ceathrar",
+      "lemma": "ceathrar",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3841/7"
+      ],
+      "confidence": null
+    },
+    "comhaltaí": {
+      "form": "comhaltaí",
+      "lemma": "comhalta",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3841/8"
+      ],
+      "confidence": null
+    },
+    "údarás": {
+      "form": "údarás",
+      "lemma": "údarás",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "3841/11",
+        "4224/7"
+      ],
+      "confidence": null
+    },
+    "comhalta": {
+      "form": "comhalta",
+      "lemma": "comhalta",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3841/13"
+      ],
+      "confidence": null
+    },
+    "fiontair": {
+      "form": "fiontair",
+      "lemma": "fiontar",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3925/3"
+      ],
+      "confidence": null
+    },
+    "saoráidí": {
+      "form": "saoráidí",
+      "lemma": "saoráid",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3925/5"
+      ],
+      "confidence": null
+    },
+    "oifige": {
+      "form": "oifige",
+      "lemma": "oifig",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3925/6"
+      ],
+      "confidence": null
+    },
+    "forbartha": {
+      "form": "forbartha",
+      "lemma": "forbairt",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3925/9"
+      ],
+      "confidence": null
+    },
+    "chostas": {
+      "form": "chostas",
+      "lemma": "costas",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3925/16"
+      ],
+      "confidence": null
+    },
+    "cathrach": {
+      "form": "cathrach",
+      "lemma": "cathair",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3942/3"
+      ],
+      "confidence": null
+    },
+    "ceadanna": {
+      "form": "ceadanna",
+      "lemma": "cead",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3942/7"
+      ],
+      "confidence": null
+    },
+    "haghaidh": {
+      "form": "haghaidh",
+      "lemma": "aghaidh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3942/9"
+      ],
+      "confidence": null
+    },
+    "tsráid": {
+      "form": "tsráid",
+      "lemma": "sráid",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3942/17"
+      ],
+      "confidence": null
+    },
+    "measc": {
+      "form": "measc",
+      "lemma": "measc",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3942/21"
+      ],
+      "confidence": null
+    },
+    "droichid": {
+      "form": "droichid",
+      "lemma": "droichead",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3942/22"
+      ],
+      "confidence": null
+    },
+    "tránna": {
+      "form": "tránna",
+      "lemma": "trá",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3942/24"
+      ],
+      "confidence": null
+    },
+    "páirceanna": {
+      "form": "páirceanna",
+      "lemma": "páirc",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3942/26"
+      ],
+      "confidence": null
+    },
+    "taobh": {
+      "form": "taobh",
+      "lemma": "taobh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3942/31"
+      ],
+      "confidence": null
+    },
+    "foirgneamh": {
+      "form": "foirgneamh",
+      "lemma": "foirgneamh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3942/33"
+      ],
+      "confidence": null
+    },
+    "ardú": {
+      "form": "ardú",
+      "lemma": "ardú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3946/2"
+      ],
+      "confidence": null
+    },
+    "líon": {
+      "form": "líon",
+      "lemma": "líon",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3946/5"
+      ],
+      "confidence": null
+    },
+    "bpostanna": {
+      "form": "bpostanna",
+      "lemma": "post",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "3946/7"
+      ],
+      "confidence": null
+    },
+    "scéim": {
+      "form": "scéim",
+      "lemma": "scéim",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4017/3"
+      ],
+      "confidence": null
+    },
+    "cothabháil": {
+      "form": "cothabháil",
+      "lemma": "cothabháil",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4017/6"
+      ],
+      "confidence": null
+    },
+    "shlite": {
+      "form": "shlite",
+      "lemma": "slí",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4017/8"
+      ],
+      "confidence": null
+    },
+    "shiúlóidí": {
+      "form": "shiúlóidí",
+      "lemma": "siúlóid",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4017/13"
+      ],
+      "confidence": null
+    },
+    "tosaíochta": {
+      "form": "tosaíochta",
+      "lemma": "tosaíocht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4017/14"
+      ],
+      "confidence": null
+    },
+    "thailte": {
+      "form": "thailte",
+      "lemma": "talamh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4017/18"
+      ],
+      "confidence": null
+    },
+    "bealach": {
+      "form": "bealach",
+      "lemma": "bealach",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4017/25"
+      ],
+      "confidence": null
+    },
+    "uacht": {
+      "form": "uacht",
+      "lemma": "uacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4036/3"
+      ],
+      "confidence": null
+    },
+    "dhreachtadh": {
+      "form": "dhreachtadh",
+      "lemma": "dréachtú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4036/5"
+      ],
+      "confidence": null
+    },
+    "fhostú": {
+      "form": "fhostú",
+      "lemma": "fostú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4036/14"
+      ],
+      "confidence": null
+    },
+    "cabhrú": {
+      "form": "cabhrú",
+      "lemma": "cabhrú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4036/16"
+      ],
+      "confidence": null
+    },
+    "imeacht": {
+      "form": "imeacht",
+      "lemma": "imeacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4209/4"
+      ],
+      "confidence": null
+    },
+    "litríochta": {
+      "form": "litríochta",
+      "lemma": "litríocht",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "4209/5",
+        "4209/19"
+      ],
+      "confidence": null
+    },
+    "reáchtáil": {
+      "form": "reáchtáil",
+      "lemma": "reáchtáil",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4209/7"
+      ],
+      "confidence": null
+    },
+    "choimirce": {
+      "form": "choimirce",
+      "lemma": "coimirce",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4209/13"
+      ],
+      "confidence": null
+    },
+    "cathair": {
+      "form": "cathair",
+      "lemma": "cathair",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4209/18"
+      ],
+      "confidence": null
+    },
+    "comhthionscnamh": {
+      "form": "comhthionscnamh",
+      "lemma": "comhthionscnamh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4224/5"
+      ],
+      "confidence": null
+    },
+    "roinn": {
+      "form": "roinn",
+      "lemma": "roinn",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "4224/12",
+        "4469/5"
+      ],
+      "confidence": null
+    },
+    "gnóthaí": {
+      "form": "gnóthaí",
+      "lemma": "gnó",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "4224/13",
+        "4469/10"
+      ],
+      "confidence": null
+    },
+    "pobail": {
+      "form": "pobail",
+      "lemma": "pobal",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "4224/14",
+        "4224/37"
+      ],
+      "confidence": null
+    },
+    "tuaithe": {
+      "form": "tuaithe",
+      "lemma": "tuath",
+      "prev_word": null,
+      "support_count": 2,
+      "source": "seed",
+      "evidence_ids": [
+        "4224/16",
+        "4469/13"
+      ],
+      "confidence": null
+    },
+    "spreagadh": {
+      "form": "spreagadh",
+      "lemma": "spreagadh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4224/21"
+      ],
+      "confidence": null
+    },
+    "rannpháirtíocht": {
+      "form": "rannpháirtíocht",
+      "lemma": "rannpháirtíocht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4224/22"
+      ],
+      "confidence": null
+    },
+    "bpobal": {
+      "form": "bpobal",
+      "lemma": "pobal",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4224/24"
+      ],
+      "confidence": null
+    },
+    "bpleanáil": {
+      "form": "bpleanáil",
+      "lemma": "pleanáil",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4224/28"
+      ],
+      "confidence": null
+    },
+    "chaomhnú": {
+      "form": "chaomhnú",
+      "lemma": "caomhnú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4224/30"
+      ],
+      "confidence": null
+    },
+    "leathnú": {
+      "form": "leathnú",
+      "lemma": "leathnú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4224/32"
+      ],
+      "confidence": null
+    },
+    "theanga": {
+      "form": "theanga",
+      "lemma": "teanga",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4224/36"
+      ],
+      "confidence": null
+    },
+    "gceantar": {
+      "form": "gceantar",
+      "lemma": "ceantar",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4224/40"
+      ],
+      "confidence": null
+    },
+    "moltaí": {
+      "form": "moltaí",
+      "lemma": "moladh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4469/2"
+      ],
+      "confidence": null
+    },
+    "ealaíon": {
+      "form": "ealaíon",
+      "lemma": "ealaín",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4469/6"
+      ],
+      "confidence": null
+    },
+    "oidhreachta": {
+      "form": "oidhreachta",
+      "lemma": "oidhreacht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4469/8"
+      ],
+      "confidence": null
+    },
+    "measúnú": {
+      "form": "measúnú",
+      "lemma": "measúnú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4469/17"
+      ],
+      "confidence": null
+    },
+    "bhfaomhadh": {
+      "form": "bhfaomhadh",
+      "lemma": "faomhadh",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4469/20"
+      ],
+      "confidence": null
+    },
+    "deacracht": {
+      "form": "deacracht",
+      "lemma": "deacracht",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4563/3"
+      ],
+      "confidence": null
+    },
+    "taifid": {
+      "form": "taifid",
+      "lemma": "taifead",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4563/6"
+      ],
+      "confidence": null
+    },
+    "shainaithint": {
+      "form": "shainaithint",
+      "lemma": "sainaithint",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4563/11"
+      ],
+      "confidence": null
+    },
+    "foireann": {
+      "form": "foireann",
+      "lemma": "foireann",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4563/14"
+      ],
+      "confidence": null
+    },
+    "roinne": {
+      "form": "roinne",
+      "lemma": "roinn",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4563/16"
+      ],
+      "confidence": null
+    },
+    "cuidiú": {
+      "form": "cuidiú",
+      "lemma": "cuidiú",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4563/18"
+      ],
+      "confidence": null
+    },
+    "tseirbhís": {
+      "form": "tseirbhís",
+      "lemma": "seirbhís",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4829/3"
+      ],
+      "confidence": null
+    },
+    "líne": {
+      "form": "líne",
+      "lemma": "líne",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4829/7"
+      ],
+      "confidence": null
+    },
+    "rochtain": {
+      "form": "rochtain",
+      "lemma": "rochtain",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4829/9"
+      ],
+      "confidence": null
+    },
+    "aisce": {
+      "form": "aisce",
+      "lemma": "aisce",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4829/12"
+      ],
+      "confidence": null
+    },
+    "dhaoine": {
+      "form": "dhaoine",
+      "lemma": "duine",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4829/16"
+      ],
+      "confidence": null
+    },
+    "leabharlanna": {
+      "form": "leabharlanna",
+      "lemma": "leabharlann",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4829/29"
+      ],
+      "confidence": null
+    },
+    "chartlanna": {
+      "form": "chartlanna",
+      "lemma": "cartlann",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4829/31"
+      ],
+      "confidence": null
+    },
+    "scéalta": {
+      "form": "scéalta",
+      "lemma": "scéal",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4829/38"
+      ],
+      "confidence": null
+    },
+    "comhair": {
+      "form": "comhair",
+      "lemma": "comhair",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4829/41"
+      ],
+      "confidence": null
+    },
+    "phobail": {
+      "form": "phobail",
+      "lemma": "pobal",
+      "prev_word": null,
+      "support_count": 1,
+      "source": "seed",
+      "evidence_ids": [
+        "4829/43"
+      ],
+      "confidence": null
+    }
+  },
+  "contextual_lexicon": [],
+  "rules": [
+    {
+      "id": "r003_pref_bhf_f",
+      "kind": "prefix",
+      "old": "bhf",
+      "new": "f",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "This rule captures the lenition of 'bhf' to 'f' in Irish, which is a common lenition pattern in prefixed forms, with strong corpus attestation and consistent transformation.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 2,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 2,
+        "corpus_candidates_checked": 142,
+        "corpus_attested_hits": 78,
+        "corpus_attestation_rate": 0.5493,
+        "evidence_ids": [
+          "3570/7",
+          "4469/20"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "bhfuil",
+            "fuil",
+            true
+          ],
+          [
+            "bhfeidhm",
+            "feidhm",
+            true
+          ],
+          [
+            "bhfad",
+            "fad",
+            true
+          ],
+          [
+            "bhféadfadh",
+            "féadfadh",
+            false
+          ],
+          [
+            "bhfianaise",
+            "fianaise",
+            true
+          ],
+          [
+            "bhfuair",
+            "fuair",
+            true
+          ],
+          [
+            "bhforálacha",
+            "forálacha",
+            true
+          ],
+          [
+            "bhfód",
+            "fód",
+            true
+          ],
+          [
+            "bhforáiltear",
+            "foráiltear",
+            true
+          ],
+          [
+            "bhfios",
+            "fios",
+            true
+          ],
+          [
+            "bhféadfaidh",
+            "féadfaidh",
+            true
+          ],
+          [
+            "bhféadfaí",
+            "féadfaí",
+            false
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage1_seed_prefixes",
+        "step": 3,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:45:04+00:00"
+    },
+    {
+      "id": "r004_pref_ch_c",
+      "kind": "prefix",
+      "old": "ch",
+      "new": "c",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "This rule represents a productive lenition pattern in Irish, where the prefix 'ch' is lenited to 'c' before a vowel. It is supported by multiple examples and corpus attestation.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 19,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 18,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 154,
+        "corpus_attestation_rate": 0.77,
+        "evidence_ids": [
+          "1008/17",
+          "1028/6",
+          "1327/7",
+          "1364/2",
+          "1479/12",
+          "1544/19",
+          "1722/5",
+          "1810/4",
+          "1911/21",
+          "2047/11",
+          "2627/21",
+          "2978/15",
+          "3322/3",
+          "3528/15",
+          "3528/33",
+          "3768/11",
+          "3925/16",
+          "4209/13",
+          "4224/30"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "chun",
+            "cun",
+            false
+          ],
+          [
+            "chur",
+            "cur",
+            true
+          ],
+          [
+            "chuid",
+            "cuid",
+            true
+          ],
+          [
+            "chomh",
+            "comh",
+            true
+          ],
+          [
+            "chéile",
+            "céile",
+            true
+          ],
+          [
+            "chomhairle",
+            "comhairle",
+            true
+          ],
+          [
+            "chuig",
+            "cuig",
+            false
+          ],
+          [
+            "chathair",
+            "cathair",
+            true
+          ],
+          [
+            "chéad",
+            "céad",
+            true
+          ],
+          [
+            "chuir",
+            "cuir",
+            true
+          ],
+          [
+            "chlár",
+            "clár",
+            true
+          ],
+          [
+            "chóir",
+            "cóir",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage1_seed_prefixes",
+        "step": 4,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:45:12+00:00"
+    },
+    {
+      "id": "r005_pref_gc_c",
+      "kind": "prefix",
+      "old": "gc",
+      "new": "c",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "This rule represents a productive prefix mutation in Irish, where 'gc' is lenited to 'c' before a vowel, as seen in multiple corpus examples with high attestation rates.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 9,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 9,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 139,
+        "corpus_attestation_rate": 0.695,
+        "evidence_ids": [
+          "1008/5",
+          "1008/40",
+          "1364/7",
+          "1479/7",
+          "1860/25",
+          "3322/13",
+          "3322/24",
+          "3680/12",
+          "4224/40"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "gcuid",
+            "cuid",
+            true
+          ],
+          [
+            "gceist",
+            "ceist",
+            true
+          ],
+          [
+            "gcás",
+            "cás",
+            true
+          ],
+          [
+            "gcomhairle",
+            "comhairle",
+            true
+          ],
+          [
+            "gcónaí",
+            "cónaí",
+            true
+          ],
+          [
+            "gcúirt",
+            "cúirt",
+            true
+          ],
+          [
+            "gcrích",
+            "crích",
+            false
+          ],
+          [
+            "gclár",
+            "clár",
+            true
+          ],
+          [
+            "gcoimisiún",
+            "coimisiún",
+            true
+          ],
+          [
+            "gcomhréir",
+            "comhréir",
+            false
+          ],
+          [
+            "gcéad",
+            "céad",
+            true
+          ],
+          [
+            "gcur",
+            "cur",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage1_seed_prefixes",
+        "step": 5,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:45:20+00:00"
+    },
+    {
+      "id": "r006_pref_dh_d",
+      "kind": "prefix",
+      "old": "dh",
+      "new": "d",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "This rule captures the lenition of 'dh' to 'd' before vowels, a common and productive pattern in Irish noun morphology.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 8,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 5,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 119,
+        "corpus_attestation_rate": 0.595,
+        "evidence_ids": [
+          "1008/27",
+          "2035/13",
+          "2640/15",
+          "3141/14",
+          "3207/28",
+          "3374/6",
+          "3570/10",
+          "3768/37"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "dhéanamh",
+            "déanamh",
+            true
+          ],
+          [
+            "dhaoine",
+            "daoine",
+            true
+          ],
+          [
+            "dhiaidh",
+            "diaidh",
+            false
+          ],
+          [
+            "dhuine",
+            "duine",
+            true
+          ],
+          [
+            "dhéanann",
+            "déanann",
+            true
+          ],
+          [
+            "dhún",
+            "dún",
+            true
+          ],
+          [
+            "dhéantar",
+            "déantar",
+            true
+          ],
+          [
+            "dhéanfaidh",
+            "déanfaidh",
+            true
+          ],
+          [
+            "dheireadh",
+            "deireadh",
+            true
+          ],
+          [
+            "dhlíthiúil",
+            "dlíthiúil",
+            true
+          ],
+          [
+            "dháta",
+            "dáta",
+            true
+          ],
+          [
+            "dhéanfar",
+            "déanfar",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage1_seed_prefixes",
+        "step": 6,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:45:27+00:00"
+    },
+    {
+      "id": "r007_pref_th_t",
+      "kind": "prefix",
+      "old": "th",
+      "new": "t",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "Productive lenition of 'th' to 't' before vowels, supported by multiple corpus attestations and consistent morphological patterns.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 6,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 6,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 118,
+        "corpus_attestation_rate": 0.59,
+        "evidence_ids": [
+          "1479/23",
+          "1544/5",
+          "2047/15",
+          "2048/11",
+          "3142/34",
+          "4224/36"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "thabhairt",
+            "tabhairt",
+            true
+          ],
+          [
+            "tháinig",
+            "táinig",
+            false
+          ],
+          [
+            "thug",
+            "tug",
+            false
+          ],
+          [
+            "thar",
+            "tar",
+            true
+          ],
+          [
+            "thaobh",
+            "taobh",
+            true
+          ],
+          [
+            "thart",
+            "tart",
+            true
+          ],
+          [
+            "thíos",
+            "tíos",
+            false
+          ],
+          [
+            "theanga",
+            "teanga",
+            true
+          ],
+          [
+            "thoradh",
+            "toradh",
+            true
+          ],
+          [
+            "tharla",
+            "tarla",
+            false
+          ],
+          [
+            "theacht",
+            "teacht",
+            true
+          ],
+          [
+            "thiar",
+            "tiar",
+            false
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage1_seed_prefixes",
+        "step": 7,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:45:34+00:00"
+    },
+    {
+      "id": "r008_pref_mb_b",
+      "kind": "prefix",
+      "old": "mb",
+      "new": "b",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "The prefix 'mb' consistently lenites to 'b' in the examples, and the pattern is productive with corpus attestation.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 4,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 4,
+        "corpus_candidates_checked": 111,
+        "corpus_attested_hits": 76,
+        "corpus_attestation_rate": 0.6847,
+        "evidence_ids": [
+          "2048/18",
+          "3322/32",
+          "3528/30",
+          "3768/8"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "mbeadh",
+            "beadh",
+            true
+          ],
+          [
+            "mbeidh",
+            "beidh",
+            true
+          ],
+          [
+            "mbaile",
+            "baile",
+            true
+          ],
+          [
+            "mbíonn",
+            "bíonn",
+            true
+          ],
+          [
+            "mbliana",
+            "bliana",
+            true
+          ],
+          [
+            "mbun",
+            "bun",
+            true
+          ],
+          [
+            "mbealach",
+            "bealach",
+            true
+          ],
+          [
+            "mbaineann",
+            "baineann",
+            true
+          ],
+          [
+            "mballstát",
+            "ballstát",
+            true
+          ],
+          [
+            "mbíodh",
+            "bíodh",
+            true
+          ],
+          [
+            "mbailiúchán",
+            "bailiúchán",
+            true
+          ],
+          [
+            "mbás",
+            "bás",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage1_seed_prefixes",
+        "step": 8,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:45:42+00:00"
+    },
+    {
+      "id": "r009_pref_bh_b",
+      "kind": "prefix",
+      "old": "bh",
+      "new": "b",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "The prefix 'bh' is consistently lenited to 'b' before vowels, with corpus attestation for valid transformations.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 3,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 3,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 95,
+        "corpus_attestation_rate": 0.475,
+        "evidence_ids": [
+          "1028/20",
+          "3142/29",
+          "3570/13"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "bhfuil",
+            "bfuil",
+            false
+          ],
+          [
+            "bheith",
+            "beith",
+            false
+          ],
+          [
+            "bhaile",
+            "baile",
+            true
+          ],
+          [
+            "bhfeidhm",
+            "bfeidhm",
+            false
+          ],
+          [
+            "bheidh",
+            "beidh",
+            true
+          ],
+          [
+            "bhaineann",
+            "baineann",
+            true
+          ],
+          [
+            "bhliain",
+            "bliain",
+            true
+          ],
+          [
+            "bhíonn",
+            "bíonn",
+            true
+          ],
+          [
+            "bheadh",
+            "beadh",
+            true
+          ],
+          [
+            "bhaint",
+            "baint",
+            true
+          ],
+          [
+            "bhonn",
+            "bonn",
+            true
+          ],
+          [
+            "bhain",
+            "bain",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage1_seed_prefixes",
+        "step": 9,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:45:49+00:00"
+    },
+    {
+      "id": "r010_pref_bp_p",
+      "kind": "prefix",
+      "old": "bp",
+      "new": "p",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "The prefix 'bp' is consistently lenited to 'p' in the examples, and the rule is productive with corpus attestation.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 3,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 3,
+        "corpus_candidates_checked": 61,
+        "corpus_attested_hits": 35,
+        "corpus_attestation_rate": 0.5738,
+        "evidence_ids": [
+          "3207/21",
+          "4224/24",
+          "4224/28"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "bpobal",
+            "pobal",
+            true
+          ],
+          [
+            "bpróiseas",
+            "próiseas",
+            true
+          ],
+          [
+            "bplean",
+            "plean",
+            true
+          ],
+          [
+            "bparlaimint",
+            "parlaimint",
+            true
+          ],
+          [
+            "bpointe",
+            "pointe",
+            true
+          ],
+          [
+            "bpleananna",
+            "pleananna",
+            true
+          ],
+          [
+            "bpáirtí",
+            "páirtí",
+            true
+          ],
+          [
+            "bpostanna",
+            "postanna",
+            true
+          ],
+          [
+            "bpobail",
+            "pobail",
+            true
+          ],
+          [
+            "bpolasaí",
+            "polasaí",
+            true
+          ],
+          [
+            "bpáistí",
+            "páistí",
+            true
+          ],
+          [
+            "bpáirc",
+            "páirc",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage1_seed_prefixes",
+        "step": 10,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:45:56+00:00"
+    },
+    {
+      "id": "r011_pref_gh_g",
+      "kind": "prefix",
+      "old": "gh",
+      "new": "g",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "This rule represents a productive lenition pattern in Irish, where the prefix 'gh' is lenited to 'g' before a vowel. The rule is supported by multiple corpus attestations and examples.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 2,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 2,
+        "corpus_candidates_checked": 173,
+        "corpus_attested_hits": 87,
+        "corpus_attestation_rate": 0.5029,
+        "evidence_ids": [
+          "932/35",
+          "3322/40"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "ghaeltacht",
+            "gaeltacht",
+            true
+          ],
+          [
+            "ghaeilge",
+            "gaeilge",
+            true
+          ],
+          [
+            "ghaeltachta",
+            "gaeltachta",
+            true
+          ],
+          [
+            "ghlacadh",
+            "glacadh",
+            true
+          ],
+          [
+            "ghlac",
+            "glac",
+            true
+          ],
+          [
+            "gheall",
+            "geall",
+            true
+          ],
+          [
+            "ghnáth",
+            "gnáth",
+            false
+          ],
+          [
+            "ghníomhaíochtaí",
+            "gníomhaíochtaí",
+            true
+          ],
+          [
+            "ghearradh",
+            "gearradh",
+            true
+          ],
+          [
+            "ghrúpaí",
+            "grúpaí",
+            true
+          ],
+          [
+            "ghinearálta",
+            "ginearálta",
+            true
+          ],
+          [
+            "ghnó",
+            "gnó",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage1_seed_prefixes",
+        "step": 11,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:46:05+00:00"
+    },
+    {
+      "id": "r012_pref_nd_d",
+      "kind": "prefix",
+      "old": "nd",
+      "new": "d",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "The prefix 'nd' is consistently lenited to 'd' in the examples, and the pattern is productive with corpus attestation.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 2,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 2,
+        "corpus_candidates_checked": 75,
+        "corpus_attested_hits": 43,
+        "corpus_attestation_rate": 0.5733,
+        "evidence_ids": [
+          "1479/21",
+          "3207/8"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "ndiaidh",
+            "diaidh",
+            false
+          ],
+          [
+            "ndóigh",
+            "dóigh",
+            true
+          ],
+          [
+            "ndéantar",
+            "déantar",
+            true
+          ],
+          [
+            "ndaoine",
+            "daoine",
+            true
+          ],
+          [
+            "ndáil",
+            "dáil",
+            true
+          ],
+          [
+            "ndéanann",
+            "déanann",
+            true
+          ],
+          [
+            "ndéanfaidh",
+            "déanfaidh",
+            true
+          ],
+          [
+            "ndeireadh",
+            "deireadh",
+            true
+          ],
+          [
+            "ndeachaigh",
+            "deachaigh",
+            false
+          ],
+          [
+            "ndearna",
+            "dearna",
+            false
+          ],
+          [
+            "ndéanfar",
+            "déanfar",
+            true
+          ],
+          [
+            "nduine",
+            "duine",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage1_seed_prefixes",
+        "step": 12,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:46:13+00:00"
+    },
+    {
+      "id": "r013_pref_ng_g",
+      "kind": "prefix",
+      "old": "ng",
+      "new": "g",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "This rule represents a productive lenition pattern in Irish, where the prefix 'ng' is lenited to 'g' before vowels, as seen in multiple corpus examples with high attestation rates.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 2,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 2,
+        "corpus_candidates_checked": 69,
+        "corpus_attested_hits": 41,
+        "corpus_attestation_rate": 0.5942,
+        "evidence_ids": [
+          "1544/16",
+          "1860/22"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "ngach",
+            "gach",
+            true
+          ],
+          [
+            "ngall",
+            "gall",
+            true
+          ],
+          [
+            "ngníomh",
+            "gníomh",
+            true
+          ],
+          [
+            "ngaoth",
+            "gaoth",
+            true
+          ],
+          [
+            "ngaeilge",
+            "gaeilge",
+            true
+          ],
+          [
+            "ngearán",
+            "gearán",
+            true
+          ],
+          [
+            "ngaeltacht",
+            "gaeltacht",
+            true
+          ],
+          [
+            "ngníomhaíocht",
+            "gníomhaíocht",
+            true
+          ],
+          [
+            "ngníomhaíochtaí",
+            "gníomhaíochtaí",
+            true
+          ],
+          [
+            "ngleic",
+            "gleic",
+            false
+          ],
+          [
+            "ngarraithe",
+            "garraithe",
+            false
+          ],
+          [
+            "ngannchuid",
+            "gannchuid",
+            false
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage1_seed_prefixes",
+        "step": 13,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:46:22+00:00"
+    },
+    {
+      "id": "r014_pref_mh_m",
+      "kind": "prefix",
+      "old": "mh",
+      "new": "m",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "This rule captures the lenition of 'mh' to 'm' before vowels, a common lenition pattern in Irish nouns, with strong corpus attestation.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 2,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 2,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 97,
+        "corpus_attestation_rate": 0.485,
+        "evidence_ids": [
+          "1911/13",
+          "3142/32"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "mhaith",
+            "maith",
+            true
+          ],
+          [
+            "mhór",
+            "mór",
+            true
+          ],
+          [
+            "mhéid",
+            "méid",
+            true
+          ],
+          [
+            "mhaoiniú",
+            "maoiniú",
+            true
+          ],
+          [
+            "mhaithe",
+            "maithe",
+            true
+          ],
+          [
+            "mheán",
+            "meán",
+            true
+          ],
+          [
+            "mháire",
+            "máire",
+            true
+          ],
+          [
+            "mhuintir",
+            "muintir",
+            true
+          ],
+          [
+            "mhic",
+            "mic",
+            true
+          ],
+          [
+            "mhac",
+            "mac",
+            true
+          ],
+          [
+            "mhealladh",
+            "mealladh",
+            true
+          ],
+          [
+            "mhaoin",
+            "maoin",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage1_seed_prefixes",
+        "step": 14,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:46:31+00:00"
+    },
+    {
+      "id": "r015_pref_fh_f",
+      "kind": "prefix",
+      "old": "fh",
+      "new": "f",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "This rule represents a productive lenition pattern in Irish, where the prefix 'fh' is lenited to 'f' before vowels. It is supported by corpus examples and attested transformations.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 2,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 2,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 120,
+        "corpus_attestation_rate": 0.6,
+        "evidence_ids": [
+          "2640/22",
+          "4036/14"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "fhorbairt",
+            "forbairt",
+            true
+          ],
+          [
+            "fháil",
+            "fáil",
+            true
+          ],
+          [
+            "fhéadfadh",
+            "féadfadh",
+            false
+          ],
+          [
+            "fhéidir",
+            "féidir",
+            true
+          ],
+          [
+            "fhaisnéis",
+            "faisnéis",
+            true
+          ],
+          [
+            "fhios",
+            "fios",
+            true
+          ],
+          [
+            "fhoireann",
+            "foireann",
+            true
+          ],
+          [
+            "fhoghlaim",
+            "foghlaim",
+            true
+          ],
+          [
+            "fhaigheann",
+            "faigheann",
+            true
+          ],
+          [
+            "fhág",
+            "fág",
+            true
+          ],
+          [
+            "fhonn",
+            "fonn",
+            true
+          ],
+          [
+            "fho-alt",
+            "fo-alt",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage1_seed_prefixes",
+        "step": 15,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:46:41+00:00"
+    },
+    {
+      "id": "r016_pref_ts_s",
+      "kind": "prefix",
+      "old": "ts",
+      "new": "s",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "This rule represents a productive lenition pattern in Irish, where the prefix 'ts' is lenited to 's' before a vowel. It is supported by multiple corpus examples and attested transformations.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 2,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 2,
+        "corpus_candidates_checked": 61,
+        "corpus_attested_hits": 30,
+        "corpus_attestation_rate": 0.4918,
+        "evidence_ids": [
+          "3942/17",
+          "4829/3"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "tseirbhís",
+            "seirbhís",
+            true
+          ],
+          [
+            "tseachtain",
+            "seachtain",
+            true
+          ],
+          [
+            "tsaoil",
+            "saoil",
+            true
+          ],
+          [
+            "tsamhraidh",
+            "samhraidh",
+            true
+          ],
+          [
+            "tsraith",
+            "sraith",
+            true
+          ],
+          [
+            "tslí",
+            "slí",
+            true
+          ],
+          [
+            "tsochaí",
+            "sochaí",
+            true
+          ],
+          [
+            "tsaol",
+            "saol",
+            true
+          ],
+          [
+            "tsolais",
+            "solais",
+            true
+          ],
+          [
+            "tslánaithe",
+            "slánaithe",
+            true
+          ],
+          [
+            "tsórt",
+            "sórt",
+            true
+          ],
+          [
+            "tsléibhe",
+            "sléibhe",
+            false
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage1_seed_prefixes",
+        "step": 16,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:46:52+00:00"
+    },
+    {
+      "id": "r017_pref_t-_empty",
+      "kind": "prefix",
+      "old": "t-",
+      "new": "",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 90,
+      "status": "accepted",
+      "rationale": "Productive t- lenition before vowels, with strong corpus attestation and clear morphological pattern.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 0,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 0,
+        "corpus_candidates_checked": 60,
+        "corpus_attested_hits": 48,
+        "corpus_attestation_rate": 0.8,
+        "evidence_ids": [],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "t-ábhar",
+            "ábhar",
+            true
+          ],
+          [
+            "t-aon",
+            "aon",
+            true
+          ],
+          [
+            "t-airgead",
+            "airgead",
+            true
+          ],
+          [
+            "t-athrú",
+            "athrú",
+            true
+          ],
+          [
+            "t-iomlán",
+            "iomlán",
+            true
+          ],
+          [
+            "t-am",
+            "am",
+            true
+          ],
+          [
+            "t-údar",
+            "údar",
+            true
+          ],
+          [
+            "t-aistriú",
+            "aistriú",
+            true
+          ],
+          [
+            "t-údarás",
+            "údarás",
+            true
+          ],
+          [
+            "t-eastát",
+            "eastát",
+            true
+          ],
+          [
+            "t-ainm",
+            "ainm",
+            true
+          ],
+          [
+            "t-athair",
+            "athair",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage2_unlabelled_rare_prefixes",
+        "step": 17,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:47:02+00:00"
+    },
+    {
+      "id": "r018_pref_n-_empty",
+      "kind": "prefix",
+      "old": "n-",
+      "new": "",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "The prefix 'n-' is consistently removed in the examples, with high attestation rate and corpus support. It represents a productive prefix removal rule in Irish.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 1,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 1,
+        "corpus_candidates_checked": 96,
+        "corpus_attested_hits": 69,
+        "corpus_attestation_rate": 0.7188,
+        "evidence_ids": [
+          "1036/4"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "n-áirítear",
+            "áirítear",
+            true
+          ],
+          [
+            "n-oileán",
+            "oileán",
+            true
+          ],
+          [
+            "n-ealaíon",
+            "ealaíon",
+            true
+          ],
+          [
+            "n-úsáid",
+            "úsáid",
+            true
+          ],
+          [
+            "n-iarrachtaí",
+            "iarrachtaí",
+            true
+          ],
+          [
+            "n-oibreacha",
+            "oibreacha",
+            true
+          ],
+          [
+            "n-éireoidh",
+            "éireoidh",
+            true
+          ],
+          [
+            "n-óg",
+            "óg",
+            true
+          ],
+          [
+            "n-acmhainní",
+            "acmhainní",
+            true
+          ],
+          [
+            "n-iasachtaí",
+            "iasachtaí",
+            true
+          ],
+          [
+            "n-athair",
+            "athair",
+            true
+          ],
+          [
+            "n-ábhar",
+            "ábhar",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage2_unlabelled_rare_prefixes",
+        "step": 18,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:47:13+00:00"
+    },
+    {
+      "id": "r019_pref_h_empty",
+      "kind": "prefix",
+      "old": "h",
+      "new": "",
+      "right_context_regex": "^[aeiouáéíóú]",
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "Productive h- prothesis before vowels, with corpus attestation and clear morphological pattern.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 3,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 3,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 124,
+        "corpus_attestation_rate": 0.62,
+        "evidence_ids": [
+          "1008/42",
+          "1479/9",
+          "3942/9"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "héireann",
+            "éireann",
+            true
+          ],
+          [
+            "haghaidh",
+            "aghaidh",
+            true
+          ],
+          [
+            "heorpa",
+            "eorpa",
+            false
+          ],
+          [
+            "háirithe",
+            "áirithe",
+            true
+          ],
+          [
+            "hiomlán",
+            "iomlán",
+            true
+          ],
+          [
+            "haon",
+            "aon",
+            true
+          ],
+          [
+            "haois",
+            "aois",
+            true
+          ],
+          [
+            "húdaráis",
+            "údaráis",
+            true
+          ],
+          [
+            "healaíona",
+            "ealaíona",
+            true
+          ],
+          [
+            "heagraíochtaí",
+            "eagraíochtaí",
+            true
+          ],
+          [
+            "heaglaise",
+            "eaglaise",
+            true
+          ],
+          [
+            "hathruithe",
+            "athruithe",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage2_unlabelled_rare_prefixes",
+        "step": 19,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:47:23+00:00"
+    },
+    {
+      "id": "r020_pref_ph_p",
+      "kind": "prefix",
+      "old": "ph",
+      "new": "p",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "The prefix 'ph' is consistently lenited to 'p' before vowels, as seen in multiple attested examples with corpus support.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 1,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 1,
+        "corpus_candidates_checked": 152,
+        "corpus_attested_hits": 74,
+        "corpus_attestation_rate": 0.4868,
+        "evidence_ids": [
+          "3142/43"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "phobail",
+            "pobail",
+            true
+          ],
+          [
+            "pháistí",
+            "páistí",
+            true
+          ],
+          [
+            "phobal",
+            "pobal",
+            true
+          ],
+          [
+            "pháirtí",
+            "páirtí",
+            true
+          ],
+          [
+            "phoiblí",
+            "poiblí",
+            true
+          ],
+          [
+            "pharlaimint",
+            "parlaimint",
+            true
+          ],
+          [
+            "phróiseas",
+            "próiseas",
+            true
+          ],
+          [
+            "phoist",
+            "poist",
+            true
+          ],
+          [
+            "phiarsaigh",
+            "piarsaigh",
+            false
+          ],
+          [
+            "phlean",
+            "plean",
+            true
+          ],
+          [
+            "pháiste",
+            "páiste",
+            true
+          ],
+          [
+            "pháirtithe",
+            "páirtithe",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage2_unlabelled_rare_prefixes",
+        "step": 20,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:47:33+00:00"
+    },
+    {
+      "id": "r021_pref_dt_t",
+      "kind": "prefix",
+      "old": "dt",
+      "new": "t",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "The prefix 'dt' is consistently lenited to 't' in the examples, with high attestation rate and corpus support for the transformation.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 1,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 1,
+        "corpus_candidates_checked": 128,
+        "corpus_attested_hits": 80,
+        "corpus_attestation_rate": 0.625,
+        "evidence_ids": [
+          "3142/4"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "dtaobh",
+            "taobh",
+            true
+          ],
+          [
+            "dtagraítear",
+            "tagraítear",
+            false
+          ],
+          [
+            "dtír",
+            "tír",
+            true
+          ],
+          [
+            "dtugtar",
+            "tugtar",
+            true
+          ],
+          [
+            "dtaca",
+            "taca",
+            true
+          ],
+          [
+            "dteagmháil",
+            "teagmháil",
+            true
+          ],
+          [
+            "dtús",
+            "tús",
+            true
+          ],
+          [
+            "dtreo",
+            "treo",
+            true
+          ],
+          [
+            "dteangacha",
+            "teangacha",
+            true
+          ],
+          [
+            "dteideal",
+            "teideal",
+            true
+          ],
+          [
+            "dtiocfadh",
+            "tiocfadh",
+            false
+          ],
+          [
+            "dteannta",
+            "teannta",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage2_unlabelled_rare_prefixes",
+        "step": 21,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:47:44+00:00"
+    },
+    {
+      "id": "r022_pref_sh_s",
+      "kind": "prefix",
+      "old": "sh",
+      "new": "s",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "accepted",
+      "rationale": "The prefix 'sh' consistently lenites to 's' before vowels, as seen in multiple attested examples with corpus support. This is a productive lenition pattern in Irish.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 1,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 1,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 102,
+        "corpus_attestation_rate": 0.51,
+        "evidence_ids": [
+          "4563/11"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "sholáthar",
+            "soláthar",
+            true
+          ],
+          [
+            "shaoránaigh",
+            "saoránaigh",
+            true
+          ],
+          [
+            "shampla",
+            "sampla",
+            true
+          ],
+          [
+            "shin",
+            "sin",
+            true
+          ],
+          [
+            "sheirbhísí",
+            "seirbhísí",
+            true
+          ],
+          [
+            "shóisialta",
+            "sóisialta",
+            true
+          ],
+          [
+            "shráid",
+            "sráid",
+            true
+          ],
+          [
+            "sheoladh",
+            "seoladh",
+            true
+          ],
+          [
+            "shaol",
+            "saol",
+            true
+          ],
+          [
+            "shíniú",
+            "síniú",
+            true
+          ],
+          [
+            "shlí",
+            "slí",
+            true
+          ],
+          [
+            "shaothar",
+            "saothar",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage2_unlabelled_rare_prefixes",
+        "step": 22,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:47:56+00:00"
+    },
+    {
+      "id": "r023_suff_a_empty",
+      "kind": "suffix",
+      "old": "a",
+      "new": "",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 40,
+      "status": "accepted",
+      "rationale": "Productive suffix rule for removing the final 'a' in certain nouns, supported by corpus attestation.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 14,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 12,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 48,
+        "corpus_attestation_rate": 0.24,
+        "evidence_ids": [
+          "1036/8",
+          "1810/5",
+          "2048/3",
+          "3141/22",
+          "3142/45",
+          "3322/16",
+          "3570/3",
+          "3768/29",
+          "4017/14",
+          "4209/5",
+          "4209/19",
+          "4469/8",
+          "4829/29",
+          "4829/31"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "átha",
+            "áth",
+            true
+          ],
+          [
+            "gaeltachta",
+            "gaeltacht",
+            true
+          ],
+          [
+            "lena",
+            "len",
+            false
+          ],
+          [
+            "bliana",
+            "blian",
+            false
+          ],
+          [
+            "náisiúnta",
+            "náisiúnt",
+            false
+          ],
+          [
+            "éagsúla",
+            "éagsúl",
+            false
+          ],
+          [
+            "déanta",
+            "déant",
+            false
+          ],
+          [
+            "teanga",
+            "teang",
+            false
+          ],
+          [
+            "forbartha",
+            "forbarth",
+            false
+          ],
+          [
+            "sibhialta",
+            "sibhialt",
+            false
+          ],
+          [
+            "idirnáisiúnta",
+            "idirnáisiúnt",
+            false
+          ],
+          [
+            "heorpa",
+            "heorp",
+            false
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage3_seed_suffixes",
+        "step": 23,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:48:06+00:00"
+    },
+    {
+      "id": "r024_suff_í_empty",
+      "kind": "suffix",
+      "old": "í",
+      "new": "",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 40,
+      "status": "accepted",
+      "rationale": "The suffix 'í' is a productive genitive plural marker in Irish, and it is attested in the corpus with sufficient frequency to justify the rule.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 10,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 10,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 90,
+        "corpus_attestation_rate": 0.45,
+        "evidence_ids": [
+          "1036/17",
+          "2035/20",
+          "2627/18",
+          "3141/3",
+          "3141/24",
+          "3142/12",
+          "3142/21",
+          "3207/31",
+          "3781/16",
+          "3841/8"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "seirbhísí",
+            "seirbhís",
+            true
+          ],
+          [
+            "páistí",
+            "páist",
+            false
+          ],
+          [
+            "poiblí",
+            "poibl",
+            false
+          ],
+          [
+            "pháistí",
+            "pháist",
+            false
+          ],
+          [
+            "imeachtaí",
+            "imeachta",
+            true
+          ],
+          [
+            "gnóthaí",
+            "gnótha",
+            true
+          ],
+          [
+            "gcónaí",
+            "gcóna",
+            false
+          ],
+          [
+            "páirtí",
+            "páirt",
+            true
+          ],
+          [
+            "cúrsaí",
+            "cúrsa",
+            true
+          ],
+          [
+            "comhlachtaí",
+            "comhlachta",
+            true
+          ],
+          [
+            "leanaí",
+            "leana",
+            false
+          ],
+          [
+            "pháirtí",
+            "pháirt",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage3_seed_suffixes",
+        "step": 24,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:48:16+00:00"
+    },
+    {
+      "id": "r025_suff_is_s",
+      "kind": "suffix",
+      "old": "is",
+      "new": "s",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 40,
+      "status": "accepted",
+      "rationale": "This rule captures the productive suffixal mutation of '-is' to '-s' in nouns, particularly in the genitive singular, with corpus attestation supporting its validity.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 7,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 6,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 70,
+        "corpus_attestation_rate": 0.35,
+        "evidence_ids": [
+          "1803/3",
+          "1860/13",
+          "2047/18",
+          "2048/13",
+          "3141/8",
+          "3570/15",
+          "3768/18"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "anois",
+            "anos",
+            false
+          ],
+          [
+            "údaráis",
+            "údarás",
+            true
+          ],
+          [
+            "oideachais",
+            "oideachas",
+            true
+          ],
+          [
+            "fhaisnéis",
+            "fhaisnés",
+            false
+          ],
+          [
+            "aontais",
+            "aontas",
+            true
+          ],
+          [
+            "riachtanais",
+            "riachtanas",
+            true
+          ],
+          [
+            "airgeadais",
+            "airgeadas",
+            true
+          ],
+          [
+            "eolais",
+            "eolas",
+            true
+          ],
+          [
+            "rialtais",
+            "rialtas",
+            true
+          ],
+          [
+            "faisnéis",
+            "faisnés",
+            false
+          ],
+          [
+            "bháis",
+            "bhás",
+            true
+          ],
+          [
+            "iarratais",
+            "iarratas",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage3_seed_suffixes",
+        "step": 25,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:48:27+00:00"
+    },
+    {
+      "id": "r026_suff_e_empty",
+      "kind": "suffix",
+      "old": "e",
+      "new": "",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 40,
+      "status": "accepted",
+      "rationale": "This rule removes the suffix 'e' from nouns, which is a productive genitive plural marker in Irish. It is supported by corpus attestation and aligns with existing suffix rules.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 3,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 3,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 44,
+        "corpus_attestation_rate": 0.22,
+        "evidence_ids": [
+          "3781/27",
+          "3925/6",
+          "4563/16"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "eile",
+            "eil",
+            false
+          ],
+          [
+            "bhaile",
+            "bhail",
+            true
+          ],
+          [
+            "duine",
+            "duin",
+            false
+          ],
+          [
+            "chéile",
+            "chéil",
+            false
+          ],
+          [
+            "daoine",
+            "daoin",
+            false
+          ],
+          [
+            "gaeilge",
+            "gaeilg",
+            false
+          ],
+          [
+            "aige",
+            "aig",
+            false
+          ],
+          [
+            "chomhairle",
+            "chomhairl",
+            false
+          ],
+          [
+            "comhairle",
+            "comhairl",
+            false
+          ],
+          [
+            "baile",
+            "bail",
+            true
+          ],
+          [
+            "áirithe",
+            "áirith",
+            false
+          ],
+          [
+            "réimse",
+            "réims",
+            false
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage3_seed_suffixes",
+        "step": 26,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:48:37+00:00"
+    },
+    {
+      "id": "r027_suff_igh_ch",
+      "kind": "suffix",
+      "old": "igh",
+      "new": "ch",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 40,
+      "status": "accepted",
+      "rationale": "This rule captures the productive suffix transformation of -igh to -ch in Irish nouns, supported by corpus attestation for valid forms.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 2,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 2,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 33,
+        "corpus_attestation_rate": 0.165,
+        "evidence_ids": [
+          "1544/23",
+          "3781/4"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "laistigh",
+            "laistch",
+            false
+          ],
+          [
+            "chuaigh",
+            "chuach",
+            false
+          ],
+          [
+            "éirigh",
+            "éirch",
+            false
+          ],
+          [
+            "shaoránaigh",
+            "shaoránach",
+            true
+          ],
+          [
+            "ndóigh",
+            "ndóch",
+            false
+          ],
+          [
+            "eorpaigh",
+            "eorpach",
+            true
+          ],
+          [
+            "teaghlaigh",
+            "teaghlach",
+            true
+          ],
+          [
+            "istigh",
+            "istch",
+            false
+          ],
+          [
+            "amuigh",
+            "amuch",
+            false
+          ],
+          [
+            "thosaigh",
+            "thosach",
+            true
+          ],
+          [
+            "léirigh",
+            "léirch",
+            false
+          ],
+          [
+            "phiarsaigh",
+            "phiarsach",
+            false
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage3_seed_suffixes",
+        "step": 27,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:48:48+00:00"
+    },
+    {
+      "id": "r028_suff_in_n",
+      "kind": "suffix",
+      "old": "in",
+      "new": "n",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 40,
+      "status": "accepted",
+      "rationale": "Productive suffix rule for noun pluralization, with corpus attestation and clear pattern.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 6,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 4,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 58,
+        "corpus_attestation_rate": 0.29,
+        "evidence_ids": [
+          "1860/18",
+          "2978/5",
+          "3141/11",
+          "3781/19",
+          "4829/25",
+          "4829/27"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "faoin",
+            "faon",
+            false
+          ],
+          [
+            "amháin",
+            "amhán",
+            false
+          ],
+          [
+            "freisin",
+            "freisn",
+            false
+          ],
+          [
+            "bhliain",
+            "bhlian",
+            false
+          ],
+          [
+            "bliain",
+            "blian",
+            false
+          ],
+          [
+            "ansin",
+            "ansn",
+            false
+          ],
+          [
+            "bhain",
+            "bhan",
+            false
+          ],
+          [
+            "rochtain",
+            "rochtan",
+            false
+          ],
+          [
+            "éigin",
+            "éign",
+            false
+          ],
+          [
+            "gréasáin",
+            "gréasán",
+            true
+          ],
+          [
+            "bailiúcháin",
+            "bailiúchán",
+            true
+          ],
+          [
+            "domhain",
+            "domhan",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage3_seed_suffixes",
+        "step": 28,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:48:57+00:00"
+    },
+    {
+      "id": "r029_suff_il_l",
+      "kind": "suffix",
+      "old": "il",
+      "new": "l",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 40,
+      "status": "accepted",
+      "rationale": "Productive suffix rule for noun pluralization, with corpus attestation for forms like 'pobail' -> 'pobal' and 'phobail' -> 'phobal'.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 6,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 4,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 32,
+        "corpus_attestation_rate": 0.16,
+        "evidence_ids": [
+          "1479/57",
+          "1860/5",
+          "3141/21",
+          "4224/14",
+          "4224/37",
+          "4829/43"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "bhfuil",
+            "bhful",
+            false
+          ],
+          [
+            "pobail",
+            "pobal",
+            true
+          ],
+          [
+            "fháil",
+            "fhál",
+            false
+          ],
+          [
+            "áitiúil",
+            "áitiúl",
+            false
+          ],
+          [
+            "phobail",
+            "phobal",
+            true
+          ],
+          [
+            "teidil",
+            "teidl",
+            false
+          ],
+          [
+            "tionscadail",
+            "tionscadal",
+            true
+          ],
+          [
+            "earnáil",
+            "earnál",
+            false
+          ],
+          [
+            "choinneáil",
+            "choinneál",
+            false
+          ],
+          [
+            "scoil",
+            "scol",
+            true
+          ],
+          [
+            "ceoil",
+            "ceol",
+            true
+          ],
+          [
+            "ollscoil",
+            "ollscol",
+            false
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage3_seed_suffixes",
+        "step": 29,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:49:08+00:00"
+    },
+    {
+      "id": "r030_suff_aí_empty",
+      "kind": "suffix",
+      "old": "aí",
+      "new": "",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 40,
+      "status": "accepted",
+      "rationale": "Productive suffix removal for nouns ending in -aí, with corpus attestation for validity.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 2,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 2,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 50,
+        "corpus_attestation_rate": 0.25,
+        "evidence_ids": [
+          "1014/20",
+          "3141/6"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "imeachtaí",
+            "imeacht",
+            true
+          ],
+          [
+            "gnóthaí",
+            "gnóth",
+            false
+          ],
+          [
+            "gcónaí",
+            "gcón",
+            false
+          ],
+          [
+            "cúrsaí",
+            "cúrs",
+            false
+          ],
+          [
+            "comhlachtaí",
+            "comhlacht",
+            true
+          ],
+          [
+            "leanaí",
+            "lean",
+            true
+          ],
+          [
+            "chúrsaí",
+            "chúrs",
+            false
+          ],
+          [
+            "chomhlachtaí",
+            "chomhlacht",
+            true
+          ],
+          [
+            "gníomhaíochtaí",
+            "gníomhaíocht",
+            true
+          ],
+          [
+            "cónaí",
+            "cón",
+            false
+          ],
+          [
+            "tograí",
+            "togr",
+            false
+          ],
+          [
+            "torthaí",
+            "torth",
+            false
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage3_seed_suffixes",
+        "step": 31,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:49:26+00:00"
+    },
+    {
+      "id": "r031_suff_anna_empty",
+      "kind": "suffix",
+      "old": "anna",
+      "new": "",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 40,
+      "status": "accepted",
+      "rationale": "Productive suffix for plural or genitive forms in Irish, with corpus attestation for valid transformations.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 3,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 3,
+        "corpus_candidates_checked": 162,
+        "corpus_attested_hits": 70,
+        "corpus_attestation_rate": 0.4321,
+        "evidence_ids": [
+          "1479/55",
+          "3942/7",
+          "3946/7"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "leabharlanna",
+            "leabharl",
+            false
+          ],
+          [
+            "deiseanna",
+            "deise",
+            true
+          ],
+          [
+            "scéimeanna",
+            "scéime",
+            true
+          ],
+          [
+            "scileanna",
+            "scile",
+            false
+          ],
+          [
+            "chéanna",
+            "ché",
+            false
+          ],
+          [
+            "scoileanna",
+            "scoile",
+            true
+          ],
+          [
+            "cóipeanna",
+            "cóipe",
+            false
+          ],
+          [
+            "ceisteanna",
+            "ceiste",
+            true
+          ],
+          [
+            "ceardlanna",
+            "ceardl",
+            false
+          ],
+          [
+            "áiseanna",
+            "áise",
+            true
+          ],
+          [
+            "pleananna",
+            "plean",
+            true
+          ],
+          [
+            "háiteanna",
+            "háite",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage3_seed_suffixes",
+        "step": 32,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:49:36+00:00"
+    },
+    {
+      "id": "r032_suff_la_il",
+      "kind": "suffix",
+      "old": "la",
+      "new": "il",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 40,
+      "status": "accepted",
+      "rationale": "Productive suffix rule for noun genitive plural, with corpus attestation and consistent transformation patterns.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 2,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 2,
+        "corpus_candidates_checked": 156,
+        "corpus_attested_hits": 62,
+        "corpus_attestation_rate": 0.3974,
+        "evidence_ids": [
+          "3142/6",
+          "3768/9"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "éagsúla",
+            "éagsúil",
+            true
+          ],
+          [
+            "áitiúla",
+            "áitiúil",
+            true
+          ],
+          [
+            "cothabhála",
+            "cothabháil",
+            true
+          ],
+          [
+            "shampla",
+            "shampil",
+            false
+          ],
+          [
+            "cúpla",
+            "cúpil",
+            false
+          ],
+          [
+            "béarla",
+            "béaril",
+            false
+          ],
+          [
+            "tharla",
+            "tharil",
+            false
+          ],
+          [
+            "chuala",
+            "chuail",
+            false
+          ],
+          [
+            "scéala",
+            "scéail",
+            false
+          ],
+          [
+            "dlíthiúla",
+            "dlíthiúil",
+            true
+          ],
+          [
+            "inniúla",
+            "inniúil",
+            true
+          ],
+          [
+            "stairiúla",
+            "stairiúil",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage3_seed_suffixes",
+        "step": 33,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:49:46+00:00"
+    },
+    {
+      "id": "r033_suff_id_ead",
+      "kind": "suffix",
+      "old": "id",
+      "new": "ead",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 40,
+      "status": "accepted",
+      "rationale": "Productive suffix rule for nouns ending in -id, which are lemmatized to -ead in the genitive or plural form, with corpus attestation supporting its validity.",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 2,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 2,
+        "corpus_candidates_checked": 181,
+        "corpus_attested_hits": 4,
+        "corpus_attestation_rate": 0.0221,
+        "evidence_ids": [
+          "3942/22",
+          "4563/6"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "chuid",
+            "chuead",
+            false
+          ],
+          [
+            "gcuid",
+            "gcuead",
+            false
+          ],
+          [
+            "úsáid",
+            "úsáead",
+            false
+          ],
+          [
+            "airgid",
+            "airgead",
+            true
+          ],
+          [
+            "mhéid",
+            "mhéead",
+            false
+          ],
+          [
+            "ionaid",
+            "ionaead",
+            false
+          ],
+          [
+            "leithéid",
+            "leithéead",
+            false
+          ],
+          [
+            "sráid",
+            "sráead",
+            false
+          ],
+          [
+            "staid",
+            "staead",
+            false
+          ],
+          [
+            "bhráid",
+            "bhráead",
+            false
+          ],
+          [
+            "shráid",
+            "shráead",
+            false
+          ],
+          [
+            "táimid",
+            "táimead",
+            false
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage3_seed_suffixes",
+        "step": 34,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:49:56+00:00"
+    }
+  ],
+  "rejected_rules": [
+    {
+      "id": "r001_pref_dao_du",
+      "kind": "prefix",
+      "old": "dao",
+      "new": "du",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 2,
+      "require_corpus_attestation": false,
+      "priority": 70,
+      "status": "rejected",
+      "rationale": "This rule captures the lenition of 'dao' to 'du' in the context of noun pluralization and mutation, with corpus attestation for valid forms like 'daoine->duine' and 'daoibh->duibh'. [Rejected: Fixes fewer than 2 distinct seed lemmas (1).]",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 4,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 1,
+        "corpus_candidates_checked": 12,
+        "corpus_attested_hits": 2,
+        "corpus_attestation_rate": 0.1667,
+        "evidence_ids": [
+          "932/31",
+          "1014/8",
+          "1544/3",
+          "3327/4"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "daoine",
+            "duine",
+            true
+          ],
+          [
+            "daonra",
+            "dunra",
+            false
+          ],
+          [
+            "daonlathach",
+            "dunlathach",
+            false
+          ],
+          [
+            "daonna",
+            "dunna",
+            false
+          ],
+          [
+            "daoibh",
+            "duibh",
+            true
+          ],
+          [
+            "daonáirimh",
+            "dunáirimh",
+            false
+          ],
+          [
+            "daortha",
+            "durtha",
+            false
+          ],
+          [
+            "daonnach",
+            "dunnach",
+            false
+          ],
+          [
+            "daonscoile",
+            "dunscoile",
+            false
+          ],
+          [
+            "daonnachtaí",
+            "dunnachtaí",
+            false
+          ],
+          [
+            "daonlathais",
+            "dunlathais",
+            false
+          ],
+          [
+            "daonáireamh",
+            "dunáireamh",
+            false
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage1_seed_prefixes",
+        "step": 1,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:44:52+00:00"
+    },
+    {
+      "id": "r002_pref_dao_du",
+      "kind": "prefix",
+      "old": "dao",
+      "new": "du",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 70,
+      "status": "rejected",
+      "rationale": "Productive lenition rule for 'dao' to 'du' with corpus attestation for valid forms. [Rejected: Fixes fewer than 2 distinct seed lemmas (1).]",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 4,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 1,
+        "corpus_candidates_checked": 12,
+        "corpus_attested_hits": 2,
+        "corpus_attestation_rate": 0.1667,
+        "evidence_ids": [
+          "932/31",
+          "1014/8",
+          "1544/3",
+          "3327/4"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "daoine",
+            "duine",
+            true
+          ],
+          [
+            "daonra",
+            "dunra",
+            false
+          ],
+          [
+            "daonlathach",
+            "dunlathach",
+            false
+          ],
+          [
+            "daonna",
+            "dunna",
+            false
+          ],
+          [
+            "daoibh",
+            "duibh",
+            true
+          ],
+          [
+            "daonáirimh",
+            "dunáirimh",
+            false
+          ],
+          [
+            "daortha",
+            "durtha",
+            false
+          ],
+          [
+            "daonnach",
+            "dunnach",
+            false
+          ],
+          [
+            "daonscoile",
+            "dunscoile",
+            false
+          ],
+          [
+            "daonnachtaí",
+            "dunnachtaí",
+            false
+          ],
+          [
+            "daonlathais",
+            "dunlathais",
+            false
+          ],
+          [
+            "daonáireamh",
+            "dunáireamh",
+            false
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage1_seed_prefixes",
+        "step": 2,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:44:57+00:00"
+    },
+    {
+      "id": "r034_suff_thaí_empty",
+      "kind": "suffix",
+      "old": "thaí",
+      "new": "",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 40,
+      "status": "rejected",
+      "rationale": "Productive suffix rule for removing '-thaí' from nouns, attested in corpus with reasonable frequency. [Rejected: Fixes fewer than 2 distinct seed lemmas (1).]",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 2,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 1,
+        "corpus_candidates_checked": 13,
+        "corpus_attested_hits": 5,
+        "corpus_attestation_rate": 0.3846,
+        "evidence_ids": [
+          "4224/13",
+          "4469/10"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "gnóthaí",
+            "gnó",
+            true
+          ],
+          [
+            "torthaí",
+            "tor",
+            true
+          ],
+          [
+            "comharthaí",
+            "comhar",
+            true
+          ],
+          [
+            "conarthaí",
+            "conar",
+            false
+          ],
+          [
+            "thorthaí",
+            "thor",
+            false
+          ],
+          [
+            "chonarthaí",
+            "chonar",
+            false
+          ],
+          [
+            "gconarthaí",
+            "gconar",
+            false
+          ],
+          [
+            "ghnóthaí",
+            "ghnó",
+            true
+          ],
+          [
+            "séadchomharthaí",
+            "séadchomhar",
+            false
+          ],
+          [
+            "chomharthaí",
+            "chomhar",
+            false
+          ],
+          [
+            "dea-thorthaí",
+            "dea-thor",
+            false
+          ],
+          [
+            "ngnóthaí",
+            "ngnó",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage3_seed_suffixes",
+        "step": 35,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:50:06+00:00"
+    },
+    {
+      "id": "r035_suff_thaí_empty",
+      "kind": "suffix",
+      "old": "thaí",
+      "new": "",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 40,
+      "status": "rejected",
+      "rationale": "Productive suffix rule for removing '-thaí' from nouns in the genitive singular, with corpus attestation. [Rejected: Fixes fewer than 2 distinct seed lemmas (1).]",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 2,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 1,
+        "corpus_candidates_checked": 13,
+        "corpus_attested_hits": 5,
+        "corpus_attestation_rate": 0.3846,
+        "evidence_ids": [
+          "4224/13",
+          "4469/10"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "gnóthaí",
+            "gnó",
+            true
+          ],
+          [
+            "torthaí",
+            "tor",
+            true
+          ],
+          [
+            "comharthaí",
+            "comhar",
+            true
+          ],
+          [
+            "conarthaí",
+            "conar",
+            false
+          ],
+          [
+            "thorthaí",
+            "thor",
+            false
+          ],
+          [
+            "chonarthaí",
+            "chonar",
+            false
+          ],
+          [
+            "gconarthaí",
+            "gconar",
+            false
+          ],
+          [
+            "ghnóthaí",
+            "ghnó",
+            true
+          ],
+          [
+            "séadchomharthaí",
+            "séadchomhar",
+            false
+          ],
+          [
+            "chomharthaí",
+            "chomhar",
+            false
+          ],
+          [
+            "dea-thorthaí",
+            "dea-thor",
+            false
+          ],
+          [
+            "ngnóthaí",
+            "ngnó",
+            true
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage3_seed_suffixes",
+        "step": 36,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:50:12+00:00"
+    },
+    {
+      "id": "r036_suff_ithe_th",
+      "kind": "suffix",
+      "old": "ithe",
+      "new": "th",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 40,
+      "status": "rejected",
+      "rationale": "Productive suffix rule for noun plurals, attested in 'tuaithe->tuath' and others, with corpus support. [Rejected: Fixes fewer than 2 distinct seed lemmas (1).]",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 2,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 1,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 3,
+        "corpus_attestation_rate": 0.015,
+        "evidence_ids": [
+          "4224/16",
+          "4469/13"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "áirithe",
+            "áirth",
+            false
+          ],
+          [
+            "tuaithe",
+            "tuath",
+            true
+          ],
+          [
+            "háirithe",
+            "háirth",
+            false
+          ],
+          [
+            "bunaithe",
+            "bunath",
+            false
+          ],
+          [
+            "aontaithe",
+            "aontath",
+            false
+          ],
+          [
+            "mhaithe",
+            "mhath",
+            false
+          ],
+          [
+            "dírithe",
+            "dírth",
+            false
+          ],
+          [
+            "fostaithe",
+            "fostath",
+            false
+          ],
+          [
+            "socruithe",
+            "socruth",
+            false
+          ],
+          [
+            "páirtithe",
+            "páirtth",
+            false
+          ],
+          [
+            "maoinithe",
+            "maointh",
+            false
+          ],
+          [
+            "cónaithe",
+            "cónath",
+            false
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage3_seed_suffixes",
+        "step": 37,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:50:23+00:00"
+    },
+    {
+      "id": "r037_suff_ithe_th",
+      "kind": "suffix",
+      "old": "ithe",
+      "new": "th",
+      "right_context_regex": null,
+      "left_context_regex": null,
+      "prev_words": [],
+      "min_stem_len": 3,
+      "require_corpus_attestation": true,
+      "priority": 40,
+      "status": "rejected",
+      "rationale": "Productive suffix rule for lemmatization of nouns ending in '-ithe' to '-th', with corpus attestation for 'tuaithe->tuath'. [Rejected: Fixes fewer than 2 distinct seed lemmas (1).]",
+      "revision_of": null,
+      "validation": {
+        "seed_corrected": 2,
+        "seed_broken": 0,
+        "distinct_lemmas_fixed": 1,
+        "corpus_candidates_checked": 200,
+        "corpus_attested_hits": 3,
+        "corpus_attestation_rate": 0.015,
+        "evidence_ids": [
+          "4224/16",
+          "4469/13"
+        ],
+        "counterexample_ids": [],
+        "sample_corpus_transformations": [
+          [
+            "áirithe",
+            "áirth",
+            false
+          ],
+          [
+            "tuaithe",
+            "tuath",
+            true
+          ],
+          [
+            "háirithe",
+            "háirth",
+            false
+          ],
+          [
+            "bunaithe",
+            "bunath",
+            false
+          ],
+          [
+            "aontaithe",
+            "aontath",
+            false
+          ],
+          [
+            "mhaithe",
+            "mhath",
+            false
+          ],
+          [
+            "dírithe",
+            "dírth",
+            false
+          ],
+          [
+            "fostaithe",
+            "fostath",
+            false
+          ],
+          [
+            "socruithe",
+            "socruth",
+            false
+          ],
+          [
+            "páirtithe",
+            "páirtth",
+            false
+          ],
+          [
+            "maoinithe",
+            "maointh",
+            false
+          ],
+          [
+            "cónaithe",
+            "cónath",
+            false
+          ]
+        ]
+      },
+      "produced_by": {
+        "run_id": "agent_qwen3_graph_full",
+        "model": "qwen3:8b",
+        "stage": "stage3_seed_suffixes",
+        "step": 38,
+        "prompt_version": "graph_fieldwork_v1"
+      },
+      "created_at": "2026-12-07T21:50:30+00:00"
+    }
+  ],
+  "metadata": {},
+  "created_at": "2026-12-07T21:44:41+00:00"
+}

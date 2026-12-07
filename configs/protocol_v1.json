@@ -1,0 +1,14 @@
+{
+  "protocol_version": "v1",
+  "dataset_name": "UD_Irish-IDT",
+  "release_commit": "a0f9f5aca253e793be73af2daf566fe3ff4e4aa8",
+  "license": "CC BY-SA 3.0",
+  "target_pos": "NOUN",
+  "normalization": "NFC+lower",
+  "seed_sentences": 50,
+  "seed_random_seed": 42,
+  "exclude_dev_duplicates_from_train": true,
+  "dev_common_slice_sentences": 42,
+  "dev_common_slice_seed": 2026,
+  "test_split_locked": true
+}

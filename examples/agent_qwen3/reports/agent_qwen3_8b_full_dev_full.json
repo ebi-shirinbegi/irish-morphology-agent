@@ -1,0 +1,546 @@
+{
+  "system_name": "agent_qwen3_8b_full",
+  "split_name": "dev_full",
+  "total_tokens": 2640,
+  "correct_tokens": 2072,
+  "token_accuracy": 0.7848,
+  "dedup_total_tokens": 2614,
+  "dedup_correct_tokens": 2052,
+  "dedup_token_accuracy": 0.785,
+  "unique_form_type_accuracy": 0.7527,
+  "lemma_macro_accuracy": 0.7627,
+  "bootstrap_ci_95": [
+    0.7662,
+    0.8022
+  ],
+  "by_generalization": {
+    "seen_form": {
+      "total": 440,
+      "correct": 432,
+      "accuracy": 0.9818
+    },
+    "all_unseen_forms": {
+      "total": 2200,
+      "correct": 1640,
+      "accuracy": 0.7455
+    },
+    "unseen_form_seen_lemma": {
+      "total": 330,
+      "correct": 236,
+      "accuracy": 0.7152
+    },
+    "unseen_lemma": {
+      "total": 1870,
+      "correct": 1404,
+      "accuracy": 0.7508
+    }
+  },
+  "by_category": {
+    "identity": {
+      "total": 1336,
+      "correct": 1272,
+      "accuracy": 0.9521
+    },
+    "prefix_lenition": {
+      "total": 459,
+      "correct": 439,
+      "accuracy": 0.9564
+    },
+    "suffix_inflection": {
+      "total": 413,
+      "correct": 134,
+      "accuracy": 0.3245
+    },
+    "mutation_plus_inflection": {
+      "total": 153,
+      "correct": 42,
+      "accuracy": 0.2745
+    },
+    "prefix_eclipsis": {
+      "total": 134,
+      "correct": 129,
+      "accuracy": 0.9627
+    },
+    "stem_or_irregular": {
+      "total": 55,
+      "correct": 5,
+      "accuracy": 0.0909
+    },
+    "prefix_t_prothesis": {
+      "total": 30,
+      "correct": 29,
+      "accuracy": 0.9667
+    },
+    "typo_foreign_abbr": {
+      "total": 26,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "prefix_other": {
+      "total": 22,
+      "correct": 12,
+      "accuracy": 0.5455
+    },
+    "prefix_h_prothesis": {
+      "total": 12,
+      "correct": 10,
+      "accuracy": 0.8333
+    }
+  },
+  "by_method": {
+    "identity": {
+      "total": 1361,
+      "correct": 983,
+      "accuracy": 0.7223
+    },
+    "prefix_rule": {
+      "total": 572,
+      "correct": 456,
+      "accuracy": 0.7972
+    },
+    "lexicon": {
+      "total": 440,
+      "correct": 432,
+      "accuracy": 0.9818
+    },
+    "suffix_rule": {
+      "total": 161,
+      "correct": 114,
+      "accuracy": 0.7081
+    },
+    "prefix_then_lexicon": {
+      "total": 61,
+      "correct": 61,
+      "accuracy": 1.0
+    },
+    "prefix_and_suffix": {
+      "total": 45,
+      "correct": 26,
+      "accuracy": 0.5778
+    }
+  },
+  "metadata": {
+    "run_summary": {
+      "run_id": "agent_qwen3_graph_full",
+      "model": "qwen3:8b",
+      "prompt_version": "graph_fieldwork_v1",
+      "steps_completed": 38,
+      "stop_reason": "completed_all_stages",
+      "resource_version": 38,
+      "active_rules_count": 31,
+      "rejected_rules_count": 6,
+      "accepted_updates": 31,
+      "invalid_calls": 0,
+      "wall_seconds": 348.2,
+      "total_input_tokens": 33934,
+      "total_output_tokens": 3242,
+      "total_cost_usd": 0.0
+    },
+    "num_active_rules": 31,
+    "rules": [
+      {
+        "id": "r017_pref_t-_empty",
+        "kind": "prefix",
+        "old": "t-",
+        "new": "",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 90,
+        "seed_wins": 0,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.8
+      },
+      {
+        "id": "r003_pref_bhf_f",
+        "kind": "prefix",
+        "old": "bhf",
+        "new": "f",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 70,
+        "seed_wins": 2,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.5493
+      },
+      {
+        "id": "r004_pref_ch_c",
+        "kind": "prefix",
+        "old": "ch",
+        "new": "c",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 70,
+        "seed_wins": 19,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.77
+      },
+      {
+        "id": "r005_pref_gc_c",
+        "kind": "prefix",
+        "old": "gc",
+        "new": "c",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 70,
+        "seed_wins": 9,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.695
+      },
+      {
+        "id": "r006_pref_dh_d",
+        "kind": "prefix",
+        "old": "dh",
+        "new": "d",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 70,
+        "seed_wins": 8,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.595
+      },
+      {
+        "id": "r007_pref_th_t",
+        "kind": "prefix",
+        "old": "th",
+        "new": "t",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 70,
+        "seed_wins": 6,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.59
+      },
+      {
+        "id": "r008_pref_mb_b",
+        "kind": "prefix",
+        "old": "mb",
+        "new": "b",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 70,
+        "seed_wins": 4,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.6847
+      },
+      {
+        "id": "r009_pref_bh_b",
+        "kind": "prefix",
+        "old": "bh",
+        "new": "b",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 70,
+        "seed_wins": 3,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.475
+      },
+      {
+        "id": "r010_pref_bp_p",
+        "kind": "prefix",
+        "old": "bp",
+        "new": "p",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 70,
+        "seed_wins": 3,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.5738
+      },
+      {
+        "id": "r011_pref_gh_g",
+        "kind": "prefix",
+        "old": "gh",
+        "new": "g",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 70,
+        "seed_wins": 2,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.5029
+      },
+      {
+        "id": "r012_pref_nd_d",
+        "kind": "prefix",
+        "old": "nd",
+        "new": "d",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 70,
+        "seed_wins": 2,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.5733
+      },
+      {
+        "id": "r013_pref_ng_g",
+        "kind": "prefix",
+        "old": "ng",
+        "new": "g",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 70,
+        "seed_wins": 2,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.5942
+      },
+      {
+        "id": "r014_pref_mh_m",
+        "kind": "prefix",
+        "old": "mh",
+        "new": "m",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 70,
+        "seed_wins": 2,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.485
+      },
+      {
+        "id": "r015_pref_fh_f",
+        "kind": "prefix",
+        "old": "fh",
+        "new": "f",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 70,
+        "seed_wins": 2,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.6
+      },
+      {
+        "id": "r016_pref_ts_s",
+        "kind": "prefix",
+        "old": "ts",
+        "new": "s",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 70,
+        "seed_wins": 2,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.4918
+      },
+      {
+        "id": "r018_pref_n-_empty",
+        "kind": "prefix",
+        "old": "n-",
+        "new": "",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 70,
+        "seed_wins": 1,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.7188
+      },
+      {
+        "id": "r020_pref_ph_p",
+        "kind": "prefix",
+        "old": "ph",
+        "new": "p",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": true,
+        "priority": 70,
+        "seed_wins": 1,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.4868
+      },
+      {
+        "id": "r021_pref_dt_t",
+        "kind": "prefix",
+        "old": "dt",
+        "new": "t",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 70,
+        "seed_wins": 1,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.625
+      },
+      {
+        "id": "r022_pref_sh_s",
+        "kind": "prefix",
+        "old": "sh",
+        "new": "s",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": false,
+        "priority": 70,
+        "seed_wins": 1,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.51
+      },
+      {
+        "id": "r019_pref_h_empty",
+        "kind": "prefix",
+        "old": "h",
+        "new": "",
+        "right_ctx": "^[aeiouáéíóú]",
+        "prev_words": [],
+        "corpus_guard": true,
+        "priority": 70,
+        "seed_wins": 3,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.62
+      },
+      {
+        "id": "r031_suff_anna_empty",
+        "kind": "suffix",
+        "old": "anna",
+        "new": "",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": true,
+        "priority": 40,
+        "seed_wins": 3,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.4321
+      },
+      {
+        "id": "r027_suff_igh_ch",
+        "kind": "suffix",
+        "old": "igh",
+        "new": "ch",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": true,
+        "priority": 40,
+        "seed_wins": 2,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.165
+      },
+      {
+        "id": "r025_suff_is_s",
+        "kind": "suffix",
+        "old": "is",
+        "new": "s",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": true,
+        "priority": 40,
+        "seed_wins": 7,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.35
+      },
+      {
+        "id": "r028_suff_in_n",
+        "kind": "suffix",
+        "old": "in",
+        "new": "n",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": true,
+        "priority": 40,
+        "seed_wins": 6,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.29
+      },
+      {
+        "id": "r029_suff_il_l",
+        "kind": "suffix",
+        "old": "il",
+        "new": "l",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": true,
+        "priority": 40,
+        "seed_wins": 6,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.16
+      },
+      {
+        "id": "r030_suff_aí_empty",
+        "kind": "suffix",
+        "old": "aí",
+        "new": "",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": true,
+        "priority": 40,
+        "seed_wins": 2,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.25
+      },
+      {
+        "id": "r032_suff_la_il",
+        "kind": "suffix",
+        "old": "la",
+        "new": "il",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": true,
+        "priority": 40,
+        "seed_wins": 2,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.3974
+      },
+      {
+        "id": "r033_suff_id_ead",
+        "kind": "suffix",
+        "old": "id",
+        "new": "ead",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": true,
+        "priority": 40,
+        "seed_wins": 2,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.0221
+      },
+      {
+        "id": "r023_suff_a_empty",
+        "kind": "suffix",
+        "old": "a",
+        "new": "",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": true,
+        "priority": 40,
+        "seed_wins": 14,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.24
+      },
+      {
+        "id": "r024_suff_í_empty",
+        "kind": "suffix",
+        "old": "í",
+        "new": "",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": true,
+        "priority": 40,
+        "seed_wins": 10,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.45
+      },
+      {
+        "id": "r026_suff_e_empty",
+        "kind": "suffix",
+        "old": "e",
+        "new": "",
+        "right_ctx": null,
+        "prev_words": [],
+        "corpus_guard": true,
+        "priority": 40,
+        "seed_wins": 3,
+        "seed_losses": 0,
+        "corpus_att_rate": 0.22
+      }
+    ]
+  }
+}
