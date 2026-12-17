@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 from typing import Any, Literal
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Response
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
@@ -55,6 +55,12 @@ class RuleProposalRequest(BaseModel):
 class SupersedeRequest(BaseModel):
     rule_id: str
     reason: str = ""
+
+
+class MinePatternsRequest(BaseModel):
+    kind: Literal["prefix", "suffix"] = "prefix"
+    top_k: int = 12
+    use_active_rules: bool = True
 
 
 def _discover_resources(runs_dir: Path, examples_dir: Path | None = None) -> dict[str, Path]:
@@ -105,6 +111,10 @@ def create_app(
         version="0.1.0",
         description="Local REST tool API, resource explorer, run trace replay, and offline Irish lemmatizer.",
     )
+
+    @app.get("/favicon.ico")
+    def favicon() -> Response:
+        return Response(status_code=204)
 
     @app.get("/api/health")
     def health() -> dict[str, Any]:
@@ -181,6 +191,22 @@ def create_app(
     @app.post("/api/tools/supersede_rule")
     def api_supersede_rule(req: SupersedeRequest) -> dict[str, Any]:
         return toolkit.supersede_rule(rule_id=req.rule_id, reason=req.reason)
+
+    @app.post("/api/tools/mine_patterns")
+    def api_mine_patterns(req: MinePatternsRequest) -> dict[str, Any]:
+        return toolkit.mine_residual_patterns(
+            kind=req.kind,
+            top_k=req.top_k,
+            use_active_rules=req.use_active_rules,
+        )
+
+    @app.get("/api/tools/mine_unlabelled_prefixes")
+    def api_mine_unlabelled_prefixes(top_k: int = 8) -> list[dict[str, Any]]:
+        return toolkit.mine_unlabelled_prefix_candidates(top_k=top_k)
+
+    @app.get("/api/tools/resource_snapshot")
+    def api_tools_resource_snapshot() -> dict[str, Any]:
+        return toolkit.resource.model_dump()
 
     # ------------------------------------------------------------------
     # Saved Runs, Observability Traces, Reports & Explainable Lemmatizer
@@ -286,85 +312,355 @@ _DASHBOARD_HTML = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Irish Morphology Agent: Workbench &amp; Replay</title>
+<title>Irish Morphology Agent: Lexicon &amp; Rule Folio</title>
 <style>
-  :root { --bg: #0f172a; --card: #1e293b; --muted: #94a3b8; --text: #f1f5f9; --accent: #38bdf8; --ok: #4ade80; --warn: #fbbf24; --bad: #f87171; --border: #334155; }
+  :root {
+    --bg: #F6F1E7;
+    --card: #FCF9F2;
+    --ink: #1F2421;
+    --muted: #625B50;
+    --moss: #1E4635;
+    --moss-soft: #E8EFEA;
+    --ochre: #9A6B24;
+    --ochre-soft: #F7EFE0;
+    --bad: #8B2E2E;
+    --bad-soft: #F7E8E8;
+    --border: #DDD4C3;
+    --border-strong: #C5B9A2;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-  header { padding: 18px 28px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-  header h1 { margin: 0; font-size: 1.25rem; }
-  header .badge { background: #1d4ed8; color: #dbeafe; font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; }
-  main { max-width: 1180px; margin: 24px auto; padding: 0 20px 60px; display: grid; gap: 20px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
-  .card h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--accent); }
-  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
-  label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
-  input, select, button { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: #0f172a; color: var(--text); }
-  button { background: var(--accent); color: #0f172a; font-weight: 600; cursor: pointer; border: none; }
-  button:hover { opacity: 0.9; }
-  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; background: #0f172a; border: 1px solid var(--border); margin-right: 6px; }
-  .pill.ok { color: var(--ok); border-color: #166534; }
-  .pill.bad { color: var(--bad); border-color: #7f1d1d; }
-  .pill.warn { color: var(--warn); border-color: #78350f; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 8px; }
-  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; }
-  code { background: #0f172a; padding: 2px 5px; border-radius: 4px; font-size: 0.84rem; }
-  .result-box { margin-top: 12px; padding: 12px 14px; background: #0f172a; border-radius: 8px; border: 1px solid var(--border); }
-  .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
-  .tab { background: #0f172a; color: var(--muted); border: 1px solid var(--border); }
-  .tab.active { background: var(--accent); color: #0f172a; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+  }
+  header.masthead {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 26px 24px 16px;
+    border-bottom: 3px double var(--border-strong);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .masthead-kicker {
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  header.masthead h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.65rem;
+    letter-spacing: -0.01em;
+    color: var(--moss);
+  }
+  .masthead-sub {
+    margin: 3px 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.94rem;
+    color: var(--muted);
+  }
+  .status-line {
+    font-size: 0.82rem;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 4px;
+  }
+  main {
+    max-width: 1120px;
+    margin: 22px auto 64px;
+    padding: 0 24px;
+    display: grid;
+    gap: 22px;
+  }
+  .folio {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+    box-shadow: 0 1px 2px rgba(31, 36, 33, 0.04);
+  }
+  .folio h2 {
+    margin: 0 0 14px;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--moss);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  input, select {
+    font: inherit;
+    padding: 8px 11px;
+    border-radius: 4px;
+    border: 1px solid var(--border-strong);
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+  input:focus, select:focus {
+    outline: 2px solid rgba(30, 70, 53, 0.22);
+    border-color: var(--moss);
+  }
+  button.primary {
+    font: inherit;
+    padding: 9px 18px;
+    border-radius: 4px;
+    border: 1px solid var(--moss);
+    background: var(--moss);
+    color: #FCF9F2;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.primary:hover { background: #163628; }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .chips-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-style: italic;
+    font-family: var(--serif);
+    margin-right: 2px;
+  }
+  .chip {
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    padding: 3px 10px;
+    border-radius: 3px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .chip:hover {
+    border-color: var(--moss);
+    background: var(--moss-soft);
+    color: var(--moss);
+  }
+  .entry-box {
+    margin-top: 16px;
+    padding: 15px 18px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--moss);
+    border-radius: 4px;
+  }
+  .entry-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .headword {
+    font-family: var(--serif);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--moss);
+  }
+  .entry-meta {
+    margin-top: 6px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .derivation {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink);
+  }
+  .tabs {
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .tab {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 8px 2px;
+    margin-bottom: -1px;
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active {
+    color: var(--moss);
+    border-bottom-color: var(--moss);
+  }
+  .filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 10px 0 6px;
+  }
+  .filter-btn {
+    font: inherit;
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .filter-btn.active {
+    background: var(--moss);
+    border-color: var(--moss);
+    color: #FCF9F2;
+  }
+  .pill {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 3px;
+    font-size: 0.76rem;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    margin-right: 5px;
+  }
+  .pill.ok { color: var(--moss); background: var(--moss-soft); border-color: #B7CFC0; }
+  .pill.bad { color: var(--bad); background: var(--bad-soft); border-color: #E1BDBD; }
+  .pill.warn { color: var(--ochre); background: var(--ochre-soft); border-color: #E2CFA8; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    margin-top: 8px;
+  }
+  th {
+    text-align: left;
+    padding: 8px 10px;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    font-family: var(--serif);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:hover { background: rgba(246, 241, 231, 0.55); }
+  code {
+    font-family: var(--mono);
+    background: var(--bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    font-size: 0.83rem;
+  }
+  .mono { font-family: var(--mono); }
   .hidden { display: none; }
-  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .note { color: var(--muted); font-size: 0.88rem; }
 </style>
 </head>
 <body>
-<header>
-  <h1>Irish Morphology Agent: Fieldwork Workbench</h1>
+<header class="masthead">
   <div>
-    <span class="badge">M2 TAL · Université Paris Cité</span>
-    <span class="badge" id="healthBadge">Loading...</span>
+    <div class="masthead-kicker">Irish Morphology Agent · Fieldwork Folio</div>
+    <h1>Deilbhíocht na Gaeilge: Noun Lemmatization &amp; Rule Ledger</h1>
+    <p class="masthead-sub">M2 TAL, Université Paris Cité · Automated morphological rule induction and offline lookup</p>
   </div>
+  <div class="status-line" id="healthBadge">Loading local corpus...</div>
 </header>
+
 <main>
-  <section class="card">
-    <h2>1. Select Resource Snapshot &amp; Interactive Offline Lemmatizer</h2>
+  <section class="folio">
+    <h2>1. Dictionary Lookup &amp; Derivation</h2>
     <div class="row">
-      <label style="min-width: 280px;">Saved Resource / Run (Replay)
+      <label style="min-width: 280px; flex: 1;">Saved Resource Snapshot (Replay)
         <select id="runSelect"></select>
       </label>
-      <label>Preceding word (optional)
-        <input id="prevInput" placeholder="e.g. na, an, i, go" value="i" style="width: 140px;">
+      <label>Preceding word
+        <input id="prevInput" placeholder="e.g. an, i, na, go" value="an" style="width: 145px;">
       </label>
-      <label>Irish noun form
-        <input id="formInput" placeholder="e.g. fhear, gcimí, bhfód" value="gcéile" style="width: 200px;">
+      <label>Irish surface form
+        <input id="formInput" placeholder="e.g. fhear, gcéile, t-ainm" value="fhear" style="width: 205px;">
       </label>
-      <button id="lemBtn">Lemmatize</button>
+      <button id="lemBtn" class="primary">Look up</button>
     </div>
-    <div id="lemResult" class="result-box">Enter a form and click <strong>Lemmatize</strong> to inspect the deterministic rule chain.</div>
+
+    <div class="chips">
+      <span class="chips-label">Try examples:</span>
+      <button type="button" class="chip" data-prev="an" data-form="fhear">an fhear (lenition)</button>
+      <button type="button" class="chip" data-prev="i" data-form="gcéile">i gcéile (eclipsis)</button>
+      <button type="button" class="chip" data-prev="an" data-form="t-ainm">an t-ainm (t-prothesis)</button>
+      <button type="button" class="chip" data-prev="na" data-form="hoíche">na hoíche (h-prothesis)</button>
+      <button type="button" class="chip" data-prev="i" data-form="dteangacha">i dteangacha (eclipsis)</button>
+      <button type="button" class="chip" data-prev="an" data-form="bhfód">an bhfód (bhf eclipsis)</button>
+    </div>
+
+    <div id="lemResult" class="entry-box">Select a resource and enter an Irish noun form to view its lemma and rule chain.</div>
   </section>
 
-  <section class="card">
+  <section class="folio">
     <div class="tabs">
       <button class="tab active" data-tab="rulesTab">Persisted Rules &amp; Evidence</button>
-      <button class="tab" data-tab="reportsTab">Evaluation Reports</button>
+      <button class="tab" data-tab="reportsTab">Evaluation Tables</button>
       <button class="tab" data-tab="tracesTab">Run Traces (Observability)</button>
     </div>
 
     <div id="rulesTab">
-      <div id="resourceMeta" style="margin-bottom: 10px; color: var(--muted); font-size: 0.9rem;"></div>
+      <div id="resourceMeta" class="note"></div>
+      <div class="filters">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="accepted">Accepted</button>
+        <button type="button" class="filter-btn" data-filter="rejected">Rejected</button>
+        <button type="button" class="filter-btn" data-filter="prefix">Prefix rules</button>
+        <button type="button" class="filter-btn" data-filter="suffix">Suffix rules</button>
+      </div>
       <table>
-        <thead><tr><th>Rule ID</th><th>Kind</th><th>Transform</th><th>Constraints</th><th>Seed (+ / -)</th><th>Corpus Attest.</th><th>Status</th></tr></thead>
+        <thead>
+          <tr><th>Rule ID</th><th>Kind</th><th>Transform</th><th>Constraints</th><th>Seed (+ / -)</th><th>Corpus Attest.</th><th>Status</th></tr>
+        </thead>
         <tbody id="rulesBody"></tbody>
       </table>
     </div>
 
     <div id="reportsTab" class="hidden">
-      <div id="reportsContainer" style="color: var(--muted);">Select a run with saved evaluation reports.</div>
+      <div id="reportsContainer" class="note">Select a run with saved evaluation reports.</div>
     </div>
 
     <div id="tracesTab" class="hidden">
-      <div id="tracesMeta" style="margin-bottom: 8px; color: var(--muted); font-size: 0.88rem;"></div>
+      <div id="tracesMeta" class="note" style="margin-bottom: 8px;"></div>
       <table>
         <thead><tr><th>Step</th><th>Type</th><th>Actor</th><th>Latency / Tokens</th><th>Details</th></tr></thead>
         <tbody id="tracesBody"></tbody>
@@ -372,13 +668,16 @@ _DASHBOARD_HTML = """<!doctype html>
     </div>
   </section>
 </main>
+
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cachedRules = [];
+let activeFilter = 'all';
 
 async function loadHealth() {
   const h = await (await fetch('/api/health')).json();
-  $('healthBadge').textContent = `Offline API Ready · Seed=${h.seed_nouns} · Vocab=${h.unlabelled_vocab_types}`;
+  $('healthBadge').textContent = `Offline API Ready · Seed: ${h.seed_nouns} nouns · Corpus: ${h.unlabelled_vocab_types} types`;
 }
 
 async function loadRuns() {
@@ -391,6 +690,9 @@ async function loadRuns() {
     opt.textContent = `${r.id} (v${r.version}, ${r.active_rules} rules, ${r.lexicon_size} lex)`;
     sel.appendChild(opt);
   }
+  const preferred = ['examples/agent_qwen3', 'agent_qwen3_graph_full'];
+  const match = preferred.find(id => data.runs.some(r => r.id === id));
+  if (match) sel.value = match;
   if (data.runs.length > 0) {
     await inspectSelectedRun();
     await runLemmatize();
@@ -405,24 +707,29 @@ async function runLemmatize() {
   const url = `/api/lemmatize?form=${encodeURIComponent(form)}&prev_word=${encodeURIComponent(prev)}` + (runId ? `&run_id=${encodeURIComponent(runId)}` : '');
   const data = await (await fetch(url)).json();
   const p = data.prediction;
-  const chain = (p.intermediate_forms || []).map(x => `<code>${esc(x)}</code>`).join(' &rarr; ');
+  const chain = (p.intermediate_forms || []).map(x => `<em>${esc(x)}</em>`).join(' &rarr; ');
   const rules = (p.applied_rules || []).length ? p.applied_rules.map(r => `<span class="pill ok">${esc(r)}</span>`).join('') : '<span class="pill">none</span>';
   $('lemResult').innerHTML = `
-    <div>Predicted lemma: <strong style="font-size:1.15rem;color:var(--ok)">${esc(p.predicted_lemma)}</strong>
-    &nbsp;<span class="pill">${esc(p.method)}</span>
-    <span class="pill">resource: ${esc(data.resource_name)} v${data.resource_version}</span></div>
-    <div style="margin-top:6px;color:var(--muted);">Derivation: ${chain || esc(p.form)} &nbsp;|&nbsp; Applied rules: ${rules}</div>`;
+    <div class="entry-head">
+      <span class="headword">${esc(p.predicted_lemma)}</span>
+      <span class="pill ok">${esc(p.method)}</span>
+      <span class="pill">${esc(data.resource_name)} v${data.resource_version}</span>
+    </div>
+    <div class="entry-meta">
+      Derivation: <span class="derivation">${chain || esc(p.form)}</span>
+      &nbsp;|&nbsp; Applied rules: ${rules}
+    </div>`;
 }
 
-async function inspectSelectedRun() {
-  const runId = $('runSelect').value;
-  if (!runId) return;
-  const res = await (await fetch(`/api/resource?run_id=${encodeURIComponent(runId)}`)).json();
-  const active = (res.rules || []).filter(r => r.status === 'accepted');
-  const rejected = res.rejected_rules || [];
-  $('resourceMeta').innerHTML = `<strong>${esc(res.name)}</strong> (v${res.version}): ${esc(res.description || '')} | Lexicon: ${Object.keys(res.lexicon || {}).length} forms | Active rules: ${active.length} | Rejected hypotheses: ${rejected.length}`;
-  const allRules = [...active, ...rejected.slice(0, 20)];
-  $('rulesBody').innerHTML = allRules.map(r => {
+function renderRules() {
+  const filtered = cachedRules.filter(r => {
+    if (activeFilter === 'accepted') return r.status === 'accepted';
+    if (activeFilter === 'rejected') return r.status === 'rejected';
+    if (activeFilter === 'prefix') return r.kind === 'prefix';
+    if (activeFilter === 'suffix') return r.kind === 'suffix';
+    return true;
+  });
+  $('rulesBody').innerHTML = filtered.map(r => {
     const c = [];
     if (r.right_context_regex) c.push(`right:/${r.right_context_regex}/`);
     if (r.left_context_regex) c.push(`left:/${r.left_context_regex}/`);
@@ -439,9 +746,19 @@ async function inspectSelectedRun() {
       <td>${((v.corpus_attestation_rate ?? 0) * 100).toFixed(1)}% (${v.corpus_attested_hits ?? 0}/${v.corpus_candidates_checked ?? 0})</td>
       <td><span class="pill ${statusCls}">${esc(r.status)}</span></td>
     </tr>`;
-  }).join('') || '<tr><td colspan="7" style="color:var(--muted)">No rules in this resource.</td></tr>';
+  }).join('') || '<tr><td colspan="7" class="note">No matching rules in this view.</td></tr>';
+}
 
-  // Reports
+async function inspectSelectedRun() {
+  const runId = $('runSelect').value;
+  if (!runId) return;
+  const res = await (await fetch(`/api/resource?run_id=${encodeURIComponent(runId)}`)).json();
+  const active = (res.rules || []).filter(r => r.status === 'accepted');
+  const rejected = res.rejected_rules || [];
+  cachedRules = [...active, ...rejected.slice(0, 25)];
+  $('resourceMeta').innerHTML = `<strong>${esc(res.name)}</strong> (v${res.version}): ${esc(res.description || '')} | Lexicon: ${Object.keys(res.lexicon || {}).length} forms | Active rules: ${active.length} | Rejected: ${rejected.length}`;
+  renderRules();
+
   const repData = await (await fetch(`/api/reports?run_id=${encodeURIComponent(runId)}`)).json();
   if (repData.reports && repData.reports.length) {
     $('reportsContainer').innerHTML = `<table>
@@ -463,7 +780,6 @@ async function inspectSelectedRun() {
     $('reportsContainer').textContent = 'No saved evaluation reports in this run directory.';
   }
 
-  // Traces
   const trData = await (await fetch(`/api/traces?run_id=${encodeURIComponent(runId)}`)).json();
   $('tracesMeta').textContent = `Replay mode · Showing ${trData.events.length} of ${trData.count} recorded trace events.`;
   $('tracesBody').innerHTML = trData.events.slice(0, 60).map(e => `<tr>
@@ -471,8 +787,8 @@ async function inspectSelectedRun() {
     <td><span class="pill">${esc(e.event_type)}</span></td>
     <td class="mono">${esc(e.actor)}</td>
     <td class="mono">${e.latency_seconds != null ? e.latency_seconds.toFixed(2)+'s' : '-'} · in:${e.input_tokens ?? '-'} out:${e.output_tokens ?? '-'} ${e.cache_hit ? '(cache)' : ''}</td>
-    <td class="mono" style="font-size:0.78rem;max-width:460px;word-break:break-word">${esc(JSON.stringify(e.payload)).slice(0, 220)}</td>
-  </tr>`).join('') || '<tr><td colspan="5" style="color:var(--muted)">No trace events recorded for this run.</td></tr>';
+    <td class="mono" style="font-size:0.78rem;max-width:440px;word-break:break-word">${esc(JSON.stringify(e.payload)).slice(0, 220)}</td>
+  </tr>`).join('') || '<tr><td colspan="5" class="note">No trace events recorded for this run.</td></tr>';
 }
 
 document.querySelectorAll('.tab').forEach(btn => {
@@ -480,6 +796,21 @@ document.querySelectorAll('.tab').forEach(btn => {
     document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     ['rulesTab', 'reportsTab', 'tracesTab'].forEach(id => $(id).classList.toggle('hidden', id !== btn.dataset.tab));
+  });
+});
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    renderRules();
+  });
+});
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    $('prevInput').value = chip.dataset.prev;
+    $('formInput').value = chip.dataset.form;
+    runLemmatize();
   });
 });
 $('lemBtn').addEventListener('click', runLemmatize);
@@ -493,5 +824,5 @@ loadHealth().then(loadRuns);
 """
 
 
-# Default module-level ASGI app for `uvicorn irish_agent.api_server:app`
+# default module-level asgi app for uvicorn irish_agent.api_server:app
 app = create_app()

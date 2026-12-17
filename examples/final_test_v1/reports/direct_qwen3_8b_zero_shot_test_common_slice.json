@@ -1,0 +1,94 @@
+{
+  "system_name": "direct_qwen3_8b_zero_shot",
+  "split_name": "test_common_slice",
+  "total_tokens": 219,
+  "correct_tokens": 133,
+  "token_accuracy": 0.6073,
+  "dedup_total_tokens": 219,
+  "dedup_correct_tokens": 133,
+  "dedup_token_accuracy": 0.6073,
+  "unique_form_type_accuracy": 0.5955,
+  "lemma_macro_accuracy": 0.6068,
+  "bootstrap_ci_95": [
+    0.5185,
+    0.6792
+  ],
+  "by_generalization": {
+    "seen_form": {
+      "total": 40,
+      "correct": 29,
+      "accuracy": 0.725
+    },
+    "all_unseen_forms": {
+      "total": 179,
+      "correct": 104,
+      "accuracy": 0.581
+    },
+    "unseen_form_seen_lemma": {
+      "total": 16,
+      "correct": 7,
+      "accuracy": 0.4375
+    },
+    "unseen_lemma": {
+      "total": 163,
+      "correct": 97,
+      "accuracy": 0.5951
+    }
+  },
+  "by_category": {
+    "identity": {
+      "total": 113,
+      "correct": 96,
+      "accuracy": 0.8496
+    },
+    "prefix_lenition": {
+      "total": 43,
+      "correct": 17,
+      "accuracy": 0.3953
+    },
+    "suffix_inflection": {
+      "total": 36,
+      "correct": 12,
+      "accuracy": 0.3333
+    },
+    "prefix_eclipsis": {
+      "total": 13,
+      "correct": 7,
+      "accuracy": 0.5385
+    },
+    "mutation_plus_inflection": {
+      "total": 8,
+      "correct": 1,
+      "accuracy": 0.125
+    },
+    "stem_or_irregular": {
+      "total": 3,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "prefix_h_prothesis": {
+      "total": 2,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "typo_foreign_abbr": {
+      "total": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    }
+  },
+  "by_method": {
+    "direct_llm_zero_shot": {
+      "total": 219,
+      "correct": 133,
+      "accuracy": 0.6073
+    }
+  },
+  "metadata": {
+    "model": "qwen3:8b",
+    "total_latency_seconds": 212.55,
+    "total_input_tokens": 37739,
+    "total_output_tokens": 1919,
+    "cache_hits": 1
+  }
+}

@@ -6,11 +6,15 @@ import asyncio
 import json
 from pathlib import Path
 
+import httpx
 from fastapi.testclient import TestClient
 
+from irish_agent.agent import AgentConfig, MorphologyFieldworkAgent
 from irish_agent.api_server import create_app
 from irish_agent.data import DatasetBundle
+from irish_agent.http_client import HttpFieldworkClient
 from irish_agent.mcp_server import create_mcp_server
+from irish_agent.store import ResourceStore
 
 
 def test_fastapi_tool_api_and_dashboard(tmp_path: Path):
@@ -22,7 +26,8 @@ def test_fastapi_tool_api_and_dashboard(tmp_path: Path):
     )
     client = TestClient(app)
 
-    # Health and HTML UI
+    # health, favicon, and html ui
+    assert client.get("/favicon.ico").status_code == 204
     h = client.get("/api/health")
     assert h.status_code == 200
     assert h.json()["status"] == "ok"
@@ -80,3 +85,44 @@ def test_mcp_server_registers_and_executes_tools(tmp_path: Path):
         assert payload["seed_broken"] == 0
 
     asyncio.run(_run())
+
+
+def test_http_fieldwork_client_against_fastapi(tmp_path: Path):
+    # verify agent runs end-to-end through deployed fastapi tool endpoints
+    from irish_agent.providers import LLMResponse
+
+    class _StubProvider:
+        model = "stub"
+
+        def chat(self, messages, *, json_mode=True, tools=None, num_predict=None) -> LLMResponse:
+            cand = json.loads(messages[1]["content"])["candidate"]
+            kind = json.loads(messages[1]["content"])["kind"]
+            dec = {"action": "propose", "old": cand["old"], "new": cand["new"], "rationale": "ok"}
+            return LLMResponse(
+                content=json.dumps(dec),
+                parsed_json=dec,
+                tool_calls=[],
+                latency_seconds=0.01,
+                input_tokens=10,
+                output_tokens=10,
+                estimated_cost_usd=0.0,
+                cache_hit=False,
+                raw_model="stub",
+            )
+
+    bundle = DatasetBundle()
+    app = create_app(
+        runs_dir=tmp_path / "runs",
+        active_run_dir=tmp_path / "runs" / "api_live",
+        bundle=bundle,
+    )
+    with TestClient(app) as http_client:
+        remote_tk = HttpFieldworkClient("http://testserver", client=http_client)
+        local_store = ResourceStore(tmp_path / "local_trace")
+        cfg = AgentConfig(max_candidates_per_stage=2, allow_corpus_search=True, use_persistence=True)
+        agent = MorphologyFieldworkAgent(_StubProvider(), remote_tk, local_store, cfg, run_id="http_test")
+        summary = agent.run()
+        assert summary["stop_reason"] == "completed_all_stages"
+        assert summary["accepted_updates"] >= 2
+        snap = remote_tk.fetch_resource()
+        assert len(snap.active_rules()) >= 2

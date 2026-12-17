@@ -1,0 +1,644 @@
+[
+  {
+    "id": "460/13",
+    "form": "preátaí",
+    "prev_word": "ach",
+    "predicted": "preátaí",
+    "gold_lemma": "preáta",
+    "category": "suffix_inflection",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "unseen suffix or palatalization (preátaí -> preáta)",
+    "sentence": "Ach beo bocht a bheadh ar an té nach mbeadh aige ach preátaí tura."
+  },
+  {
+    "id": "458/13",
+    "form": "phoill",
+    "prev_word": "an",
+    "predicted": "poill",
+    "gold_lemma": "poll",
+    "category": "mutation_plus_inflection",
+    "method": "prefix_rule",
+    "applied_rules": [
+      "r020_pref_ph_p"
+    ],
+    "diagnosis": "mutation solved or missed alongside suffix change (got poill, need poll)",
+    "sentence": "'Bhail, tharraing siad leo go raibh siad os coinne an phoill chearnaigh atá sa bhinn mhór."
+  },
+  {
+    "id": "470/5",
+    "form": "cruinne",
+    "prev_word": "na",
+    "predicted": "cruinn",
+    "gold_lemma": "cruinne",
+    "category": "identity",
+    "method": "suffix_rule",
+    "applied_rules": [
+      "r026_suff_e_empty"
+    ],
+    "diagnosis": "false positive rule r026_suff_e_empty fired on uninflected base form",
+    "sentence": "Cur amú óige na cruinne a bhí sa dá chogadh dhomhanda a d'fhág a lorg fuilteach ar na mílte a chuaigh chun troda i bpáirceanna an áir san Eoraip agus níos mó faide ón bhaile."
+  },
+  {
+    "id": "470/28",
+    "form": "áir",
+    "prev_word": "an",
+    "predicted": "áir",
+    "gold_lemma": "ár",
+    "category": "stem_or_irregular",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "stem-internal vowel or suppletive alternation (áir -> ár)",
+    "sentence": "Cur amú óige na cruinne a bhí sa dá chogadh dhomhanda a d'fhág a lorg fuilteach ar na mílte a chuaigh chun troda i bpáirceanna an áir san Eoraip agus níos mó faide ón bhaile."
+  },
+  {
+    "id": "470/36",
+    "form": "bhaile",
+    "prev_word": "ón",
+    "predicted": "bail",
+    "gold_lemma": "baile",
+    "category": "prefix_lenition",
+    "method": "prefix_and_suffix",
+    "applied_rules": [
+      "r009_pref_bh_b",
+      "r026_suff_e_empty"
+    ],
+    "diagnosis": "missed lenition after 'ón'",
+    "sentence": "Cur amú óige na cruinne a bhí sa dá chogadh dhomhanda a d'fhág a lorg fuilteach ar na mílte a chuaigh chun troda i bpáirceanna an áir san Eoraip agus níos mó faide ón bhaile."
+  },
+  {
+    "id": "509/12",
+    "form": "neilean",
+    "prev_word": "na",
+    "predicted": "neilean",
+    "gold_lemma": "eilean",
+    "category": "prefix_eclipsis",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "missed eclipsis after 'na'",
+    "sentence": "Tá Eaglais Naomh Odhran anseo an eaglais a thóg Tiarnaí na nEilean agus é deisithe anois."
+  },
+  {
+    "id": "895/41",
+    "form": "t-amhránaí",
+    "prev_word": "an",
+    "predicted": "amhrán",
+    "gold_lemma": "amhránaí",
+    "category": "prefix_t_prothesis",
+    "method": "prefix_and_suffix",
+    "applied_rules": [
+      "r017_pref_t-_empty",
+      "r030_suff_aí_empty"
+    ],
+    "diagnosis": "missed t_prothesis after 'an'",
+    "sentence": "Teacht chun muintearais a bhí ann d'an-chuid daoine agus i measc na n-iardhaltaí bhí Muintir Uí Dhrisceoil as Béal Átha an Ghaorthaigh, Tammy Ní Laoire, tuairisceoir nuachta TG4, Áine Ní Shé as Dún Chaoin, an t-amhránaí Áine Uí Laoithe agus Máire Ní Chéilleachair as Raidió na Gaeltachta."
+  },
+  {
+    "id": "586/16",
+    "form": "hathréimiú",
+    "prev_word": "lena",
+    "predicted": "hathréimiú",
+    "gold_lemma": "athréimiú",
+    "category": "prefix_h_prothesis",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "missed h_prothesis after 'lena'",
+    "sentence": "Chuaigh an Ghaeilge chun cinn go mór san Fhichiú hAois de bhrí gur glacadh lena hathréimiú mar chuid d'obair an stáit."
+  },
+  {
+    "id": "534/4",
+    "form": "éisc",
+    "prev_word": "scoil",
+    "predicted": "éisc",
+    "gold_lemma": "iasc",
+    "category": "prefix_other",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "missed other after 'scoil'",
+    "sentence": "Bheadh an scoil éisc faoi lán siúil faoin uisce agus an t-iascaire ag iarraidh é a locadh chun líon trom a chaitheamh timpeall air."
+  },
+  {
+    "id": "461/18",
+    "form": "amhranaí",
+    "prev_word": "mar",
+    "predicted": "amhranaí",
+    "gold_lemma": "amhránaí",
+    "category": "typo_foreign_abbr",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "dataset typo, foreign word, or abbreviation (Case=Nom|Gender=Masc|Number=Sing|Typo=Yes)",
+    "sentence": "Ba é Bryan McFadden ón bPopghrúpa 'Westlife' agus Kerry Katona, cailín a bhíodh mar amhranaí sa ghrúpa 'Atomic Kitten', a bhí ag pósadh."
+  },
+  {
+    "id": "466/2",
+    "form": "foirne",
+    "prev_word": "caithfidh",
+    "predicted": "foirne",
+    "gold_lemma": "foireann",
+    "category": "suffix_inflection",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "unseen suffix or palatalization (foirne -> foireann)",
+    "sentence": "Caithfidh foirne úsáid a bhaint as na huimhreacha 4-15."
+  },
+  {
+    "id": "466/8",
+    "form": "huimhreacha",
+    "prev_word": "na",
+    "predicted": "uimhreacha",
+    "gold_lemma": "uimhir",
+    "category": "mutation_plus_inflection",
+    "method": "prefix_rule",
+    "applied_rules": [
+      "r019_pref_h_empty"
+    ],
+    "diagnosis": "mutation solved or missed alongside suffix change (got uimhreacha, need uimhir)",
+    "sentence": "Caithfidh foirne úsáid a bhaint as na huimhreacha 4-15."
+  },
+  {
+    "id": "479/34",
+    "form": "réalta",
+    "prev_word": "an",
+    "predicted": "réalt",
+    "gold_lemma": "réalta",
+    "category": "identity",
+    "method": "suffix_rule",
+    "applied_rules": [
+      "r023_suff_a_empty"
+    ],
+    "diagnosis": "false positive rule r023_suff_a_empty fired on uninflected base form",
+    "sentence": "'Ceoltóirí na háite, Fearghas Ó hÍr, Brian Ó Mórdha, Éamann Mór, Mary Ryan as Baile Átha Cliath, Deirdre Nic Con Uisce, b'fhéidir, agus an réalta is nua agus is gile i spéir an Tuaiscirt, chan ea, ach spéir na hÉireann, mar atá, Gráinne Holland."
+  },
+  {
+    "id": "473/5",
+    "form": "poist",
+    "prev_word": "gceantar",
+    "predicted": "poist",
+    "gold_lemma": "post",
+    "category": "stem_or_irregular",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "stem-internal vowel or suppletive alternation (poist -> post)",
+    "sentence": "Dé Luan i gceantar poist Dhoirí Beaga i dTír Chonaill bhí an chuma ar an scéal nach raibh aon ghéarchéim ann."
+  },
+  {
+    "id": "516/38",
+    "form": "phuiteach",
+    "prev_word": "sa",
+    "predicted": "phuiteach",
+    "gold_lemma": "puiteach",
+    "category": "prefix_lenition",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "missed lenition after 'sa'",
+    "sentence": "Ó, a mhac go deo, a bhí mé a rá liom féin, mé sceanta chun báis i lár na hoíche i Meiriceá, mo cholainn is mo chloigeann caite gan ord ná eagar sa phuiteach, francaigh ag smúrthacht chugam mar a smúrfaidís ar chloigeann gé."
+  },
+  {
+    "id": "524/28",
+    "form": "n-ithe",
+    "prev_word": "le",
+    "predicted": "ith",
+    "gold_lemma": "ithe",
+    "category": "prefix_eclipsis",
+    "method": "prefix_and_suffix",
+    "applied_rules": [
+      "r018_pref_n-_empty",
+      "r026_suff_e_empty"
+    ],
+    "diagnosis": "missed eclipsis after 'le'",
+    "sentence": "A bhó chairdiúil A bhó chairdiúil, buí is bán, Le grá di, tá mo chroíse lán, Tugann sí uachtar go flaithiúil, Le n-ithe le mo thoirtín úll."
+  },
+  {
+    "id": "631/4",
+    "form": "hinghean",
+    "prev_word": "a",
+    "predicted": "hinghean",
+    "gold_lemma": "inghean",
+    "category": "prefix_h_prothesis",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "missed h_prothesis after 'a'",
+    "sentence": "Dá dtosuigheadh a hinghean ag séideadh fúithe nó ag samhailt pisreog léithe, an mhaidin sin, ba bheag é a hacmhuinn thar agus ariamh."
+  },
+  {
+    "id": "561/21",
+    "form": "áirleacan",
+    "prev_word": "d'",
+    "predicted": "áirleacan",
+    "gold_lemma": "airleacan",
+    "category": "prefix_other",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "missed other after 'd''",
+    "sentence": "Liobairt mhaith de'n teangaidh a bhí in áithrid dó ag a' siopadóir, a's sé a dtug sé d'áirleacan dó, noiméad a' chloig le crapadh leis as a siopa, nó go gcuirfeadh sé na póilíos in a dhiaidh."
+  },
+  {
+    "id": "471/2",
+    "form": "díospoireacht",
+    "prev_word": "'",
+    "predicted": "díospoireacht",
+    "gold_lemma": "díospóireacht",
+    "category": "typo_foreign_abbr",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "dataset typo, foreign word, or abbreviation (Case=Nom|Gender=Fem|Number=Sing|Typo=Yes)",
+    "sentence": "'Díospoireacht a dhéanamh eatarthu fhéin: 'Tá sí timpeall an chúinne ag caochadh súl ar 'Fheara Fáil' a phéinteáil Jack."
+  },
+  {
+    "id": "468/25",
+    "form": "francaigh",
+    "prev_word": "na",
+    "predicted": "francaigh",
+    "gold_lemma": "francach",
+    "category": "suffix_inflection",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "unseen suffix or palatalization (francaigh -> francach)",
+    "sentence": "Muintir na Fraince bhí an-tóir go deo acu orthu bhí sé ráite, ach níorbh aon iontas é sin, bhí an-tóir ag na Francaigh ar chuile shórt, ar loscáin lathaí, ar phortáin agus ar ghailléisc bhréana."
+  },
+  {
+    "id": "467/12",
+    "form": "gcimí",
+    "prev_word": "na",
+    "predicted": "cimí",
+    "gold_lemma": "cime",
+    "category": "mutation_plus_inflection",
+    "method": "prefix_rule",
+    "applied_rules": [
+      "r005_pref_gc_c"
+    ],
+    "diagnosis": "mutation solved or missed alongside suffix change (got cimí, need cime)",
+    "sentence": "Bhí an Ghaeilge i gcónaí ina cuid lárnach de shaol na gcimí poblachtacha i stair na hÉireann."
+  },
+  {
+    "id": "490/26",
+    "form": "bheith",
+    "prev_word": "do",
+    "predicted": "beith",
+    "gold_lemma": "bheith",
+    "category": "identity",
+    "method": "prefix_rule",
+    "applied_rules": [
+      "r009_pref_bh_b"
+    ],
+    "diagnosis": "false positive rule r009_pref_bh_b fired on uninflected base form",
+    "sentence": "Dúrt leis pé duine do raghadh á múscailt nách me féin é; nár bhe' liom a bhfeaca inné dhóibh, agus gan do bheith ag caitheamh an lae inniu ar an gcuma chéanna, agus go ndéanfaidís féin múscailt an uair ba mhaith leo féin é."
+  },
+  {
+    "id": "476/3",
+    "form": "fir",
+    "prev_word": "mé",
+    "predicted": "fir",
+    "gold_lemma": "fear",
+    "category": "stem_or_irregular",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "stem-internal vowel or suppletive alternation (fir -> fear)",
+    "sentence": "Chonaic mé fir is mná, daoine bréatha óga ag fáil bháis sa long sin, agus caitheadh na coirp isteach sa bhfarraige, beannacht Dé lena n-anamnacha, na créatúirí bochta."
+  },
+  {
+    "id": "535/44",
+    "form": "phrionsa",
+    "prev_word": "marfach",
+    "predicted": "phrionsa",
+    "gold_lemma": "prionsa",
+    "category": "prefix_lenition",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "missed lenition after 'marfach'",
+    "sentence": "Cothú sa Duine Tá cúig chéim i gceist le cothú sa duine: Daoibhse atá ar bheagán Shakespeare, nó daoibhse a d'fhág cúrsaí staidéir níos mó ná cúpla lá ó shin, seo é, go gonta, scéal traigéideach marfach Phrionsa na Danmhairge."
+  },
+  {
+    "id": "635/11",
+    "form": "mbaile",
+    "prev_word": "deich",
+    "predicted": "bail",
+    "gold_lemma": "baile",
+    "category": "prefix_eclipsis",
+    "method": "prefix_and_suffix",
+    "applied_rules": [
+      "r008_pref_mb_b",
+      "r026_suff_e_empty"
+    ],
+    "diagnosis": "missed eclipsis after 'deich'",
+    "sentence": "I gceantar Anagaire mar shampla tá ar a laghad deich mbaile fearainn nach dtugtar aitheantas díobhtha i seoladh an vótóra rud a chiallaíonn go mbíonn an seoladh poist céanna ag na vótóirí uilig."
+  },
+  {
+    "id": "605/33",
+    "form": "taire",
+    "prev_word": "an",
+    "predicted": "taire",
+    "gold_lemma": "aire",
+    "category": "prefix_other",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "missed other after 'an'",
+    "sentence": "Ní miste a rá go mb'fhiú aird a thabhairt ar an scéal faoi na jabanna i gCorcaigh; ní fheadar, áfach, an gcloisfimis puinn ina thaobh mura labhródh an tAire faoi."
+  },
+  {
+    "id": "474/1",
+    "form": "duaisdhráma",
+    "prev_word": "<BOS>",
+    "predicted": "duaisdhráma",
+    "gold_lemma": "duaisdráma",
+    "category": "typo_foreign_abbr",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "dataset typo, foreign word, or abbreviation (Case=Nom|Gender=Masc|Number=Sing|Typo=Yes)",
+    "sentence": "Duaisdhráma ó Oireachtas 1955 is ea Moloney."
+  },
+  {
+    "id": "468/31",
+    "form": "loscáin",
+    "prev_word": "ar",
+    "predicted": "loscáin",
+    "gold_lemma": "loscán",
+    "category": "suffix_inflection",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "unseen suffix or palatalization (loscáin -> loscán)",
+    "sentence": "Muintir na Fraince bhí an-tóir go deo acu orthu bhí sé ráite, ach níorbh aon iontas é sin, bhí an-tóir ag na Francaigh ar chuile shórt, ar loscáin lathaí, ar phortáin agus ar ghailléisc bhréana."
+  },
+  {
+    "id": "468/35",
+    "form": "phortáin",
+    "prev_word": "ar",
+    "predicted": "phortáin",
+    "gold_lemma": "portán",
+    "category": "mutation_plus_inflection",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "mutation solved or missed alongside suffix change (got phortáin, need portán)",
+    "sentence": "Muintir na Fraince bhí an-tóir go deo acu orthu bhí sé ráite, ach níorbh aon iontas é sin, bhí an-tóir ag na Francaigh ar chuile shórt, ar loscáin lathaí, ar phortáin agus ar ghailléisc bhréana."
+  },
+  {
+    "id": "512/7",
+    "form": "aire",
+    "prev_word": "beirt",
+    "predicted": "air",
+    "gold_lemma": "aire",
+    "category": "identity",
+    "method": "suffix_rule",
+    "applied_rules": [
+      "r026_suff_e_empty"
+    ],
+    "diagnosis": "false positive rule r026_suff_e_empty fired on uninflected base form",
+    "sentence": "Ó shin i leith bhí beirt Aire Gaeltachta againn anseo i nGaillimh a chuir peann le pár - Máire Geoghegan-Quinn, a scríobh The Green Diamond, agus Michael D. Ó hUiginn."
+  },
+  {
+    "id": "476/20",
+    "form": "coirp",
+    "prev_word": "na",
+    "predicted": "coirp",
+    "gold_lemma": "corp",
+    "category": "stem_or_irregular",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "stem-internal vowel or suppletive alternation (coirp -> corp)",
+    "sentence": "Chonaic mé fir is mná, daoine bréatha óga ag fáil bháis sa long sin, agus caitheadh na coirp isteach sa bhfarraige, beannacht Dé lena n-anamnacha, na créatúirí bochta."
+  },
+  {
+    "id": "642/64",
+    "form": "chorraí",
+    "prev_word": "gan",
+    "predicted": "corr",
+    "gold_lemma": "corraí",
+    "category": "prefix_lenition",
+    "method": "prefix_and_suffix",
+    "applied_rules": [
+      "r004_pref_ch_c",
+      "r030_suff_aí_empty"
+    ],
+    "diagnosis": "missed lenition after 'gan'",
+    "sentence": "Is ansin go díreach a las solas dearg na gréine an íomhá go léir agus a shioc fuil an chuairteora aonair ina chuislí: cloigeann gearrtha Eoin Baiste a bhí Héaród nó duine éigin a iompar ina lámha, ba iad ceannaithe a thiarna féin, Ulrik de Celje, a bhí air, bhí na súile céanna, iad glinnradharcach duaisiúil gan chorraí, ag stánadh go dalba air, ag dul go smior ann."
+  },
+  {
+    "id": "793/16",
+    "form": "bpáirtí",
+    "prev_word": "i",
+    "predicted": "páirt",
+    "gold_lemma": "páirtí",
+    "category": "prefix_eclipsis",
+    "method": "prefix_and_suffix",
+    "applied_rules": [
+      "r010_pref_bp_p",
+      "r024_suff_í_empty"
+    ],
+    "diagnosis": "missed eclipsis after 'i'",
+    "sentence": "Is cúlbhrát dainséarach é seo le haghaidh cluichí polaitiúla atá á n-imirt ag easaontóirí i bpáirtí David Trimble."
+  },
+  {
+    "id": "708/3",
+    "form": "tathair",
+    "prev_word": "an",
+    "predicted": "tathair",
+    "gold_lemma": "athair",
+    "category": "prefix_other",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "missed other after 'an'",
+    "sentence": "Scríobh an tAthair Pádraig Lavelle leabhar bolscaireachta The Irish Landlord lena dhearcadh san ar na himeachtaí a chur os comhair an phobail."
+  },
+  {
+    "id": "491/11",
+    "form": "tuilshoilse",
+    "prev_word": "na",
+    "predicted": "tuilshoilse",
+    "gold_lemma": "tuilsolas",
+    "category": "typo_foreign_abbr",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "dataset typo, foreign word, or abbreviation (Case=Nom|Definite=Def|Gender=Masc|Number=Plur|Typo=Yes)",
+    "sentence": "Socraigh trí agallamh léi; ceann sa chistin leis na tuilshoilse - tá an áit an-bheag ar fad agus dhá cheann eile ag an chúl; ise frámaithe san áit a mbíodh an cúldoras."
+  },
+  {
+    "id": "468/32",
+    "form": "lathaí",
+    "prev_word": "loscáin",
+    "predicted": "lathaí",
+    "gold_lemma": "lathach",
+    "category": "suffix_inflection",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "unseen suffix or palatalization (lathaí -> lathach)",
+    "sentence": "Muintir na Fraince bhí an-tóir go deo acu orthu bhí sé ráite, ach níorbh aon iontas é sin, bhí an-tóir ag na Francaigh ar chuile shórt, ar loscáin lathaí, ar phortáin agus ar ghailléisc bhréana."
+  },
+  {
+    "id": "468/38",
+    "form": "ghailléisc",
+    "prev_word": "ar",
+    "predicted": "gailléisc",
+    "gold_lemma": "gailliasc",
+    "category": "mutation_plus_inflection",
+    "method": "prefix_rule",
+    "applied_rules": [
+      "r011_pref_gh_g"
+    ],
+    "diagnosis": "mutation solved or missed alongside suffix change (got gailléisc, need gailliasc)",
+    "sentence": "Muintir na Fraince bhí an-tóir go deo acu orthu bhí sé ráite, ach níorbh aon iontas é sin, bhí an-tóir ag na Francaigh ar chuile shórt, ar loscáin lathaí, ar phortáin agus ar ghailléisc bhréana."
+  },
+  {
+    "id": "514/29",
+    "form": "scoil",
+    "prev_word": "sa",
+    "predicted": "scol",
+    "gold_lemma": "scoil",
+    "category": "identity",
+    "method": "suffix_rule",
+    "applied_rules": [
+      "r029_suff_il_l"
+    ],
+    "diagnosis": "false positive rule r029_suff_il_l fired on uninflected base form",
+    "sentence": "Meastar go mbeidh deichniúr ag freastal ar an mbunscoil nua nuair a osclaíonn sí i Meán Fómhair seo chugainn, agus go gclárófar cúig pháiste déag eile sa scoil an bhliain ina dhiaidh sin."
+  },
+  {
+    "id": "482/10",
+    "form": "mara",
+    "prev_word": "na",
+    "predicted": "mar",
+    "gold_lemma": "muir",
+    "category": "stem_or_irregular",
+    "method": "suffix_rule",
+    "applied_rules": [
+      "r023_suff_a_empty"
+    ],
+    "diagnosis": "stem-internal vowel or suppletive alternation (mara -> muir)",
+    "sentence": "Tá mac léinn curtha go Meiriceá ag Foras na Mara agus é ag staidéar i gcuideachta na saineolaithe a rinne an taighde mhór ar na bradáin, sna hochtóidí."
+  },
+  {
+    "id": "645/58",
+    "form": "phionósú",
+    "prev_word": "a",
+    "predicted": "phionósú",
+    "gold_lemma": "pionósú",
+    "category": "prefix_lenition",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "missed lenition after 'a'",
+    "sentence": "Gan dochar d'inniúlachtaí an Chomhphobail, cuirfidh Ballstáit an Aontais Eorpaigh cúnamh frithpháirteach ar fáil dá chéile agus comhoibreoidh siad le chéile trína riaracháin chustaim d'fhonn: - sáruithe ar fhorálacha náisiúnta custaim a chosc agus a bhrath, agus - sáruithe ar fhorálacha custaim an Chomhphobail agus forálacha náisiúnta custaim a ionchúiseamh agus a phionósú."
+  },
+  {
+    "id": "864/20",
+    "form": "náith",
+    "prev_word": "an",
+    "predicted": "náith",
+    "gold_lemma": "áith",
+    "category": "prefix_eclipsis",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "missed eclipsis after 'an'",
+    "sentence": "Bhí dhá ard mhóra ar an slí isteach go dtí an Daingean, Ard Leataoibh agus Ard Bhaile an nÁith."
+  },
+  {
+    "id": "717/8",
+    "form": "taire",
+    "prev_word": "an",
+    "predicted": "taire",
+    "gold_lemma": "aire",
+    "category": "prefix_other",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "missed other after 'an'",
+    "sentence": "toiliú an Aire Airgeadais, féadfaidh an tAire, as airgead a sholáthróidh an tOireachtas, deontais a thabhairt d'údaráis phleanála i leith aon cheann nó gach ceann dá bhfeidhmeanna faoin Acht seo, lena n-áirítear deontais chun go nglanfar an caiteachas iomlán nó cuid den chaiteachas a bheidh tabhaithe acu (a) le linn cúnamh le daoine ar a seirbheáiltear fógra faoi alt 10(1) nó 11(2) agus oibreacha á ndéanamh acu de réir an fhógra, agus (b) le linn cúnamh le haon duine eile agus oibreacha á ndéanamh aige nó aici ar dhéanmhais chosanta de réir cibé coinníollacha a shonróidh údarás pleanála chun cúnamh den sórt sin a fháil."
+  },
+  {
+    "id": "550/8",
+    "form": "co.",
+    "prev_word": ",",
+    "predicted": "co.",
+    "gold_lemma": "contae",
+    "category": "typo_foreign_abbr",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "dataset typo, foreign word, or abbreviation (Abbr=Yes|Definite=Def)",
+    "sentence": "Campa samhraidh Óg-Eagras, Ionad Mosney, Co. na Mí."
+  },
+  {
+    "id": "470/20",
+    "form": "mílte",
+    "prev_word": "na",
+    "predicted": "mílte",
+    "gold_lemma": "míle",
+    "category": "suffix_inflection",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "unseen suffix or palatalization (mílte -> míle)",
+    "sentence": "Cur amú óige na cruinne a bhí sa dá chogadh dhomhanda a d'fhág a lorg fuilteach ar na mílte a chuaigh chun troda i bpáirceanna an áir san Eoraip agus níos mó faide ón bhaile."
+  },
+  {
+    "id": "476/12",
+    "form": "bháis",
+    "prev_word": "fáil",
+    "predicted": "báis",
+    "gold_lemma": "bás",
+    "category": "mutation_plus_inflection",
+    "method": "prefix_rule",
+    "applied_rules": [
+      "r009_pref_bh_b"
+    ],
+    "diagnosis": "mutation solved or missed alongside suffix change (got báis, need bás)",
+    "sentence": "Chonaic mé fir is mná, daoine bréatha óga ag fáil bháis sa long sin, agus caitheadh na coirp isteach sa bhfarraige, beannacht Dé lena n-anamnacha, na créatúirí bochta."
+  },
+  {
+    "id": "515/12",
+    "form": "scoil",
+    "prev_word": "óga",
+    "predicted": "scol",
+    "gold_lemma": "scoil",
+    "category": "identity",
+    "method": "suffix_rule",
+    "applied_rules": [
+      "r029_suff_il_l"
+    ],
+    "diagnosis": "false positive rule r029_suff_il_l fired on uninflected base form",
+    "sentence": "Ag tús na hócáide, bhí siamsa bríomhar ó cheoltóirí óga Scoil Francis McPeake agus chan na páistí ón dara bliain i mbunscoil Mhic Reachtain amhrán breá faoi chur chun cinn na Gaeilge."
+  },
+  {
+    "id": "490/30",
+    "form": "lae",
+    "prev_word": "an",
+    "predicted": "lae",
+    "gold_lemma": "lá",
+    "category": "stem_or_irregular",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "stem-internal vowel or suppletive alternation (lae -> lá)",
+    "sentence": "Dúrt leis pé duine do raghadh á múscailt nách me féin é; nár bhe' liom a bhfeaca inné dhóibh, agus gan do bheith ag caitheamh an lae inniu ar an gcuma chéanna, agus go ndéanfaidís féin múscailt an uair ba mhaith leo féin é."
+  },
+  {
+    "id": "664/6",
+    "form": "phint",
+    "prev_word": "bhreá",
+    "predicted": "phint",
+    "gold_lemma": "pint",
+    "category": "prefix_lenition",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "missed lenition after 'bhreá'",
+    "sentence": "Líonann sé suas gloine bhreá phint de, mé ag stánadh ar na boilgíní sa tsiúl ag éirí go hingearach sa ghloine."
+  },
+  {
+    "id": "717/15",
+    "form": "toireachtas",
+    "prev_word": "an",
+    "predicted": "toireachtas",
+    "gold_lemma": "oireachtas",
+    "category": "prefix_other",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "missed other after 'an'",
+    "sentence": "toiliú an Aire Airgeadais, féadfaidh an tAire, as airgead a sholáthróidh an tOireachtas, deontais a thabhairt d'údaráis phleanála i leith aon cheann nó gach ceann dá bhfeidhmeanna faoin Acht seo, lena n-áirítear deontais chun go nglanfar an caiteachas iomlán nó cuid den chaiteachas a bheidh tabhaithe acu (a) le linn cúnamh le daoine ar a seirbheáiltear fógra faoi alt 10(1) nó 11(2) agus oibreacha á ndéanamh acu de réir an fhógra, agus (b) le linn cúnamh le haon duine eile agus oibreacha á ndéanamh aige nó aici ar dhéanmhais chosanta de réir cibé coinníollacha a shonróidh údarás pleanála chun cúnamh den sórt sin a fháil."
+  },
+  {
+    "id": "561/24",
+    "form": "noiméad",
+    "prev_word": ",",
+    "predicted": "noiméad",
+    "gold_lemma": "nóiméad",
+    "category": "typo_foreign_abbr",
+    "method": "identity",
+    "applied_rules": [],
+    "diagnosis": "dataset typo, foreign word, or abbreviation (Case=Nom|Definite=Def|Gender=Masc|Number=Sing|Typo=Yes)",
+    "sentence": "Liobairt mhaith de'n teangaidh a bhí in áithrid dó ag a' siopadóir, a's sé a dtug sé d'áirleacan dó, noiméad a' chloig le crapadh leis as a siopa, nó go gcuirfeadh sé na póilíos in a dhiaidh."
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "system_name": "direct_gpt-5.4_zero_shot",
+  "split_name": "test_common_slice",
+  "total_tokens": 219,
+  "correct_tokens": 206,
+  "token_accuracy": 0.9406,
+  "dedup_total_tokens": 219,
+  "dedup_correct_tokens": 206,
+  "dedup_token_accuracy": 0.9406,
+  "unique_form_type_accuracy": 0.9392,
+  "lemma_macro_accuracy": 0.9322,
+  "bootstrap_ci_95": [
+    0.9126,
+    0.9706
+  ],
+  "by_generalization": {
+    "seen_form": {
+      "total": 40,
+      "correct": 39,
+      "accuracy": 0.975
+    },
+    "all_unseen_forms": {
+      "total": 179,
+      "correct": 167,
+      "accuracy": 0.933
+    },
+    "unseen_form_seen_lemma": {
+      "total": 16,
+      "correct": 15,
+      "accuracy": 0.9375
+    },
+    "unseen_lemma": {
+      "total": 163,
+      "correct": 152,
+      "accuracy": 0.9325
+    }
+  },
+  "by_category": {
+    "identity": {
+      "total": 113,
+      "correct": 104,
+      "accuracy": 0.9204
+    },
+    "prefix_lenition": {
+      "total": 43,
+      "correct": 41,
+      "accuracy": 0.9535
+    },
+    "suffix_inflection": {
+      "total": 36,
+      "correct": 34,
+      "accuracy": 0.9444
+    },
+    "prefix_eclipsis": {
+      "total": 13,
+      "correct": 13,
+      "accuracy": 1.0
+    },
+    "mutation_plus_inflection": {
+      "total": 8,
+      "correct": 8,
+      "accuracy": 1.0
+    },
+    "stem_or_irregular": {
+      "total": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    },
+    "prefix_h_prothesis": {
+      "total": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    "typo_foreign_abbr": {
+      "total": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    }
+  },
+  "by_method": {
+    "direct_llm_zero_shot": {
+      "total": 219,
+      "correct": 206,
+      "accuracy": 0.9406
+    }
+  },
+  "metadata": {
+    "model": "gpt-5.4",
+    "reasoning_effort": "none",
+    "total_cost_usd": 0.123228,
+    "total_input_tokens": 33285,
+    "total_output_tokens": 2710,
+    "cache_hits": 1
+  }
+}

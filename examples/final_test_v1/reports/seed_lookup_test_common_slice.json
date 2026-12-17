@@ -1,0 +1,95 @@
+{
+  "system_name": "seed_lookup",
+  "split_name": "test_common_slice",
+  "total_tokens": 219,
+  "correct_tokens": 127,
+  "token_accuracy": 0.5799,
+  "dedup_total_tokens": 219,
+  "dedup_correct_tokens": 127,
+  "dedup_token_accuracy": 0.5799,
+  "unique_form_type_accuracy": 0.5625,
+  "lemma_macro_accuracy": 0.5766,
+  "bootstrap_ci_95": [
+    0.5203,
+    0.6405
+  ],
+  "by_generalization": {
+    "seen_form": {
+      "total": 40,
+      "correct": 40,
+      "accuracy": 1.0
+    },
+    "all_unseen_forms": {
+      "total": 179,
+      "correct": 87,
+      "accuracy": 0.486
+    },
+    "unseen_form_seen_lemma": {
+      "total": 16,
+      "correct": 3,
+      "accuracy": 0.1875
+    },
+    "unseen_lemma": {
+      "total": 163,
+      "correct": 84,
+      "accuracy": 0.5153
+    }
+  },
+  "by_category": {
+    "identity": {
+      "total": 113,
+      "correct": 113,
+      "accuracy": 1.0
+    },
+    "prefix_lenition": {
+      "total": 43,
+      "correct": 9,
+      "accuracy": 0.2093
+    },
+    "suffix_inflection": {
+      "total": 36,
+      "correct": 2,
+      "accuracy": 0.0556
+    },
+    "prefix_eclipsis": {
+      "total": 13,
+      "correct": 3,
+      "accuracy": 0.2308
+    },
+    "mutation_plus_inflection": {
+      "total": 8,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "stem_or_irregular": {
+      "total": 3,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "prefix_h_prothesis": {
+      "total": 2,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "typo_foreign_abbr": {
+      "total": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    }
+  },
+  "by_method": {
+    "identity": {
+      "total": 179,
+      "correct": 87,
+      "accuracy": 0.486
+    },
+    "lexicon": {
+      "total": 40,
+      "correct": 40,
+      "accuracy": 1.0
+    }
+  },
+  "metadata": {
+    "num_active_rules": 0
+  }
+}

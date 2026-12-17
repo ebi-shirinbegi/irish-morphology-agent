@@ -14,6 +14,7 @@ from irish_agent.evaluation import (
     format_comparison_markdown,
     paired_sentence_bootstrap,
 )
+from irish_agent.http_client import HttpFieldworkClient
 from irish_agent.providers import OllamaProvider, OpenAIProvider
 from irish_agent.schemas import PredictionTrace, ResourceSnapshot
 from irish_agent.store import ResourceStore
@@ -47,6 +48,12 @@ def main() -> None:
     parser.add_argument("--stagnation-limit", type=int, default=8)
     parser.add_argument("--openai-budget-usd", type=float, default=1.0)
     parser.add_argument(
+        "--via-api",
+        type=str,
+        default=None,
+        help="optional fastapi base url (e.g. http://127.0.0.1:8765) for remote tool calls",
+    )
+    parser.add_argument(
         "--compare-baseline-dir",
         type=Path,
         default=REPO_ROOT / "runs" / "baselines_v1",
@@ -71,13 +78,17 @@ def main() -> None:
     enable_validation = args.mode != "no_validation"
     enable_persistence = args.mode != "no_persistence"
 
-    toolkit = FieldworkToolkit(
-        bundle,
-        store,
-        allow_corpus_track=allow_corpus_track,
-        enable_linguistic_validation=enable_validation,
-        enable_persistence=True,
-    )
+    if args.via_api:
+        # route all fieldwork tool calls through the running fastapi service
+        toolkit = HttpFieldworkClient(args.via_api)
+    else:
+        toolkit = FieldworkToolkit(
+            bundle,
+            store,
+            allow_corpus_track=allow_corpus_track,
+            enable_linguistic_validation=enable_validation,
+            enable_persistence=True,
+        )
 
     if args.provider == "ollama":
         provider = OllamaProvider(
@@ -110,8 +121,10 @@ def main() -> None:
     run_summary = agent.run()
     _save_json(out_dir / "run_summary.json", run_summary)
 
-    # Freeze induced resource and evaluate on BOTH dev_full and dev_common_slice
-    frozen_resource = store.resource
+    # freeze induced resource and evaluate on both dev_full and dev_common_slice
+    frozen_resource = toolkit.fetch_resource() if args.via_api else store.resource
+    if args.via_api:
+        _save_json(out_dir / "resource.json", frozen_resource)
     reports = []
     preds_by_split = {}
     for split_name, examples in [

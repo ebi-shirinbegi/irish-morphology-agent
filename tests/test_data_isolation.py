@@ -47,13 +47,14 @@ def test_unlabelled_query_strips_gold_fields():
     assert dumped["form"] == ev.form
 
 
-def test_manifest_reproducibility_and_locked_test_split():
+def test_manifest_reproducibility_and_isolation():
     b1 = DatasetBundle()
     b2 = DatasetBundle()
     m1 = b1.build_manifest()
     m2 = b2.build_manifest()
 
-    assert m1.test_downloaded is False
+    # induction bundle never loads test nouns into memory
+    assert not hasattr(b1, "test_nouns")
     assert m1.dev_common_slice_ids == m2.dev_common_slice_ids
     assert m1.dev_common_slice_size >= 200
     assert m1.seed_noun_tokens == m2.seed_noun_tokens

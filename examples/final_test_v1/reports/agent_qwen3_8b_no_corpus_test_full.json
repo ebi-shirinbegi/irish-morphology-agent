@@ -1,0 +1,125 @@
+{
+  "system_name": "agent_qwen3_8b_no_corpus",
+  "split_name": "test_full",
+  "total_tokens": 2603,
+  "correct_tokens": 1895,
+  "token_accuracy": 0.728,
+  "dedup_total_tokens": 2601,
+  "dedup_correct_tokens": 1893,
+  "dedup_token_accuracy": 0.7278,
+  "unique_form_type_accuracy": 0.6676,
+  "lemma_macro_accuracy": 0.695,
+  "bootstrap_ci_95": [
+    0.7052,
+    0.7514
+  ],
+  "by_generalization": {
+    "seen_form": {
+      "total": 440,
+      "correct": 430,
+      "accuracy": 0.9773
+    },
+    "all_unseen_forms": {
+      "total": 2163,
+      "correct": 1465,
+      "accuracy": 0.6773
+    },
+    "unseen_form_seen_lemma": {
+      "total": 327,
+      "correct": 186,
+      "accuracy": 0.5688
+    },
+    "unseen_lemma": {
+      "total": 1836,
+      "correct": 1279,
+      "accuracy": 0.6966
+    }
+  },
+  "by_category": {
+    "identity": {
+      "total": 1339,
+      "correct": 1284,
+      "accuracy": 0.9589
+    },
+    "suffix_inflection": {
+      "total": 441,
+      "correct": 81,
+      "accuracy": 0.1837
+    },
+    "prefix_lenition": {
+      "total": 411,
+      "correct": 370,
+      "accuracy": 0.9002
+    },
+    "prefix_eclipsis": {
+      "total": 160,
+      "correct": 110,
+      "accuracy": 0.6875
+    },
+    "mutation_plus_inflection": {
+      "total": 143,
+      "correct": 35,
+      "accuracy": 0.2448
+    },
+    "stem_or_irregular": {
+      "total": 37,
+      "correct": 1,
+      "accuracy": 0.027
+    },
+    "prefix_t_prothesis": {
+      "total": 22,
+      "correct": 6,
+      "accuracy": 0.2727
+    },
+    "typo_foreign_abbr": {
+      "total": 19,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "prefix_h_prothesis": {
+      "total": 17,
+      "correct": 3,
+      "accuracy": 0.1765
+    },
+    "prefix_other": {
+      "total": 14,
+      "correct": 5,
+      "accuracy": 0.3571
+    }
+  },
+  "by_method": {
+    "identity": {
+      "total": 1549,
+      "correct": 1026,
+      "accuracy": 0.6624
+    },
+    "lexicon": {
+      "total": 440,
+      "correct": 430,
+      "accuracy": 0.9773
+    },
+    "prefix_rule": {
+      "total": 431,
+      "correct": 337,
+      "accuracy": 0.7819
+    },
+    "suffix_rule": {
+      "total": 113,
+      "correct": 39,
+      "accuracy": 0.3451
+    },
+    "prefix_then_lexicon": {
+      "total": 50,
+      "correct": 50,
+      "accuracy": 1.0
+    },
+    "prefix_and_suffix": {
+      "total": 20,
+      "correct": 13,
+      "accuracy": 0.65
+    }
+  },
+  "metadata": {
+    "num_active_rules": 12
+  }
+}

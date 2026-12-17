@@ -187,11 +187,32 @@ class OllamaProvider:
         )
 
 
+def _load_dotenv() -> None:
+    # load local .env file from repo root if present
+    env_path = Path(__file__).resolve().parents[2] / ".env"
+    if not env_path.is_file():
+        return
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip()
+        val = val.strip()
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in ("'", '"'):
+            val = val[1:-1]
+        if key:
+            os.environ.setdefault(key, val)
+
+
 class OpenAIProvider:
     """Budget-capped OpenAI adapter for the required GPT-5 baseline."""
 
-    # Conservative fallback per-1M token pricing table; override via `pricing_per_1m` if needed
+    # conservative fallback per-1m token pricing table
     DEFAULT_PRICING = {
+        "gpt-5.4": (2.50, 15.00),
+        "gpt-5.4-mini": (0.75, 4.50),
+        "gpt-5.2": (1.75, 14.00),
         "gpt-5": (1.25, 10.00),
         "gpt-5-mini": (0.25, 2.00),
         "gpt-5-nano": (0.05, 0.40),
@@ -199,17 +220,19 @@ class OpenAIProvider:
 
     def __init__(
         self,
-        model: str = "gpt-5",
+        model: str = "gpt-5.4",
         *,
         api_key: str | None = None,
         max_budget_usd: float = 2.0,
         temperature: float | None = None,
+        reasoning_effort: str | None = "none",
         max_completion_tokens: int = 256,
         pricing_per_1m: tuple[float, float] | None = None,
         cache_dir: Path | None = None,
     ):
         from openai import OpenAI
 
+        _load_dotenv()
         key = api_key or os.environ.get("OPENAI_API_KEY")
         if not key:
             raise RuntimeError("OPENAI_API_KEY is not set.")
@@ -218,6 +241,7 @@ class OpenAIProvider:
         self.max_budget_usd = max_budget_usd
         self.spent_usd = 0.0
         self.temperature = temperature
+        self.reasoning_effort = reasoning_effort
         self.max_completion_tokens = max_completion_tokens
         self.pricing = pricing_per_1m or self.DEFAULT_PRICING.get(model, (5.0, 20.0))
         self.cache = DiskCache(cache_dir)
@@ -234,13 +258,16 @@ class OpenAIProvider:
         tools: list[dict[str, Any]] | None = None,
         num_predict: int | None = None,
     ) -> LLMResponse:
+        # keep enough completion budget for reasoning plus json
         kwargs: dict[str, Any] = {
             "model": self.model,
             "messages": messages,
-            "max_completion_tokens": num_predict or self.max_completion_tokens,
+            "max_completion_tokens": max(256, num_predict or self.max_completion_tokens),
         }
         if self.temperature is not None:
             kwargs["temperature"] = self.temperature
+        if self.reasoning_effort is not None and self.model.startswith("gpt-5"):
+            kwargs["reasoning_effort"] = self.reasoning_effort
         if json_mode and not tools:
             kwargs["response_format"] = {"type": "json_object"}
         if tools:

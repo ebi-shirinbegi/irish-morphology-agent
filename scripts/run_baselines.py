@@ -43,6 +43,7 @@ def main() -> None:
     parser.add_argument("--few-shot", action="store_true", help="Also run 8-shot seed-conditioned direct LLM baseline")
     parser.add_argument("--openai-model", type=str, default=None, help="Optional OpenAI model (e.g. gpt-5-mini)")
     parser.add_argument("--openai-budget-usd", type=float, default=1.0)
+    parser.add_argument("--openai-reasoning-effort", type=str, default="none")
     args = parser.parse_args()
 
     out_dir: Path = args.out
@@ -168,6 +169,7 @@ def main() -> None:
         provider = OpenAIProvider(
             model=args.openai_model,
             max_budget_usd=args.openai_budget_usd,
+            reasoning_effort=args.openai_reasoning_effort,
             cache_dir=cache_dir,
         )
         sys_name = f"direct_{args.openai_model}_zero_shot"

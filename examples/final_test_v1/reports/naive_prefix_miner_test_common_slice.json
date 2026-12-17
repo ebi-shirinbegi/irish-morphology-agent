@@ -1,0 +1,105 @@
+{
+  "system_name": "naive_prefix_miner",
+  "split_name": "test_common_slice",
+  "total_tokens": 219,
+  "correct_tokens": 154,
+  "token_accuracy": 0.7032,
+  "dedup_total_tokens": 219,
+  "dedup_correct_tokens": 154,
+  "dedup_token_accuracy": 0.7032,
+  "unique_form_type_accuracy": 0.6771,
+  "lemma_macro_accuracy": 0.6841,
+  "bootstrap_ci_95": [
+    0.6408,
+    0.763
+  ],
+  "by_generalization": {
+    "seen_form": {
+      "total": 40,
+      "correct": 40,
+      "accuracy": 1.0
+    },
+    "all_unseen_forms": {
+      "total": 179,
+      "correct": 114,
+      "accuracy": 0.6369
+    },
+    "unseen_form_seen_lemma": {
+      "total": 16,
+      "correct": 6,
+      "accuracy": 0.375
+    },
+    "unseen_lemma": {
+      "total": 163,
+      "correct": 108,
+      "accuracy": 0.6626
+    }
+  },
+  "by_category": {
+    "identity": {
+      "total": 113,
+      "correct": 108,
+      "accuracy": 0.9558
+    },
+    "prefix_lenition": {
+      "total": 43,
+      "correct": 35,
+      "accuracy": 0.814
+    },
+    "suffix_inflection": {
+      "total": 36,
+      "correct": 2,
+      "accuracy": 0.0556
+    },
+    "prefix_eclipsis": {
+      "total": 13,
+      "correct": 6,
+      "accuracy": 0.4615
+    },
+    "mutation_plus_inflection": {
+      "total": 8,
+      "correct": 1,
+      "accuracy": 0.125
+    },
+    "stem_or_irregular": {
+      "total": 3,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "prefix_h_prothesis": {
+      "total": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    "typo_foreign_abbr": {
+      "total": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    }
+  },
+  "by_method": {
+    "identity": {
+      "total": 132,
+      "correct": 82,
+      "accuracy": 0.6212
+    },
+    "prefix_rule": {
+      "total": 44,
+      "correct": 29,
+      "accuracy": 0.6591
+    },
+    "lexicon": {
+      "total": 40,
+      "correct": 40,
+      "accuracy": 1.0
+    },
+    "prefix_then_lexicon": {
+      "total": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    }
+  },
+  "metadata": {
+    "num_active_rules": 8
+  }
+}

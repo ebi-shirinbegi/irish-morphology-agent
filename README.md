@@ -6,64 +6,71 @@ Team: Mohammad Ebrahim SHARIFI, Yawen ZHANG, and Muhammad Ibrar Ul HASSAN.
 
 This project builds a persistent, inspectable Irish noun morphological resource (lexicon plus conditioned prefix and suffix rules) using a local 8B LLM agent (`qwen3:8b`) with deterministic validation and raw unlabelled corpus fieldwork.
 
-## Quick setup
+## One-command setup and run
 
-Requires Python 3.11+ and `sh prepare.sh` to fetch pinned UD Irish IDT `train` and `dev` splits (CC BY-SA 3.0). The held-out `test` split is intentionally not downloaded during development.
+Requires Python 3.11+. Run `sh run.sh` to create `.venv`, install dependencies, download pinned UD Irish IDT data (CC BY-SA 3.0), run the test suite, and start the offline-ready web workbench at `http://127.0.0.1:8765`:
 
 ```sh
-sh prepare.sh
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/python -c "import site; from pathlib import Path; (Path(site.getsitepackages()[0])/'irish_agent.pth').write_text(str(Path('src').resolve())+'\n')"
-.venv/bin/pytest -q
+sh run.sh
 ```
 
-## Run the web workbench and tool API (offline replay ready)
+Or run with Docker:
 
-Works without Ollama by loading the saved agent snapshot from `examples/agent_qwen3/` (and any local runs in `runs/`):
+```sh
+docker build -t irish-morphology-agent .
+docker run -p 8765:8765 irish-morphology-agent
+```
+
+## Web workbench, JSON API, and MCP server
+
+The web interface loads saved runs (`examples/agent_qwen3/` works offline without Ollama) and lets you test Irish noun lemmatization with rule derivations, inspect accepted and rejected rules, view evaluation tables, and replay recorded agent traces:
 
 ```sh
 .venv/bin/uvicorn irish_agent.api_server:app --host 127.0.0.1 --port 8765
 ```
 
-Open `http://127.0.0.1:8765` to test Irish noun lemmatization with rule derivations, inspect accepted and rejected rules, read evaluation tables, and replay recorded agent traces.
-
-You can also call the JSON API directly:
+Example JSON lookup:
 
 ```sh
 curl "http://127.0.0.1:8765/api/lemmatize?form=gcimí&prev_word=na&run_id=examples/agent_qwen3"
 ```
 
-## Run the MCP tool server
-
-The same shared fieldwork tools are exposed over Model Context Protocol (MCP):
+The same fieldwork tools are also served over Model Context Protocol (MCP):
 
 ```sh
 .venv/bin/python -m irish_agent.mcp_server --run-dir runs/mcp_session
 ```
 
-## Reproduce baselines and agent runs
+## Reproduce experiments
 
-Start local Ollama with `qwen3:8b` (and optionally `qwen2.5:7b`):
+Put an optional OpenAI API key in `.env` (see `.env.example`) only if running the `gpt-5.4` comparison. Local `qwen3:8b` runs use Ollama for $0.
 
 ```sh
 # 1. Generate dataset manifest (50-sentence seed + 3,949 raw unlabelled sentences)
 .venv/bin/python scripts/audit_data.py
 
-# 2. Run deterministic baselines (and optional local Qwen zero-shot baselines)
-.venv/bin/python scripts/run_baselines.py --out runs/baselines_v1 --ollama-models qwen2.5:7b qwen3:8b
+# 2. Run deterministic and LLM baselines on dev
+.venv/bin/python scripts/run_baselines.py --out runs/baselines_v2 --ollama-models qwen3:8b --few-shot
 
-# 3. Run the 3-stage qwen3:8b fieldwork agent (or ablations: no_corpus_track, no_validation, no_persistence)
+# 3. Run the 3-stage qwen3:8b fieldwork agent (or pass --via-api http://127.0.0.1:8765)
 .venv/bin/python scripts/run_agent.py --out runs/agent_qwen3_graph_full --model qwen3:8b --mode full --max-steps 20
+
+# 4. Run frozen one-shot evaluation on held-out UD test
+.venv/bin/python scripts/run_final_test.py --out runs/final_test_v1 --skip-llms
+
+# 5. Export 50 stratified dev error examples
+.venv/bin/python scripts/export_errors.py
 ```
 
-## Documentation
+## Documentation and notebooks
 
 - [Project plan](docs/PROJECT_PLAN.md)
 - [Course map](docs/COURSE_MAP.md)
 - [Compute options](docs/COMPUTE_OPTIONS.md)
 - [Data audit and split protocol](docs/DATA_AUDIT.md)
-- [Experiment log and ablation results](docs/EXPERIMENTS.md)
+- [Experiment log (dev and held-out test)](docs/EXPERIMENTS.md)
+- [Qualitative error review (50 dev examples)](docs/ERROR_REVIEW.md)
+- [Exploration notebook](notebooks/01_irish_ud_exploration.ipynb)
 - [Team workflow and folder map](CONTRIBUTING.md)
 
-The earlier first pilot (`pilot.py`, `evaluate.py`, `demo.py`, `examples/pilot/`) is preserved intact for reference.
+The earlier first pilot (`pilot.py`, `evaluate.py`, `demo.py`, `examples/pilot/`) is preserved for reference.

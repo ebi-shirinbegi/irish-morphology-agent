@@ -1,0 +1,16 @@
+{
+  "dataset_name": "UD_Irish-IDT",
+  "release_commit": "a0f9f5aca253e793be73af2daf566fe3ff4e4aa8",
+  "test_sha256": "01aa878295cc5620e1843f27657112910d2ca402640c9afafe3ed65338610a98",
+  "test_sentences": 454,
+  "test_noun_bearing_sentences": 415,
+  "test_noun_tokens": 2603,
+  "test_duplicate_train_sent_ids": [
+    "109",
+    "37",
+    "77"
+  ],
+  "test_common_slice_sentences_sampled": 42,
+  "test_common_slice_noun_tokens": 219,
+  "test_common_slice_seed": 2026
+}
