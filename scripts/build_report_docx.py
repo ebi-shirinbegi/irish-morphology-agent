@@ -21,7 +21,6 @@ out_path.parent.mkdir(parents=True, exist_ok=True)
 moss_rgb = RGBColor(0x2D, 0x5A, 0x3D)
 ink_rgb = RGBColor(0x1E, 0x29, 0x3B)
 muted_rgb = RGBColor(0x47, 0x55, 0x69)
-amber_rgb = RGBColor(0x9A, 0x34, 0x12)
 
 
 def _set_cell_bg(cell, hex_color: str) -> None:
@@ -129,24 +128,18 @@ def _h2(doc: Document, text: str) -> None:
     run.font.color.rgb = ink_rgb
 
 
-def _p(doc: Document, text: str, bold_prefix: str | None = None) -> None:
+def _p(doc: Document, text: str) -> None:
     p = doc.add_paragraph()
-    if bold_prefix:
-        r0 = p.add_run(bold_prefix)
-        r0.bold = True
-        r0.font.color.rgb = ink_rgb
-    r1 = p.add_run(text)
-    r1.font.color.rgb = ink_rgb
+    r = p.add_run(text)
+    r.font.color.rgb = ink_rgb
 
 
-def _bullet(doc: Document, bold_prefix: str, text: str) -> None:
+def _bullet(doc: Document, text: str) -> None:
     p = doc.add_paragraph(style="List Bullet")
     p.paragraph_format.space_after = Pt(3.5)
     p.paragraph_format.line_spacing = 1.12
-    r0 = p.add_run(bold_prefix)
-    r0.bold = True
-    r1 = p.add_run(text)
-    r1.font.color.rgb = ink_rgb
+    r = p.add_run(text)
+    r.font.color.rgb = ink_rgb
 
 
 def _table(doc: Document, headers: list[str], rows: list[list[str]], col_widths: list[float] | None = None, align_right_cols: set[int] | None = None) -> None:
@@ -190,7 +183,7 @@ def _table(doc: Document, headers: list[str], rows: list[list[str]], col_widths:
             r = p.add_run(val)
             r.font.name = "Calibri"
             r.font.size = Pt(8.8)
-            if val.startswith("agent_qwen3") or val.startswith("3-Stage") or val.startswith("Total") or val.startswith("Compiled"):
+            if val.startswith("agent_qwen3") or val.startswith("3-Stage"):
                 r.bold = True
             r.font.color.rgb = ink_rgb
             if col_widths:
@@ -326,11 +319,11 @@ def build_report() -> None:
 
     _callout(
         doc,
-        "Executive Summary",
+        "Project Summary",
         [
-            "1. Why direct prompting fails on local 8B models: Direct prompting of qwen3:8b on Irish nouns achieves only 61.0% on our dev slice (both 0-shot and 8-shot) and 60.7% on our frozen held-out test slice. The model frequently drops fada accents, skips initial consonant mutations, and guesses invalid stems.",
-            "2. Our solution: Instead of querying an LLM per token, we build a stateful three-stage fieldwork agent that queries residual errors, probes a 3,949-sentence unlabelled Irish corpus, validates candidate rules with a dual-track verifier, and saves a deterministic 31-rule JSON resource.",
-            "3. Held-out test performance: Evaluated once on the frozen UD Irish IDT test split (2,603 nouns, zero tuning on test), the compiled qwen3:8b resource reaches 82.6% accuracy (97.6% lenition, 98.1% eclipsis, 100.0% t-prothesis), beating every deterministic baseline (p < 0.001). On the paired 219-token test slice, it scores 84.5% vs 60.7% direct qwen3:8b (+23.7 pts, p < 0.001), runs offline in under 10 ms at $0 inference cost, and recovers most of the gap toward 0-shot gpt-5.4 (94.1%).",
+            "Direct prompting of a local 8B model (qwen3:8b) on Irish nouns reaches 61.0% on our dev slice (both 0-shot and 8-shot) and 60.7% on our frozen held-out test slice. The model drops fada accents, skips initial consonant mutations, and invents plausible stems.",
+            "Rather than calling an LLM on each incoming token, we built a stateful three-stage fieldwork agent. It checks seed errors, probes a 3,949-sentence unlabelled Irish corpus, validates every rule candidate with a dual-track verifier, and writes a 31-rule JSON resource.",
+            "Evaluated once on the frozen UD Irish IDT test split (2,603 nouns, zero test tuning), this compiled qwen3:8b resource reaches 82.6% accuracy (97.6% lenition, 98.1% eclipsis, 100.0% t-prothesis) and beats every deterministic baseline (p < 0.001). On the paired 219-token test slice, it scores 84.5% against 60.7% for direct qwen3:8b (+23.7 pts, p < 0.001), runs offline in under 10 ms at $0 inference cost, and recovers most of the gap toward 0-shot gpt-5.4 (94.1%).",
         ],
     )
 
@@ -338,15 +331,15 @@ def build_report() -> None:
     _h1(doc, "1. Problem Statement and Irish Noun Morphology")
     _p(
         doc,
-        "Neural language models perform well on high-resource languages where dictionary forms and inflection tables appear millions of times during pretraining. On genuinely low-resource or regional languages, token-level morphological accuracy drops sharply. In Modern Irish (Gaeilge), noun lemmatization cannot be reduced to stripping word endings because grammatical context alters both the beginning and the end of a noun at the same time.",
+        "Language models handle English or French dictionary forms well because huge edited corpora put those paradigms directly into model weights. On a regional language like Modern Irish (Gaeilge), token accuracy drops sharply. An Irish noun in running text can change at both the beginning and the end of the word depending on its grammatical slot.",
     )
     _p(
         doc,
-        "Specifically, an Irish noun in running text can undergo initial lenition (séimhiú, inserting h after an initial consonant as in ghaelscoil -> gaelscoil), initial eclipsis (urú, prepending a nasal or voiced stop such as gclár -> clár or bhfód -> fód), vowel/s prothesis (t-ainm -> ainm, tseachtain -> seachtain, hoíche -> oíche), and plural or genitive suffixation and slenderization (dúshláin -> dúshlán, preátaí -> preáta). Many frequent tokens combine both edges in a single form, such as an phoill -> poll or na gcimí -> cime.",
+        "At the word onset, preceding articles, possessive pronouns, and prepositions trigger initial lenition (séimhiú, inserting h after the first consonant as in ghaelscoil -> gaelscoil), initial eclipsis (urú, prepending a voiced stop or nasal such as gclár -> clár or bhfód -> fód), or vowel/s prothesis (t-ainm -> ainm, tseachtain -> seachtain, hoíche -> oíche). At the word ending, plural and genitive forms add suffixes or palatalize the final consonant (dúshláin -> dúshlán, preátaí -> preáta). Frequent tokens combine both shifts in one word, such as an phoill -> poll or na gcimí -> cime.",
     )
     _p(
         doc,
-        "During early pilot experiments (pilot01 and pilot02), naive prefix extraction also broke immediately due to overlapping initial strings. Stripping only the unshared prefix between bhfód and fód produces bh -> empty, which later corrupts lenited bh- words such as bhaint -> aint. Likewise, extracting an unconditioned h -> empty rule from hoíche -> oíche deletes initial h on genuine h-words if no vowel right-context filter is enforced. Solving these failures requires ordered, context-aware morphological rules verified against corpus evidence.",
+        "During our first pilot experiments (pilot01 and pilot02), naive prefix extraction broke immediately on overlapping Irish onsets. Comparing bhfód to fód by stripping only the unshared characters yields bh -> empty, which later corrupts lenited bh- words such as bhaint -> aint. Likewise, extracting an unconditioned h -> empty rule from hoíche -> oíche deletes initial h on unmutated h-words unless a vowel right-context check is added. Fixing these edge cases needs ordered, context-checked rules grounded in raw text.",
     )
 
     # section 2
@@ -354,17 +347,17 @@ def build_report() -> None:
     _h2(doc, "2.1 Pinned Treebank Audit and Split Hygiene")
     _p(
         doc,
-        "We pin the Universal Dependencies Irish Dependency Treebank (UD_Irish-IDT, Lynn & Foster 2016) at commit a0f9f5aca253e793be73af2daf566fe3ff4e4aa8 under the CC BY-SA 3.0 license and filter tokens with gold UPOS = NOUN. An automated audit confirms zero missing lemmas, zero multi-word token spans inside noun targets, and 100% Unicode NFC normalization across train and dev splits.",
+        "We pin the Universal Dependencies Irish Dependency Treebank (UD_Irish-IDT, Lynn & Foster 2016) at commit a0f9f5aca253e793be73af2daf566fe3ff4e4aa8 under the CC BY-SA 3.0 license and keep tokens with gold UPOS = NOUN. Across train and dev, zero noun targets miss a lemma, zero targets span multi-word tokens, and 100% of strings pass Unicode NFC validation.",
     )
     _p(
         doc,
-        "Crucially, hashing full sentences revealed three verbatim duplicate sentences shared between official UD train and dev (sent IDs 649/1949, 774/1047, 874/1222) and three shared between train and test (sent IDs 37, 77, 109). To prevent memorization leakage, we exclude all train-dev duplicates from both the labelled seed and the unlabelled raw corpus, and also strip intra-train duplicates of seed sentences. Our evaluator reports both full official accuracy and deduplicated accuracy.",
+        "Hashing full sentences caught three verbatim duplicate sentences shared between official UD train and dev (sent IDs 649/1949, 774/1047, 874/1222) and three shared between train and test (sent IDs 37, 77, 109). We exclude all train-dev duplicates from both the labelled seed and the unlabelled raw corpus, and remove intra-train duplicates of seed sentences. Our evaluator reports both full official accuracy and deduplicated accuracy.",
     )
 
     _h2(doc, "2.2 Simulated Low-Resource Split (configs/protocol_v1.json)")
     _p(
         doc,
-        "Using all 28,399 training nouns creates a 74.8% exact form overlap with dev, turning the problem into dictionary lookup (83.5% accuracy by memorization alone). To enforce an authentic low-resource setting, we hide all full-treebank annotations and restrict the system strictly to four clean views summarized in Table 1.",
+        "Training on all 28,399 training nouns gives a 74.8% exact form overlap with dev, so dictionary lookup alone hits 83.5% through memorization. To keep the benchmark genuinely low-resource, we hide the full treebank annotations and expose only four strict data views (Table 1).",
     )
 
     _table(
@@ -384,13 +377,13 @@ def build_report() -> None:
 
     _p(
         doc,
-        "Two protocol guards deserve emphasis. First, gold UD morphological tags (FEATS, XPOS, DEPREL) are stripped from the seed and never exposed to any tool, baseline, or agent; they are read only after evaluation by the diagnostic error scorer. Second, even though the 3,949-sentence raw corpus has zero lemmas or tags, 79.8% of dev gold lemmas appear somewhere inside it as unmutated lowercase surface words. That makes raw-corpus attestation a realistic, leakage-free linguistic verification signal.",
+        "Gold UD morphological tags (FEATS, XPOS, DEPREL) are stripped from the seed and never exposed to any tool, baseline, or agent. Only the post-hoc diagnostic error scorer reads them after evaluation. Although the 3,949 raw sentences contain only lowercase surface types with no tags or lemmas, 79.8% of dev gold lemmas appear in that raw vocabulary as unmutated surface words. Raw-corpus surface attestation therefore gives the agent a realistic verification signal without label leakage.",
     )
 
     _h2(doc, "2.3 Ten Explained Irish Noun Examples from UD Irish IDT")
     _p(
         doc,
-        "To ground the problem concretely, Table 2 presents ten representative noun tokens extracted directly from our dataset audit notebook (notebooks/01_irish_ud_exploration.ipynb), spanning every major inflectional and disambiguation pattern.",
+        "Table 2 lists ten representative noun tokens from our exploration notebook (notebooks/01_irish_ud_exploration.ipynb) covering initial mutations, suffix changes, irregular stems, and contextual homographs.",
     )
 
     _table(
@@ -416,44 +409,41 @@ def build_report() -> None:
     _h2(doc, "3.1 Dual-Exposed Tool Layer (FastAPI REST + MCP)")
     _p(
         doc,
-        "Every inspection, validation, and resource persistence operation lives in src/irish_agent/tools.py behind a unified Python toolkit. The exact same operations are served over two standard protocols: (1) a FastAPI REST API (src/irish_agent/api_server.py) that also hosts our interactive literary fieldwork web workbench, and (2) a Model Context Protocol stdio server (src/irish_agent/mcp_server.py) verified end to end by automated client tests.",
+        "Every inspection, validation, and storage operation lives in src/irish_agent/tools.py and runs identically over a FastAPI REST API (src/irish_agent/api_server.py) and a Model Context Protocol stdio server (src/irish_agent/mcp_server.py). Four tools drive the workflow:",
     )
-    _bullet(doc, "seed_summary & residual_errors: ", "Summarize seed size and surface remaining mispredicted (form, lemma) pairs sorted by frequency, strictly hiding gold UD FEATS.")
-    _bullet(doc, "mine_patterns: ", "Extract frequent unshared prefix and suffix differences over remaining seed errors while filtering out already-accepted and previously rejected hypotheses.")
-    _bullet(doc, "corpus_prefix_scan & corpus_probe: ", "Scan the 12,680-type raw unlabelled corpus for any prefix replacement (testing whether old+stem maps to an existing raw type new+stem), discovering genuine mutations absent from the tiny 50-sentence seed.")
-    _bullet(doc, "propose_rule & supersede_rule: ", "Run the dual-track validator on a candidate rule. Accepted proposals bump the versioned resource snapshot; rejected proposals are persisted so open loops avoid retrying them.")
+    _bullet(doc, "seed_summary and residual_errors summarize seed coverage and return unpredicted (form, lemma) pairs sorted by frequency, with gold UD FEATS removed.")
+    _bullet(doc, "mine_patterns aggregates frequent unshared prefix and suffix differences across current seed residuals, skipping hypotheses already saved or rejected.")
+    _bullet(doc, "corpus_prefix_scan probes the 12,680-type unlabelled corpus for any prefix replacement (testing whether old+stem maps to an existing raw surface type new+stem), which catches mutations rare or missing in the 50-sentence seed.")
+    _bullet(doc, "propose_rule and supersede_rule run dual-track validation on a candidate rule, saving valid rules as a new resource version and recording failures so the agent stops repeating them.")
 
     _figure(
         doc,
         "fig_architecture.png",
-        "Figure 1: System architecture. The stateful three-stage agent compiles resource.json through FastAPI/MCP tools and dual-track validation, decoupling induction from fast offline deterministic inference.",
+        "Figure 1: System architecture. The stateful three-stage agent compiles resource.json through FastAPI/MCP tools and dual-track validation, separating offline rule discovery from sub-10 ms deterministic inference.",
         width_in=6.5,
     )
 
     _h2(doc, "3.2 Dual-Track Validation and Composable Inference")
     _p(
         doc,
-        "A 50-sentence seed cannot guarantee two occurrences for every valid Irish mutation (for instance, t-, n-, and h-prothesis are sparse in 367 noun tokens). Therefore, propose_rule validates candidates along two complementary tracks:",
+        "Because 50 sentences cannot witness every valid Irish mutation twice (for example, t-, n-, and h-prothesis appear rarely in 367 noun tokens), propose_rule checks candidates along two paths. Track A verifies rules against the labelled seed: a rule passes if it fixes at least two distinct seed lemmas with net positive seed gain (fixes > regressions) and meets a raw-corpus plausibility floor, or fixes a corpus-verified single-lemma pair. Track B discovers prefix mutations missing from the seed: a short prefix edit passes if at least 20 raw corpus types start with old and at least 45% of sampled forms rewrite to existing raw words in the corpus.",
     )
-    _bullet(doc, "Track A (Seed + Corpus Plausibility): ", "Accepts a rule when it fixes at least 2 distinct seed lemmas with positive net seed gain (fixes > regressions) and achieves minimum raw-corpus plausibility, or fixes a strong corpus-attested single-lemma pair.")
-    _bullet(doc, "Track B (Unsupervised Corpus-Verified Mutations): ", "Evaluates prefix candidates with short surface edit length that cover at least 20 distinct types in the raw corpus. If >= 45% of sampled old+stem words map to valid unmutated new+stem words already attested in the raw corpus, Track B accepts the rule with zero labelled seed examples required.")
-
     _p(
         doc,
-        "Once induction finishes, src/irish_agent/morphology.py runs a deterministic four-step pipeline over resource.json: (1) check contextual and default seed lexicon entries; (2) apply the highest-priority matching prefix rule (ranking longer clusters such as bhf -> f above bh -> b); (3) re-check the seed lexicon on the stripped stem (handling composed prefix_then_lexicon words like gcluin -> cluin); and (4) apply a corpus-attested suffix rule when needed (prefix_and_suffix). Inference over 2,603 test tokens runs offline in under 10 milliseconds at zero API cost.",
+        "Once induction stops, src/irish_agent/morphology.py runs a four-step deterministic pipeline over resource.json: check contextual and default seed lexicon entries, apply the highest-priority prefix rule (ranking longer clusters like bhf -> f ahead of bh -> b), re-check the seed lexicon on the de-mutated stem (prefix_then_lexicon), and apply a corpus-attested suffix rule when needed (prefix_and_suffix). Scoring 2,603 test tokens runs offline in under 10 ms at $0 cost.",
     )
 
     _h2(doc, "3.3 Web Workbench and Run Observability")
     _p(
         doc,
-        "Every agent execution writes a versioned resource.json, per-step snapshot JSONs, evaluation reports, paired bootstrap comparisons, and a structured trace.jsonl log tracking tool arguments, validator verdicts, model latency, token counts, and API spend. The web workbench served at http://127.0.0.1:8765 uses a literary serif and warm parchment-and-moss interface where an instructor or linguist can inspect all active/rejected rules, replay historical runs, view full execution traces, and test live interactive lemmatization offline without requiring Ollama.",
+        "Each run writes a versioned resource.json, per-step snapshot JSONs, evaluation reports, paired bootstrap comparisons, and a structured trace.jsonl log recording tool calls, validator outcomes, latency, token counts, and API spend. The web interface on port 8765 uses a literary serif parchment-and-moss layout where users can filter saved rules, replay past runs, inspect traces step by step, and test live Irish lemmatization without running Ollama.",
     )
 
     # section 4
     _h1(doc, "4. Iterative Loop Engineering Log (pilot01 to 3-Stage Graph)")
     _p(
         doc,
-        "A core lesson of this project is that local 8B open-weight models behave very differently from frontier API models inside multi-step tool loops. When we ran qwen3:8b (5.2 GB Metal runner, think=False) inside standard open-ended ReAct loops, we observed six concrete trace failures before reaching our clean three-stage graph architecture. Table 3 summarizes every measured iteration on dev_full (n = 2,640).",
+        "Local 8B models behave very differently from frontier API models inside multi-turn tool loops. Running qwen3:8b (5.2 GB Metal runner, think=False) in open-ended ReAct loops exposed six distinct failure modes before we arrived at our three-stage stateful graph (Table 3 and Figure 2).",
     )
 
     _table(
@@ -477,13 +467,13 @@ def build_report() -> None:
     _figure(
         doc,
         "fig_iterations.png",
-        "Figure 2: Development accuracy across seven systematic agent iterations with qwen3:8b on dev_full (n = 2,640), climbing from 55.8% to 78.5%.",
+        "Figure 2: Development accuracy across seven agent iterations with qwen3:8b on dev_full (n = 2,640), climbing from 55.8% to 78.5%.",
         width_in=4.7,
     )
 
     _p(
         doc,
-        "Three engineering design rules emerged directly from reading these trace files: (1) Replace sliding chat histories with a deterministic one-turn state brief (cutting runtime from 609.0 s in v4 to 250.4 s in v5 and eliminating history ping-pong); (2) Replace raw regular expression parameters with safe semantic booleans (vowel_only: bool), because an 8B model frequently copies example regex strings onto the wrong consonant classes; and (3) Enforce explicit stage transitions (Seed Prefixes -> Unsupervised Corpus Scan -> Suffix Candidates) with a single-turn validation error retry, which eliminated malformed calls completely (0 invalid calls out of 38 steps) and unlocked +6.8 points over v5.",
+        "Three practical changes made the 8B loop reliable. First, replacing a six-turn sliding chat history with a one-turn compressed state brief cut wall time from 609.0 s (v4) to 250.4 s (v5) and stopped duplicate ping-pong calls. Second, replacing raw regular expressions with a boolean vowel_only flag stopped the model from pasting vowel regex patterns onto consonant rules like gh -> g and ts -> s (v6). Third, stepping explicitly through Seed Prefixes, Unsupervised Corpus Scan, and Suffix Candidates with a one-retry JSON error check removed invalid calls completely (0 out of 38 steps) and raised dev accuracy to 78.5%.",
     )
 
     # section 5
@@ -491,7 +481,7 @@ def build_report() -> None:
     _h2(doc, "5.1 Development Results (dev_full and dev_common_slice)")
     _p(
         doc,
-        "Before touching the test split, we benchmarked five deterministic baselines, three direct LLM configurations, and our 3-stage agent on dev. We used a 1,000-resample sentence-cluster bootstrap for 95% confidence intervals and paired significance tests. All results come from saved JSON reports in runs/baselines_v2/ and examples/agent_qwen3/.",
+        "We compared five deterministic baselines, three direct LLM setups, and the 3-stage agent on dev before touching test text. All 95% confidence intervals and paired p-values use a 1,000-resample sentence-cluster bootstrap over saved JSON predictions in runs/baselines_v2/ and examples/agent_qwen3/. On the 205-token dev slice, 8-shot prompting fails to help direct qwen3:8b (tying 0-shot at 61.0%), whereas compiling a rule table with qwen3:8b reaches 75.6% (+14.6 pts) on the slice and 78.5% on full dev (Table 4).",
     )
 
     _table(
@@ -516,11 +506,11 @@ def build_report() -> None:
     _h2(doc, "5.2 Frozen Held-Out Test Evaluation and Hardware Notes")
     _p(
         doc,
-        "After freezing all rules, baselines, and prompts on dev, we downloaded ga_idt-ud-test.conllu once (SHA-256 prefix 01aa878295cc...) and ran the complete evaluation pipeline with zero modifications. Table 5 reports exact held-out test metrics across 2,603 nouns and the paired 219-token test slice.",
+        "Once rules and prompts were frozen on dev, we downloaded ga_idt-ud-test.conllu (SHA-256 prefix 01aa878295cc...) and ran the full test pipeline once without modification (Table 5, Figure 3).",
     )
     _p(
         doc,
-        "Model availability and hardware transparency: Two external constraints arose during model evaluation. First, the OpenAI API returned HTTP 404 for the deprecated gpt-5 identifier, so we evaluated the active flagship gpt-5.4 model with reasoning_effort='none' ($0.1206 on dev slice and $0.1232 on test slice, $0.2438 total project spend). Second, while we installed qwen3.5:9b (7.6 GB) via Ollama 0.40.12, running inference on Apple Silicon crashed reliably in Ollama's MLX runner with signal: broken pipe even after unloading other models; therefore qwen3:8b remained our local benchmark model.",
+        "Two external constraints shaped model choices. OpenAI deprecated the gpt-5 identifier (returning HTTP 404), so we evaluated the active gpt-5.4 model with reasoning_effort='none' ($0.1206 on the dev slice and $0.1232 on the test slice, $0.2438 total across the entire project). We also installed qwen3.5:9b (7.6 GB) under Ollama 0.40.12, but inference crashed in Ollama's Apple Silicon MLX runner with signal: broken pipe even after stopping other models, so local experiments stayed on qwen3:8b.",
     )
 
     _table(
@@ -550,17 +540,24 @@ def build_report() -> None:
         width_in=6.5,
     )
 
-    _h2(doc, "5.3 Key Quantitative Findings and Ablation Interpretation")
-    _bullet(doc, "Large gain over direct 8B prompting (+23.7 pts on test slice): ", "While 0-shot qwen3:8b achieves 60.7% (133/219) and takes 179.9 seconds, the persistent 31-rule resource compiled by the exact same qwen3:8b model jumps to 84.5% (185/219, 62 fixes vs 10 breaks, 95% CI [+17.8, +31.7], p < 0.001). Even more striking, compiling the resource once on dev/seed transfers slightly better on held-out test (82.6% full) than dev (78.5%).")
-    _bullet(doc, "Beating every deterministic miner (+2.9 pts over strongest miner): ", "On test_full (n = 2,603), the agent reaches 82.6% vs 79.7% for conditioned_corpus_miner (91 fixes vs 16 breaks, p < 0.001) and 69.5% for naive_prefix_miner (375 fixes vs 33 breaks, p < 0.001). Paired bootstrap differences remain statistically significant even after accounting for sentence clustering.")
-    _bullet(doc, "Why Track B raw-corpus probing matters (-9.8 pts when removed): ", "Ablating Track B (no_corpus_track) drops test accuracy from 82.6% to 72.8% and reduces active rules from 31 to 12. Without scanning raw text for rare mutations, the model never discovers t-, n-, h, ph, dt, or sh prefixes.")
-    _bullet(doc, "Validation hygiene and the persistence nuance: ", "Disabling validation (no_validation) lets three noisy rules enter (dao -> du, thaí -> empty, ithe -> th; 34 rules total), nudging test score down to 82.5%. Meanwhile, no_persistence scores 82.8% inside our constrained 3-stage graph only because the graph externally schedules stages and differs on one corpus-attestation flag on ph -> p. In open-ended ReAct loops (v3 vs v4), persistence of rejected rules was indispensable to stop dao -> du loops.")
-    _bullet(doc, "Frontier LLM comparison (gpt-5.4): ", "On the 219-token test slice, 0-shot gpt-5.4 reaches 94.1% (206/219) for $0.1232 (33.3k input tokens, 2.7k output tokens). Notably, our lightweight offline agent still beats gpt-5.4 on 9 tokens where exact seed forms or regular mutations apply, while losing 30 unseen suffix/irregular tokens.")
+    _h2(doc, "5.3 Key Findings and Ablation Analysis")
+    _p(
+        doc,
+        "Compiling a rule table beats direct prompting of the same 8B model by +23.7 points on the test slice: 0-shot qwen3:8b scores 60.7% (133/219) and takes 179.9 s, whereas the 31-rule compiled resource hits 84.5% (185/219, 62 fixes vs 10 breaks, 95% CI [+17.8, +31.7], p < 0.001). On test_full (n = 2,603), the agent reaches 82.6%, outperforming conditioned_corpus_miner (79.7%, 91 fixes vs 16 breaks, p < 0.001) and naive_prefix_miner (69.5%, 375 fixes vs 33 breaks, p < 0.001).",
+    )
+    _p(
+        doc,
+        "The ablations show which parts of the loop carry that gain. Dropping Track B raw-corpus probing (no_corpus_track) cuts held-out test accuracy by 9.8 points down to 72.8% (12 rules), because the agent stops discovering t-, n-, h, ph, dt, and sh prefixes absent from the seed. Disabling validation (no_validation) lets three noisy rules slip in (dao -> du, thaí -> empty, ithe -> th; 34 rules total) and dips slightly to 82.5%. Disabling rejection persistence (no_persistence) scores 82.8%, essentially tied with full inside our constrained 3-stage graph because the stage machine already limits candidates per turn and differs by one corpus-attestation flag on ph -> p. When running open-ended ReAct loops (v3 vs v4), persisting rejected rules remained essential to stop dao -> du loops.",
+    )
+    _p(
+        doc,
+        "On the 219-token test slice, 0-shot gpt-5.4 reaches 94.1% (206/219) at a cost of $0.1232 (33.3k input tokens, 2.7k output tokens). Even so, our offline compiled resource fixes 9 test tokens where gpt-5.4 errs, while losing 30 unseen suffix or irregular stems.",
+    )
 
     _figure(
         doc,
         "fig_categories.png",
-        "Figure 4: Held-out test accuracy broken down by morphological category (n = 2,603). Our agent solves 97.6% to 100.0% of lenition, eclipsis, and t-prothesis.",
+        "Figure 4: Held-out test accuracy by morphological category (n = 2,603). Our agent solves 97.6% to 100.0% of lenition, eclipsis, and t-prothesis.",
         width_in=6.5,
     )
 
@@ -569,7 +566,7 @@ def build_report() -> None:
     _h2(doc, "6.1 Complete Inventory of the 31 Active Rules and 6 Rejected Proposals")
     _p(
         doc,
-        "Table 6 lists every active rule and rejected proposal extracted directly from examples/agent_qwen3/resource.json (version 38). Without any hardcoded Irish grammar in Python or prompts, the agent recovers all 20 canonical Irish initial consonant mutations and vowel protheses alongside 11 corpus-verified suffix reductions, while cleanly catching 6 spurious or over-specific candidates.",
+        "Table 6 lists every active rule and rejected proposal saved in examples/agent_qwen3/resource.json (version 38). With zero hardcoded Irish grammar in Python or prompts, the agent recovers all 20 standard Irish initial mutations and protheses along with 11 corpus-verified suffix rules, and rejects six spurious edits.",
     )
 
     active_rows, rej_rows = _load_active_and_rejected_rules()
@@ -581,7 +578,7 @@ def build_report() -> None:
         align_right_cols={4, 5},
     )
 
-    _p(doc, "Rejected hypotheses preserved for negative memory (preventing re-proposal loops):", bold_prefix="Negative Memory Audit: ")
+    _p(doc, "Negative memory archive (rejected rules preserved so open loops avoid retrying them):")
     _table(
         doc,
         ["Rule ID", "Kind", "Transform", "Why Validator Rejected Proposal"],
@@ -592,7 +589,7 @@ def build_report() -> None:
     _h2(doc, "6.2 Qualitative Breakdown of Remaining Dev Errors")
     _p(
         doc,
-        "On held-out test, our compiled agent achieves 97.6% on prefix_lenition (401/411), 98.1% on prefix_eclipsis (157/160), 100.0% on prefix_t_prothesis (22/22), 82.4% on prefix_h_prothesis (14/17), 100.0% on prefix_then_lexicon (68/68), and 78.7% on prefix_and_suffix (37/47). Notice in Figure 4 that naive_prefix_miner reaches 100.0% on the 17 h-prothesis tokens only via an unconditioned h -> empty rule that accidentally deletes initial h on regular h-words. To understand the remaining 564 dev errors, we exported 50 stratified error cases (docs/ERROR_REVIEW.md) and grouped representative diagnostics in Table 7.",
+        "On held-out test, our compiled agent hits 97.6% on prefix_lenition (401/411), 98.1% on prefix_eclipsis (157/160), 100.0% on prefix_t_prothesis (22/22), 82.4% on prefix_h_prothesis (14/17), 100.0% on prefix_then_lexicon (68/68), and 78.7% on prefix_and_suffix (37/47). In Figure 4, naive_prefix_miner reaches 100.0% on the 17 h-prothesis tokens only via an unconditioned h -> empty deletion that drops initial h on regular h-nouns. To check why 564 dev errors remain, we exported 50 stratified error cases (docs/ERROR_REVIEW.md) and grouped representative cases in Table 7.",
     )
 
     _table(
@@ -617,30 +614,31 @@ def build_report() -> None:
 
     _p(
         doc,
-        "A careful manual check of the heuristic diagnosis strings in ERROR_REVIEW.md clarified an important nuance on composed errors like bhaile -> bail, t-amhránaí -> amhrán, n-ithe -> ith, and bpáirtí -> páirt: in every one of those cases, the prefix rule succeeded cleanly and recovered the true initial letter, after which a broad suffix deletion rule fired on the uninflected final vowel. Restricting suffix rules with tighter corpus frequency ratios or POS disambiguation would recover both categories simultaneously.",
+        "Manual inspection of the composed errors like bhaile -> bail, t-amhránaí -> amhrán, n-ithe -> ith, and bpáirtí -> páirt reveals that the prefix step worked cleanly in every case and recovered the real initial consonant or vowel. The mistake came afterward when a broad suffix deletion rule stripped the uninflected word ending. Adding tighter corpus frequency ratio checks or POS context guards to suffix rules would fix both errors together.",
     )
 
     # section 7
     _h1(doc, "7. Reproducibility, Packaging, and Automated Verification")
     _p(
         doc,
-        "To meet strict reproducibility and zero-setup grading criteria, the repository separates immutable source snapshots from raw downloads and local experimental runs:",
+        "The repository separates committed source snapshots from raw downloads and experiment scratch directories so grading scripts run cleanly out of the box:",
     )
-    _bullet(doc, "One-command setup & execution (run.sh and Dockerfile): ", "Running ./run.sh offline verifies the pinned data files via data.sha256, runs all 22 automated pytest checks, serves the FastAPI workbench on port 8765 using the saved snapshot under examples/agent_qwen3/, and exposes live interactive lemmatization without requiring Ollama or an API key.")
-    _bullet(doc, "Data isolation and leakage tests (tests/test_data_isolation.py): ", "Automated tests assert that seed_summary and residual_errors never contain UD FEATS or DEPREL columns, that raw_corpus has zero sentence overlap with seed or dev, that train-dev duplicates are excluded, and that ga_idt-ud-test.conllu remains hashed and separated.")
-    _bullet(doc, "HTTP client and MCP parity (tests/test_servers.py & scripts): ", "Tests exercise every FastAPI REST endpoint, the JSON MCP tool registry, and the web dashboard, while scripts/run_agent.py --via-api confirms remote agent execution against a live tool server.")
+    _bullet(doc, "Running ./run.sh (or the Dockerfile) checks pinned files against data.sha256, executes all 22 pytest checks, and launches the FastAPI workbench on port 8765 backed by examples/agent_qwen3/ without needing Ollama or an OpenAI key.")
+    _bullet(doc, "tests/test_data_isolation.py verifies that seed_summary and residual_errors contain zero UD FEATS or DEPREL columns, that the unlabelled corpus has zero sentence overlap with seed or dev, and that train-dev duplicates stay excluded.")
+    _bullet(doc, "tests/test_servers.py tests every FastAPI endpoint, the MCP stdio tool registry, and the web dashboard, while scripts/run_agent.py --via-api supports running the agent against a live HTTP tool server.")
 
     # section 8
     _h1(doc, "8. Limitations, Team Contributions, and Future Work")
     _h2(doc, "8.1 Current Limitations")
-    _bullet(doc, "Gold UPOS noun filtering: ", "We evaluate on gold UD NOUN tokens rather than running an end-to-end POS tagger; applying the same rules to raw untagged text would fire noun rules on verbs and adjectives.")
-    _bullet(doc, "Affix template ceiling: ", "Because rule objects modify leading prefixes or trailing suffixes, stem-internal slenderization (fear -> fir, corp -> coirp) and suppletive pairs (lá -> lae) remain bounded around 2.7% accuracy.")
-    _bullet(doc, "Single local model family: ", "Hardware runner errors prevented benchmarking qwen3.5:9b on Ollama MLX, so our local findings rest on qwen3:8b and qwen2.5:7b.")
-
-    _h2(doc, "8.2 Project Workflow and Future Work")
     _p(
         doc,
-        "All source code, data audit scripts, FastAPI/MCP servers, the literary web workbench, Jupyter data exploration, baseline and frozen held-out test evaluations, and writing deliverables reside cleanly in the GitHub repository with offline replay snapshots under examples/. For future extensions, three concrete upgrades stand out: (1) adding infix/palatalization templates gated by corpus frequency ratios to eliminate suffix over-stripping on uninflected bases; (2) inducing left-context trigger probabilities over prepositions and articles (i, an, na, sa, do) to disambiguate homographs and prevent false lenition on words like do bheith; and (3) extending the exact three-stage fieldwork harness to Irish verbs, adjectives, and sister Celtic treebanks such as Breton and Scottish Gaelic.",
+        "Three limits bound the current system. First, we evaluate on gold UD NOUN tokens rather than untagged running text, where verbs and adjectives share initial mutations with nouns. Second, prefix and suffix edits cannot model internal vowel changes (fear -> fir, corp -> coirp) or suppletive stems (lá -> lae), keeping stem_or_irregular accuracy at 2.7%. Third, local agent runs cover qwen3:8b and qwen2.5:7b because qwen3.5:9b crashed in Ollama's Apple Silicon MLX runner.",
+    )
+
+    _h2(doc, "8.2 Future Work")
+    _p(
+        doc,
+        "All code, audit scripts, FastAPI/MCP servers, the web workbench, exploration notebook, dev/test reports, and final documents live on the main branch of the repository with offline replay snapshots under examples/. Next steps are adding corpus-gated infix and palatalization templates (such as aiC -> aC) to raise suffix accuracy, inducing left-context trigger probabilities over prepositions and articles (i, an, na, sa, do) to protect unmutated bh- nouns like do bheith, and applying the same three-stage fieldwork pipeline to Irish verbs, adjectives, and related Celtic treebanks such as Breton and Scottish Gaelic.",
     )
 
     doc.save(str(out_path))
