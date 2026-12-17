@@ -9,3 +9,6 @@ __pycache__/
 
 data/
 runs/
+paper/
+report/
+scripts/build_report_docx.py

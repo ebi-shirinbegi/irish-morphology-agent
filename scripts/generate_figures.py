@@ -14,7 +14,9 @@ from matplotlib.patches import FancyBboxPatch
 
 root = Path(__file__).resolve().parent.parent
 out_dir = root / "paper" / "figures"
+docs_fig_dir = root / "docs" / "figures"
 out_dir.mkdir(parents=True, exist_ok=True)
+docs_fig_dir.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update(
     {
@@ -47,6 +49,7 @@ def _load_json(path: Path) -> dict:
 def _save_both(fig: plt.Figure, stem: str) -> None:
     fig.savefig(out_dir / f"{stem}.pdf", bbox_inches="tight")
     fig.savefig(out_dir / f"{stem}.png", dpi=300, bbox_inches="tight")
+    fig.savefig(docs_fig_dir / f"{stem}.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 

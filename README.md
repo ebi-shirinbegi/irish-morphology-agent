@@ -1,68 +1,77 @@
 # Irish Morphology Agent
 
-An agentic NLP system that induces, validates, and persists an inspectable Irish noun morphology resource (lexicon plus conditioned prefix and suffix rules) from a tiny 50-sentence labelled seed and 3,949 raw unlabelled sentences. Built with a local 8B model (`qwen3:8b`), deterministic validation, FastAPI and MCP tools, and an offline web workbench.
+A local 8B language model (`qwen3:8b`) reaches only **60.7%** accuracy when prompted directly on Irish noun lemmatization under a 50-sentence labelled budget. Instead of calling the model word by word at test time, this agent inspects residual errors, probes 3,949 raw unlabelled Irish sentences, checks candidate edits with a dual-track validator, and compiles a deterministic **31-rule JSON resource** that runs offline in under 10 ms at `$0` runtime cost.
 
-## Held-out test results (`UD Irish IDT`, zero tuning on test)
+On the frozen held-out [UD Irish IDT](https://universaldependencies.org/treebanks/ga_idt/index.html) test split (`n = 2,603` nouns, zero test tuning), the compiled agent reaches **82.6%** accuracy (`97.6%` lenition, `98.1%` eclipsis, `100.0%` `t-`prothesis) and **84.5%** on a paired 219-token test slice, beating direct `qwen3:8b` by **+23.7 points** (`p < 0.001`).
 
-| Method | Full Test (`n=2,603`) | Common Slice (`n=219`) | Unseen Lemmas (Full) | Cost / Runtime |
+## Results at a Glance
+
+![Held-out test comparison across baselines, local 8B agent, ablations, and gpt-5.4](docs/figures/fig_test_comparison.png)
+
+| Method | Test Full (`n = 2,603`) | Common Slice (`n = 219`) | Unseen Lemmas (Full) | Cost / Inference Speed |
 | --- | ---: | ---: | ---: | --- |
-| `identity` (copy input) | 51.4% | 51.6% | 53.0% | Offline, <0.01s |
-| `seed_lookup` (50 sents) | 57.7% | 58.0% | 53.0% | Offline, <0.01s |
-| `direct_qwen3:8b` (0-shot) | - | 60.7% | - | $0.00, 179.9s |
-| `naive_prefix_miner` | 69.5% | 70.3% | 65.6% | Offline, <0.01s |
-| `conditioned_prefix_miner` | 73.1% | 74.4% | 70.1% | Offline, <0.01s |
-| `conditioned_corpus_miner` | 79.7% | 82.2% | 77.6% | Offline, <0.01s |
-| **`agent_qwen3:8b` (3-stage, 31 rules)** | **82.6%** | **84.5%** | **80.2%** | **$0.00, offline** |
-| `direct_gpt-5.4` (0-shot) | - | 94.1% | - | $0.1232 |
+| `identity` (copy lowercase) | 51.4% | 51.6% | 53.0% | Offline, <10 ms |
+| `seed_lookup` (50 sents) | 57.7% | 58.0% | 53.0% | Offline, <10 ms |
+| `direct_qwen3:8b` (0-shot) | - | 60.7% | - | `$0.00`, 179.9s (219 tok) |
+| `naive_prefix_miner` | 69.5% | 70.3% | 65.6% | Offline, <10 ms |
+| `conditioned_prefix_miner` | 73.1% | 74.4% | 70.1% | Offline, <10 ms |
+| `conditioned_corpus_miner` | 79.7% | 82.2% | 77.6% | Offline, <10 ms |
+| **`agent_qwen3:8b` (3-stage, 31 rules)** | **82.6%** | **84.5%** | **80.2%** | **`$0.00`, <10 ms offline** |
+| `direct_gpt-5.4` (0-shot) | - | 94.1% | - | `$0.1232` (219 tok) |
 
-- **+23.7 pts over direct `qwen3:8b`** on the paired 219-token test slice (`84.5%` vs `60.7%`, sentence bootstrap `p < 0.001`) using the exact same 8B model.
-- **+2.9 pts over the strongest deterministic miner** on full held-out test (`82.6%` vs `79.7%`, `p < 0.001`).
-- Solves **97.6%** of lenition, **98.1%** of eclipsis, **100.0%** of `t-`/`ts`-prothesis, **82.4%** of `h`-prothesis, and **100.0%** (68/68) of composed `prefix_then_lexicon` forms with zero seed regressions.
+- **+23.7 points over direct `qwen3:8b`** on the paired 219-token test slice (`84.5%` vs `60.7%`, 1,000-resample sentence bootstrap `p < 0.001`) using the exact same 8B model.
+- **+2.9 points over the strongest deterministic miner** (`conditioned_corpus_miner`, `82.6%` vs `79.7%`, `p < 0.001`) and **+9.8 points** over ablating Track B raw-corpus probing (`72.8%`).
+- **Strong on prefixes, clear ceiling on stems**: the 31 rules solve `97.6%` of lenition, `98.1%` of eclipsis, `100.0%` of `t-`/`ts-`prothesis, and `100.0%` (`68/68`) of `prefix_then_lexicon` forms, while unseen suffix inflections (`46.3%`) and irregular stem vowels (`2.7%`) explain the remaining gap below `gpt-5.4`.
 
-## Architecture
+![Held-out test accuracy broken down by Irish morphological category](docs/figures/fig_categories.png)
 
-```mermaid
-flowchart LR
-    A["Permitted Data (50 labelled sents + 3,949 raw sents)"] --> B["Fieldwork Toolkit (FastAPI + MCP)"]
-    B --> C["3-Stage Local Agent (qwen3:8b)"]
-    C --> D["Dual-Track Validator (Seed + Corpus Attestation)"]
-    D --> E["Versioned Resource Store (resource.json + trace.jsonl)"]
-    E --> F["Offline Composable Lemmatizer & Web Workbench"]
-```
+## How It Works
+
+![System architecture linking the 3-stage agent, FastAPI/MCP tool server, dual-track validator, and offline lemmatizer](docs/figures/fig_architecture.png)
+
+1. **Strict low-resource split**: only 50 labelled sentences (367 nouns, gold UD `FEATS` hidden) and 3,949 raw lowercase unlabelled sentences (12,680 surface types, zero overlap with dev) are visible during induction.
+2. **Stateful 3-stage fieldwork loop**: `qwen3:8b` runs sequentially through Seed Prefix Induction (Stage 1), Unsupervised Corpus Scan (Stage 2, recovering six rare mutations like `t-`, `n-`, vowel-guarded `h`, `ph`, `dt`, `sh`), and Corpus-Checked Suffixes (Stage 3).
+3. **Dual-track validation & offline inference**: `propose_rule` checks net seed fixes plus raw-corpus surface attestation before saving `resource.json` (`31` active rules, `6` rejected hypotheses). Test-time lemmatization then runs a deterministic cascade (`lexicon -> prefix -> lexicon -> suffix`) with full audit evidence IDs.
+
+## Why Loop Engineering Matters for 8B Models
+
+![Development accuracy across seven loop engineering iterations from 55.8% to 78.5%](docs/figures/fig_iterations.png)
+
+Standard open-ended ReAct loops stalled on `qwen3:8b`: `v1` saved 0 rules across 8 steps (`55.8%`), `v2` copied literal prompt hints onto unrelated prefixes (`58.6%`), and `v3`/`v4` got stuck repeating rejected rules or long chat histories (`67.3%` to `70.2%`). Switching to a one-turn compressed state brief, boolean `vowel_only` schema flags instead of raw regexes, and single-retry validation error feedback dropped invalid calls to zero and lifted dev accuracy to **78.5%** (`31` active rules, `6` caught rejections).
 
 ## Quickstart
 
-Requires Python 3.11+. One command sets up `.venv`, fetches pinned UD Irish IDT `train` and `dev` splits, runs all tests, and starts the offline-ready web workbench at `http://127.0.0.1:8765`:
+Requires Python 3.11+. One command creates `.venv`, fetches pinned UD Irish IDT `train` and `dev` splits with checksum checks, runs all 22 tests, and starts the offline web workbench at `http://127.0.0.1:8765`:
 
 ```sh
 sh run.sh
 ```
 
-Or run with Docker:
+Or run in Docker:
 
 ```sh
 docker build -t irish-morphology-agent .
 docker run -p 8765:8765 irish-morphology-agent
 ```
 
-## Web workbench, REST API, and MCP server
+## Web Workbench, REST API, and MCP Server
 
-The web interface loads saved snapshots (`examples/agent_qwen3/` works offline without Ollama) so you can test Irish noun lemmatization, inspect rule evidence, view dev/test tables, and replay recorded agent traces:
+The local workbench loads `examples/agent_qwen3/` offline without Ollama so you can test interactive Irish lemmatization, filter the 31 active and 6 rejected rules, inspect bootstrap reports, and replay execution traces:
 
 ```sh
 .venv/bin/uvicorn irish_agent.api_server:app --host 127.0.0.1 --port 8765
 curl "http://127.0.0.1:8765/api/lemmatize?form=gcimí&prev_word=na&run_id=examples/agent_qwen3"
 ```
 
-Start the MCP server over `stdio`:
+Start the MCP tool server over `stdio`:
 
 ```sh
 .venv/bin/python -m irish_agent.mcp_server --run-dir runs/mcp_session
 ```
 
-## Reproduce experiments
+## Reproduce Experiments
 
-Local `qwen3:8b` runs use Ollama at zero API cost. Put an optional OpenAI key in `.env` (see `.env.example`) only if running the `gpt-5.4` comparison.
+Local `qwen3:8b` runs use Ollama at `$0` API cost. Put an optional OpenAI key in `.env` (see `.env.example`) only if running the `gpt-5.4` comparison:
 
 ```sh
 .venv/bin/python scripts/audit_data.py
@@ -71,23 +80,22 @@ Local `qwen3:8b` runs use Ollama at zero API cost. Put an optional OpenAI key in
 .venv/bin/python scripts/run_agent.py --out runs/agent_via_api --model qwen3:8b --via-api http://127.0.0.1:8765
 .venv/bin/python scripts/run_final_test.py --out runs/final_test_v1 --skip-llms
 .venv/bin/python scripts/export_errors.py
+.venv/bin/python scripts/generate_figures.py
 ```
 
-## Repository layout
+## Repository Layout
 
 ```text
-configs/       pinned split protocol (protocol_v1.json)
-docs/          DATA_AUDIT.md, EXPERIMENTS.md, ERROR_REVIEW.md
-examples/      offline agent replay snapshot, error sample, final test reports
+configs/       pinned low-resource protocol (protocol_v1.json)
+docs/          DATA_AUDIT.md, EXPERIMENTS.md, ERROR_REVIEW.md, and figures/
+examples/      offline agent replay snapshot, 50 error cases, held-out test reports
 notebooks/     01_irish_ud_exploration.ipynb
-paper/         IEEE conference paper (paper.tex, references.bib, paper.pdf, figures/)
-report/        group technical report (group_report.docx)
-scripts/       data audit, baselines, agent runner, final test, error export, report builders
+scripts/       audit, baselines, agent runner, final test, error export, figure plotter
 src/           irish_agent package (agent, tools, store, morphology, providers, FastAPI, MCP)
 tests/         22 unit and integration tests (split isolation, rules, tools, servers)
 ```
 
 ## Credits
 
-Data comes from [UD Irish IDT](https://universaldependencies.org/treebanks/ga_idt/index.html) by Teresa Lynn and contributors (CC BY-SA 3.0).
-Authors: Mohammad Ebrahim SHARIFI, Yawen ZHANG, and Muhammad Ibrar Ul HASSAN (M2 Computational Linguistics (CL), Université Paris Cité).
+Data comes from [UD Irish IDT](https://universaldependencies.org/treebanks/ga_idt/index.html) by Teresa Lynn and Jennifer Foster (CC BY-SA 3.0).  
+Authors: Mohammad Ebrahim Sharifi, Yawen Zhang, and Muhammad Ibrar Ul Hassan (M2 Computational Linguistics, Université Paris Cité).
