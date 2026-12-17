@@ -1,0 +1,303 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Fieldwork Agents for Low-Resource Morphology: Compiling Irish Noun Lemmatizers with Local 8B Language Models}
+
+\author{\IEEEauthorblockN{Mohammad Ebrahim Sharifi, Yawen Zhang, and Muhammad Ibrar Ul Hassan}
+\IEEEauthorblockA{M2 Computational Linguistics, Universit\'e Paris Cit\'e\\
+Paris, France\\
+\{ebrahim.sharifi, yawen.zhang, ibrar.ul-hassan\}@etu.u-paris.fr}}
+
+\maketitle
+
+\begin{abstract}
+Large language models often stumble on the morphology of low-resource languages, even when a task looks simple on paper. On Modern Irish (Gaeilge) nouns under a strict 50-sentence labelled budget, direct prompting of a local 8B model (\texttt{qwen3:8b}) reaches only 60.7\% token accuracy on held-out test sentences. Adding eight in-context examples does not fix the problem. Instead of asking the small model to lemmatize tokens one by one at test time, we build a stateful three-stage fieldwork agent that inspects seed errors, mines prefix and suffix patterns, probes an unlabelled corpus for missing mutations, validates every proposal against a dual-track verifier, and saves a deterministic rule resource. Evaluated once on the frozen held-out Universal Dependencies Irish IDT test split (2,603 noun tokens), our compiled 31-rule resource reaches 82.6\% accuracy (97.6\% on lenition and 98.1\% on eclipsis) and outperforms every deterministic baseline ($p < 0.001$). On a paired 219-token test slice, the compiled agent jumps +23.7 points over direct \texttt{qwen3:8b} (84.5\% vs.\ 60.7\%, $p < 0.001$), runs offline in under 10\,ms at zero API cost, and narrows most of the gap toward a 0-shot \texttt{gpt-5.4} upper bound (94.1\%).
+\end{abstract}
+
+\begin{IEEEkeywords}
+low-resource NLP, agentic workflows, computational morphology, Irish lemmatization, rule induction
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Low-resource morphological analysis exposes a clear gap in current language models. In high-resource languages like English or French, modern models see huge amounts of raw and edited text during pretraining, so dictionary lookup and inflectional patterns are strongly represented in their weights. When we move to a regional, morphologically rich language such as Modern Irish (Gaeilge), token-level accuracy drops sharply. Irish nouns undergo consonant lenition (\textit{s\'eimhi\'u}, e.g., \textit{ghaelscoil} $\rightarrow$ \textit{gaelscoil}), nasal/voiced eclipsis (\textit{ur\'u}, e.g., \textit{gcl\'ar} $\rightarrow$ \textit{cl\'ar}), prothesis before vowels and \textit{s}-clusters (\textit{t-ainm} $\rightarrow$ \textit{ainm}, \textit{ho\'iche} $\rightarrow$ \textit{o\'iche}), and palatalization or suffix changes in plural and genitive forms (\textit{phoill} $\rightarrow$ \textit{poll}).
+
+Asking a small open-weight language model to solve these forms directly in context is both slow and brittle. In our experiments with a local 8B model (\texttt{qwen3:8b}), 0-shot and 8-shot direct prompting tie at 61.0\% accuracy on our development slice, taking nearly four minutes for 205 tokens. The model drops Irish acute accents (\textit{fada}), guesses plausible-sounding stems, and skips frequent initial mutations.
+
+A different way to use the model is to treat it like a field linguist rather than an online tagger. Instead of calling an LLM on every incoming word at test time, we give the agent a small set of inspection tools, a tiny labelled seed (50 sentences), and an unlabelled raw Irish corpus (3,949 sentences). Across an iterative loop, the agent queries residual errors, inspects prefix and suffix candidates, probes the raw corpus to verify hypothetical base forms, and compiles a versioned morphological resource (\texttt{resource.json}). Once induction finishes, lemmatization runs deterministically offline in milliseconds without touching any LLM.
+
+Turning an 8B model into a reliable tool user was not trivial. Early open-ended ReAct loops failed completely (0 rules saved in 8 steps) because the small model hallucinated unused schema fields, copied literal prompt examples into rule arguments, or got trapped repeating rejected rules. Replacing an unconstrained chat history with a three-stage stateful graph agent, a one-turn compressed state brief, constrained rule fields, and a one-retry error handler reduced invalid tool calls to zero and raised development accuracy from 55.8\% to 78.5\%.
+
+Our main contributions are as follows:
+\begin{itemize}
+    \item \textbf{A strict low-resource Irish benchmark:} We audit the pinned UD Irish IDT treebank, remove exact cross-split duplicates from induction, hide all gold UD morphological features during induction, and evaluate once on a frozen held-out test split (2,603 nouns) plus a paired slice for frontier LLM comparison.
+    \item \textbf{Dual-track corpus-grounded rule induction:} We pair seed-based precision checks with an unsupervised raw-corpus attestation track that recovers all six canonical Irish initial mutations that are rare or missing in the 50-sentence seed (\textit{t-}, \textit{n-}, \textit{h}+vowel, \textit{ph}, \textit{dt}, \textit{sh}).
+    \item \textbf{Loop engineering for 8B agents:} We document six concrete failure modes across agent versions \texttt{v1}--\texttt{v6} and show how a three-stage stateful graph architecture solves them using a local 8B model at \$0 inference cost.
+    \item \textbf{Reproducible open tool stack:} Our pipeline exposes every tool via both a FastAPI REST service (with an interactive observability dashboard) and an MCP server, with full JSONL traces and 22 automated isolation and unit tests.
+\end{itemize}
+
+\section{Related Work}
+
+\subsection{Irish Treebanking and Computational Morphology}
+Universal Dependencies (UD)~\cite{nivre2020ud} provides the standard cross-lingual syntactic and morphological schema used here. Specifically, Lynn and Foster~\cite{lynn2016universal} created the UD Irish dependency treebank (\texttt{UD\_Irish-IDT}) by converting the Irish Dependency Treebank from the New Corpus of Ireland. While neural taggers and lemmatizers trained on the full 4,005-sentence training set can memorize high-frequency word forms (74.8\% of dev noun forms already appear in full training), real low-resource fieldwork scenarios allow only a tiny labelled seed alongside unannotated running text.
+
+\subsection{Reasoning Agents and Tool-Augmented Induction}
+The ReAct framework~\cite{yao2023react} established the standard pattern of interleaving short reasoning traces with structured tool calls. However, practical deployments show that smaller 7B--9B open-weight models~\cite{qwen3_2025} lose coherence over long multi-turn tool histories, repeat failed actions, and struggle with deeply nested schemas. Our loop progression (\texttt{v1} to \texttt{v6} and the final stateful graph) directly measures how prompt compactness, structured error feedback, and stage constraints affect small-model tool reliability.
+
+\subsection{Agentic Resource Creation for Low-Resource Languages}
+Several recent systems compile reusable linguistic artefacts instead of relying purely on zero-shot prompting. CompTra~\cite{zebaze2025comptra} induces bilingual lexicons by decomposing sentences into smaller grounded phrases. Code-Augmented Grammar Books~\cite{zhang2025codegrammar} pairs natural-language grammar descriptions with executable Python functions to translate low-resource languages in two steps. HYGRAM~\cite{christian2026hygram} induces hybrid grammatical descriptions for endangered languages, while GlossMATE~\cite{yang2026glossmate} uses multi-agent verification to produce accurate morphological glosses. Our work shares this resource-compilation approach, applying an inspect-propose-validate loop specifically to Irish noun morphology with reproducible held-out evaluation against a frontier LLM (\texttt{gpt-5.4}).
+
+\section{Task Formulation and Low-Resource Protocol}
+
+\subsection{Irish Noun Morphology}
+Irish nominal morphology combines two distinct mechanisms that sit at opposite ends of a word:
+\begin{enumerate}
+    \item \textbf{Initial consonant mutations and prothesis:} Depending on the preceding particle, article, or preposition, an initial consonant undergoes lenition (inserting \textit{h}, e.g., \textit{taobh} $\rightarrow$ \textit{thaobh}, \textit{fear} $\rightarrow$ \textit{fhear}) or eclipsis (prefixing a homorganic nasal or voiced stop, e.g., \textit{cuid} $\rightarrow$ \textit{gcuid}, \textit{f\'od} $\rightarrow$ \textit{bhf\'od}). Vowel-initial and \textit{s}-initial nouns take prothetic consonants (\textit{t-ainm} $\rightarrow$ \textit{ainm}, \textit{tseachtain} $\rightarrow$ \textit{seachtain}, \textit{ho\'iche} $\rightarrow$ \textit{o\'iche}).
+    \item \textbf{Suffixal inflection and slenderization:} Plural and genitive marking modifies word endings through suffixes (\textit{-a}, \textit{-a\'i}, \textit{-anna}) or palatalization/attenuation (\textit{losc\'an} $\rightarrow$ \textit{losc\'ain}, \textit{d\'ushl\'an} $\rightarrow$ \textit{d\'ushl\'ain}), and often combines with initial mutation in the same token (e.g., \textit{an phoill} $\rightarrow$ \textit{poll}, \textit{na gcim\'i} $\rightarrow$ \textit{cime}).
+\end{enumerate}
+
+Naive string-mining fails immediately on Irish because prefix overlap causes catastrophic over-generalization. For instance, comparing \textit{bhf\'od} to \textit{f\'od} by stripping only the unshared prefix yields \texttt{bh} $\rightarrow$ \texttt{""}, which later corrupts lenited \textit{bh}-words such as \textit{bhaint} into \textit{aint}. Keeping minimal right context (\texttt{bhf} $\rightarrow$ \texttt{f}, ranked above \texttt{bh} $\rightarrow$ \texttt{b}) eliminates this collision.
+
+\begin{table}[t]
+\centering
+\caption{UD Irish IDT Audit and Low-Resource Splits}
+\label{tab:dataset}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Split / Subset} & \textbf{Sents} & \textbf{Nouns} & \textbf{Unseen Form} & \textbf{Unseen Lemma} \\
+\midrule
+Labelled Seed (train sample) & 50 & 367 & \multicolumn{2}{c}{319 forms / 276 lemmas} \\
+Raw Unlabelled Corpus & 3,949 & \multicolumn{3}{c}{12,680 unique lowercase surface types} \\
+\midrule
+Dev Full (\texttt{dev\_full}) & 429 & 2,640 & 83.3\% (2,200) & 70.8\% (1,870) \\
+Dev Common Slice (42 sents) & 37 & 205 & 85.4\% (175) & 71.2\% (146) \\
+\midrule
+Held-Out Test Full (\texttt{test\_full}) & 415 & 2,603 & 83.1\% (2,163) & 70.5\% (1,836) \\
+Held-Out Test Slice (42 sents) & 39 & 219 & 81.7\% (179) & 74.4\% (163) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Dataset Audit and Data Isolation}
+We pin \texttt{UD\_Irish-IDT} at commit \texttt{a0f9f5ac} (CC BY-SA 3.0) and filter tokens with gold UPOS = \texttt{NOUN}. An automated hygiene audit showed zero missing lemmas, zero multi-word token spans in the noun targets, and 100\% Unicode NFC compliance across train and dev. All model inputs and rule matching apply NFC normalization and lowercasing while keeping raw surface form and full sentence context for direct LLM prompts.
+
+Our audit also uncovered three verbatim duplicate sentences shared between official \texttt{train} and \texttt{dev} (sent IDs 649/1949, 774/1047, 874/1222) and three between \texttt{train} and \texttt{test} (IDs 37, 77, 109). We exclude all \texttt{train}$\cap$\texttt{dev} duplicates from both the labelled seed and the unlabelled corpus, and exclude intra-train duplicates of seed sentences from the raw corpus. Table~\ref{tab:dataset} summarizes the splits. Under our 50-sentence seed, 83.3\% of dev tokens and 83.1\% of test tokens are unseen surface forms, ensuring we measure rule induction rather than memorization.
+
+Crucially, \textbf{all gold UD morphological tags (\texttt{FEATS}, \texttt{XPOS}, \texttt{DEPREL}) are stripped from the seed and never exposed to any baseline or agent}. The unlabelled corpus consists purely of lowercase surface types (no lemmas or POS tags), yet 79.8\% of dev gold lemmas appear somewhere as unmutated surface words inside those 3,949 raw sentences. That makes raw-corpus surface attestation an authentic, leakage-free verification signal for fieldwork hypotheses. Finally, before running any LLM, we locked 42 non-duplicate sentences from dev (\texttt{seed=2026}, yielding 205 nouns) and 42 from test (yielding 219 nouns) so local small models and paid frontier models are compared on identical paired sentence clusters.
+
+\section{Agent Architecture and Loop Engineering}
+
+\subsection{Composable Morphological Resource}
+Instead of black-box weights, our system compiles a human-readable, versioned JSON file (\texttt{resource.json}) containing two parts:
+\begin{itemize}
+    \item \textbf{Lexicon:} Form-to-lemma pairs observed in the 50-sentence seed (319 entries), plus optional preceding-word contextual overrides (e.g., differentiating \textit{go dt\'i} $\rightarrow$ \textit{dt\'i} from \textit{a dt\'i} $\rightarrow$ \textit{teach}).
+    \item \textbf{Ordered morphological rules:} Rewrite rules of kind \texttt{prefix} or \texttt{suffix} storing \texttt{old}, \texttt{new}, optional \texttt{right\_context\_regex} (for example, \texttt{\^{}[aeiou\'a\'e\'i\'o\'u]} for vowel-initial \textit{h}-prothesis), \texttt{min\_stem\_len}, \texttt{priority}, \texttt{require\_corpus\_attestation}, and validation evidence IDs.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_architecture.pdf}
+\caption{System architecture. The stateful three-stage agent interacts with a FastAPI/MCP tool server and dual-track validator to compile a versioned \texttt{resource.json} artefact from a 50-sentence seed and 3,949 unlabelled sentences. Test-time lemmatization then runs offline deterministically in under 10\,ms.}
+\label{fig:arch}
+\end{figure*}
+
+At inference time (Fig.~\ref{fig:arch}), the deterministic lemmatizer applies a four-step cascade: (1) check the seed lexicon (contextual match first, then surface match); (2) apply the highest-priority matching \texttt{prefix} rule whose replacement passes length and optional corpus checks; (3) re-check the seed lexicon on the de-mutated stem (\texttt{prefix\_then\_lexicon}, handling composed forms whose unmutated plural/genitive exists in seed); and (4) apply the best matching \texttt{suffix} rule whose output stem is attested in the raw corpus or lexicon (\texttt{suffix\_rule} or \texttt{prefix\_and\_suffix}). Priority ordering ensures longer eclipses like \texttt{bhf} $\rightarrow$ \texttt{f} execute before \texttt{bh} $\rightarrow$ \texttt{b}~\cite{lynn2016universal}.
+
+\subsection{Tool API, MCP Exposure, and Dual-Track Validator}
+Every inspection and validation primitive is exposed identically through a FastAPI REST API (including an interactive web workbench for rule filtering, trace replay, and live lemmatization) and an MCP stdio server (\texttt{mcp\_server.py}). The core tools are:
+\begin{itemize}
+    \item \texttt{seed\_summary} and \texttt{residual\_errors}: Summarize seed coverage and return current unpredicted \texttt{(form, lemma)} pairs sorted by error count, masking all gold UD tags.
+    \item \texttt{mine\_patterns}: Aggregate frequent unshared prefix/suffix replacements over remaining seed residuals, excluding previously rejected candidates.
+    \item \texttt{corpus\_prefix\_scan}: Compute surface attestation rates across the 12,680-type raw unlabelled corpus for any prefix replacement (testing whether \texttt{old+stem} maps to an existing raw surface word \texttt{new+stem}), exposing genuine Irish initial mutations even when they occur zero or one time in the 50-sentence seed.
+    \item \texttt{propose\_rule} and \texttt{supersede\_rule}: Run dry-run validation and either persist a new rule (bumping resource version) or record a rejected hypothesis so the agent does not retry it.
+\end{itemize}
+
+Because a 50-sentence seed cannot witness every rare Irish mutation twice, our validator enforces two distinct acceptance tracks:
+\begin{itemize}
+    \item \textbf{Track A (Seed-verified rules):} Requires either $\ge 2$ distinct lemma fixes in seed residuals with positive net gain (\texttt{fixes - regressions > 0}) and minimum corpus plausibility, or a high-plausibility single-lemma pair verified across the raw corpus.
+    \item \textbf{Track B (Corpus-verified mutation rules):} Designed for initial prefixes missing from the seed. A prefix rule with minimal transformation length is accepted if at least 20 raw corpus types match its prefix and $\ge 45\%$ rewrite into existing unlabelled Irish words in the raw corpus (e.g., \textit{t-}, \textit{n-}, vowel-guarded \textit{h}, \textit{dt}, \textit{sh}, \textit{ph}).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_iterations.pdf}
+\caption{Dev full accuracy ($n=2,640$) across seven agent loop iterations with \texttt{qwen3:8b}. Constraining the action space into a three-stage stateful graph with a one-turn state brief recovers all 31 rules and surpasses every baseline.}
+\label{fig:iterations}
+\end{figure}
+
+\subsection{Why Open-Ended ReAct Failed on 8B Models}
+In our earliest runs with local \texttt{qwen3:8b} (\texttt{think=False}, Metal GPU runner), unconstrained multi-turn tool use broke down repeatedly. Table~\ref{tab:iterations} and Fig.~\ref{fig:iterations} trace how six concrete trace failures shaped our final architecture:
+\begin{enumerate}
+    \item \textbf{Schema overload (\texttt{v1}):} Giving the 8B model eight tools and ten optional fields caused it to fill empty replacements (\texttt{new=""}) and random \texttt{prev\_words}, saving 0 rules in 8 steps (55.8\% dev).
+    \item \textbf{Prompt example copying (\texttt{v2}):} Showing a concrete JSON example (\texttt{"old":"th","new":"t"}) caused the model to output \texttt{"new":"t"} on unrelated rules like \texttt{ch} and \texttt{gc}, rejecting 12 of 14 proposals.
+    \item \textbf{Unfiltered candidate loops (\texttt{v3}):} Switching to JSON ReAct without literal examples lifted accuracy to 67.3\% (8 rules), yet the model kept re-proposing \texttt{dao} $\rightarrow$ \texttt{du} (extracted from suppletive \textit{daoine} $\rightarrow$ \textit{duine}) because rejected hypotheses remained visible in candidate mining.
+    \item \textbf{Long-context ping-pong (\texttt{v4}):} Filtering rejected rules from \texttt{mine\_patterns} reached 70.2\%, but keeping six turns of chat history slowed runs to 609\,s and caused duplicate action loops.
+    \item \textbf{Early stopping (\texttt{v5}) and regex leakage (\texttt{v6}):} Moving to a one-turn structured state brief cut wall time by $2.4\times$ (250\,s, 71.7\%), though the model stopped before mining suffixes. Letting it type raw regex strings in \texttt{v6} caused it to paste the vowel regex onto consonant rules like \texttt{gh} $\rightarrow$ \texttt{g} and \texttt{ts} $\rightarrow$ \texttt{s}.
+\end{enumerate}
+
+Our final \textbf{three-stage stateful graph agent} solves all six issues cleanly. It steps deterministically through Stage~1 (seed prefixes), Stage~2 (unsupervised raw-corpus prefix scan), and Stage~3 (corpus-checked suffix rules), giving the LLM a compact one-turn state brief and a simple boolean \texttt{vowel\_only} flag instead of raw regular expressions. A one-retry feedback handler turns any malformed JSON back to the model once, resulting in 0 invalid calls across 38 steps, 31 active rules, 6 cleanly caught rejections, and 78.5\% dev accuracy.
+
+\begin{table}[t]
+\centering
+\caption{Loop Engineering Progression on Dev Full ($n = 2,640$)}
+\label{tab:iterations}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+\textbf{Iter.} & \textbf{Design Change} & \textbf{Steps} & \textbf{Rules (A/R)} & \textbf{Dev Acc} & \textbf{Primary Trace Lesson} \\
+\midrule
+\texttt{v1} & 8 tools, 10 params & 8 & 0 / 0 & 55.8\% & Random optional params \\
+\texttt{v2} & Literal \texttt{th->t} hint & 18 & 2 / 12 & 58.6\% & Copied \texttt{"t"} to all rules \\
+\texttt{v3} & JSON ReAct, no hint & 29 & 8 / 5 & 67.3\% & Repeated rejected \texttt{dao->du} \\
+\texttt{v4} & Filter rejected rules & 26 & 12 / 14 & 70.2\% & 6-turn history ping-pong \\
+\texttt{v5} & 1-turn brief, phases & 25 & 16 / 7 & 71.7\% & $2.4\times$ faster, skipped suffixes \\
+\texttt{v6} & Raw regex + corpus & 26 & 14 / 12 & 71.2\% & Regex pasted on consonants \\
+\textbf{Graph} & \textbf{3-stage + bool flag} & \textbf{38} & \textbf{31 / 6} & \textbf{78.5\%} & \textbf{0 invalid calls, beats all} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Experimental Evaluation}
+
+\subsection{Baselines, Models, and Evaluation Metrics}
+We compare our compiled agent against five deterministic baselines and three direct LLM settings:
+\begin{itemize}
+    \item \textbf{Deterministic baselines:} \texttt{identity} (copy lowercase form); \texttt{seed\_lookup} (memorize seed); \texttt{naive\_prefix\_miner} (unconditioned prefix extraction); \texttt{conditioned\_prefix\_miner} (right-context preserved prefixes plus seed suffixes); and \texttt{conditioned\_corpus\_miner} (our strongest deterministic baseline, adding raw-corpus attestation without LLM filtering).
+    \item \textbf{Direct LLMs:} \texttt{qwen2.5:7b} (0-shot on dev), \texttt{qwen3:8b} (0-shot and 8-shot with seed examples), and \texttt{gpt-5.4} (0-shot frontier upper bound). Note two hardware/API constraints encountered transparently during execution: OpenAI deprecated the \texttt{gpt-5} endpoint (returning HTTP 404), so we evaluated the active flagship \texttt{gpt-5.4} (\texttt{reasoning\_effort="none"}, spending \$0.2438 total across the project); and Ollama 0.40.12 crashed on Apple Silicon MLX when running \texttt{qwen3.5:9b} (\texttt{signal: broken pipe}), leaving \texttt{qwen3:8b} as our local model.
+\end{itemize}
+
+Following best practices for clustered text data, we compute token accuracy, deduplicated accuracy (dropping exact cross-split duplicates), lemma-macro accuracy, and accuracy on unseen forms and unseen lemmas. We estimate 95\% confidence intervals and $p$-values via a 1,000-resample sentence-cluster paired bootstrap.
+
+\begin{table}[t]
+\centering
+\caption{Development Results on Full Dev ($n=2,640$) and Common Slice ($n=205$)}
+\label{tab:dev_results}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{System} & \textbf{Dev Full (95\% CI)} & \textbf{Unseen Form} & \textbf{Slice (205)} \\
+\midrule
+\texttt{identity} & 50.6\% [48.5, 52.8] & 47.3\% & 47.8\% \\
+\texttt{seed\_lookup} & 55.8\% [53.5, 57.8] & 47.3\% & 51.2\% \\
+\texttt{direct\_qwen2.5:7b} (0-sh.) & -- & -- & 54.1\% \\
+\texttt{direct\_qwen3:8b} (0-sh.) & -- & -- & 61.0\% \\
+\texttt{direct\_qwen3:8b} (8-sh.) & -- & -- & 61.0\% \\
+\texttt{naive\_prefix\_miner} & 68.1\% [66.3, 69.9] & 62.1\% & 65.8\% \\
+\texttt{cond\_prefix\_miner} & 71.7\% [69.9, 73.6] & 66.5\% & 69.8\% \\
+\texttt{cond\_corpus\_miner} & 75.3\% [73.5, 77.1] & 70.8\% & 73.7\% \\
+\textbf{\texttt{agent\_qwen3:8b} (full)} & \textbf{78.5\%} [76.6, 80.2] & \textbf{74.6\%} & \textbf{75.6\%} \\
+\texttt{direct\_gpt-5.4} (0-sh.) & -- & -- & 93.7\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Development and Frozen Held-Out Test Results}
+Table~\ref{tab:dev_results} shows development performance. On the 205-token common slice, giving \texttt{qwen3:8b} eight seed examples leaves accuracy completely flat (61.0\% to 61.0\%), whereas compiling a persistent rule resource with the exact same 8B model raises slice accuracy to 75.6\% (+14.6 pts) and full dev accuracy to 78.5\%, beating \texttt{conditioned\_corpus\_miner} by +3.1 pts (95\% CI $[+2.4, +3.9]$, $p < 0.001$).
+
+All rules, thresholds, and prompts were then frozen and evaluated once on the untouched UD Irish IDT test split (\texttt{ga\_idt-ud-test.conllu}, 2,603 nouns; 83.1\% unseen forms). As Table~\ref{tab:test_results} and Fig.~\ref{fig:test_comp} show, gains transfer cleanly and even widen on held-out text:
+\begin{itemize}
+    \item \textbf{Beats every baseline:} On \texttt{test\_full}, \texttt{agent\_qwen3:8b} reaches \textbf{82.6\%} (2,150/2,603, 95\% CI $[80.7, 84.4]$), ahead of \texttt{seed\_lookup} by +24.9 pts ($p < 0.001$, 694 fixes vs.\ 45 breaks), \texttt{naive\_prefix\_miner} by +13.1 pts ($p < 0.001$, 375 fixes vs.\ 33 breaks), and \texttt{conditioned\_corpus\_miner} by +2.9 pts ($p < 0.001$, 91 fixes vs.\ 16 breaks).
+    \item \textbf{Beats direct 8B by +23.7 points:} On the paired 219-token test slice, \texttt{agent\_qwen3:8b} scores \textbf{84.5\%} (185/219) versus \textbf{60.7\%} (133/219) for 0-shot \texttt{qwen3:8b} ($p < 0.001$, 62 fixes vs.\ 10 breaks).
+    \item \textbf{Zero runtime cost:} Once compiled in 348.2\,s on a MacBook M4, the offline lemmatizer processes 2,603 test tokens in under 10\,ms at \$0. Direct \texttt{qwen3:8b} takes 179.9\,s on just 219 tokens, and 0-shot \texttt{gpt-5.4} costs \$0.1232 for 219 tokens (94.1\%, 206/219). Notably, our local compiled resource even fixes 9 test tokens where \texttt{gpt-5.4} errs (e.g., maintaining exact seed dictionary forms).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Frozen Held-Out Test Results on Full Test ($n=2,603$) and Common Slice ($n=219$)}
+\label{tab:test_results}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{System} & \textbf{Test Full (95\% CI)} & \textbf{Unseen Form} & \textbf{Macro} & \textbf{Slice (219)} \\
+\midrule
+\texttt{identity} & 51.4\% [48.8, 54.1] & 49.5\% & 51.6\% & 51.6\% \\
+\texttt{seed\_lookup} & 57.7\% [55.5, 59.9] & 49.5\% & 53.4\% & 58.0\% \\
+\texttt{direct\_qwen3:8b} & -- & -- & -- & 60.7\% \\
+\texttt{naive\_prefix\_miner} & 69.5\% [67.1, 71.9] & 63.7\% & 65.2\% & 70.3\% \\
+\texttt{cond\_prefix\_miner} & 73.1\% [70.7, 75.6] & 68.1\% & 70.1\% & 74.4\% \\
+\texttt{cond\_corpus\_miner} & 79.7\% [77.8, 81.6] & 76.0\% & 76.9\% & 82.2\% \\
+\textbf{\texttt{agent\_qwen3:8b} (full)} & \textbf{82.6\%} [80.7, 84.4] & \textbf{79.5\%} & \textbf{80.0\%} & \textbf{84.5\%} \\
+\texttt{direct\_gpt-5.4} & -- & -- & -- & 94.1\% \\
+\midrule
+\multicolumn{5}{l}{\textit{Ablations on \texttt{agent\_qwen3:8b} (frozen test)}} \\
+\texttt{no\_corpus\_track} & 72.8\% [70.5, 75.1] & 67.7\% & 69.5\% & 73.5\% \\
+\texttt{no\_validation} & 82.5\% [80.6, 84.3] & 79.4\% & 79.9\% & 84.5\% \\
+\texttt{no\_persistence} & 82.8\% [81.0, 84.6] & 79.8\% & 80.4\% & 85.4\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_test_comparison.pdf}
+\caption{Frozen held-out test accuracy with 95\% sentence-cluster bootstrap intervals. Compiling rules with local \texttt{qwen3:8b} outperforms all baselines on 2,603 test nouns ($p < 0.001$) and gains +23.7 points over direct \texttt{qwen3:8b} on the paired slice.}
+\label{fig:test_comp}
+\end{figure*}
+
+\subsection{Ablation Study}
+Removing Track~B (\texttt{no\_corpus\_track}) causes a sharp \textbf{-9.8 point drop} on held-out test (82.6\% down to 72.8\%), proving that unlabelled corpus probing is the single strongest driver of generalization beyond the 50-sentence seed. Turning off rule validation (\texttt{no\_validation}) lets three noisy candidates into the resource (\texttt{dao} $\rightarrow$ \texttt{du}, \texttt{tha\'i} $\rightarrow$ \texttt{""}, and \texttt{ithe} $\rightarrow$ \texttt{th}, reaching 34 active rules and lowering test accuracy slightly to 82.5\%). Finally, \texttt{no\_persistence} (82.8\%) scores almost identically to full inside the three-stage graph because the stage machine constrains candidate lists externally and differs only on an attestation flag for \texttt{ph} $\rightarrow$ \texttt{p}. In contrast, when running open-ended ReAct loops (\texttt{v3} vs.\ \texttt{v4}), persisting rejected rules was critical to prevent repeated \texttt{dao} $\rightarrow$ \texttt{du} loops.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_categories.pdf}
+\caption{Held-out test accuracy ($n=2,603$) broken down by morphological category. Our agent solves 97.6\%--100.0\% of initial lenition, eclipsis, and \textit{t-}prothesis and improves multi-stage composed words (\textit{Mut.+Infl.}) to 43.4\%.}
+\label{fig:categories}
+\end{figure*}
+
+\section{Error Analysis and Discussion}
+
+\subsection{What the 31 Compiled Rules Recover}
+Inspecting \texttt{resource.json} (version 38) shows linguistically coherent structure without any hardcoded Irish grammar in the agent code:
+\begin{itemize}
+    \item \textbf{Stage 1 (Seed prefixes, 14 rules):} All frequent lenitions and eclipses present in the seed, including \texttt{bhf} $\rightarrow$ \texttt{f} (priority 70, evaluated before \texttt{bh} $\rightarrow$ \texttt{b}), \texttt{ch} $\rightarrow$ \texttt{c}, \texttt{gc} $\rightarrow$ \texttt{c}, \texttt{dh} $\rightarrow$ \texttt{d}, \texttt{th} $\rightarrow$ \texttt{t}, \texttt{mb} $\rightarrow$ \texttt{b}, \texttt{bp} $\rightarrow$ \texttt{p}, \texttt{gh} $\rightarrow$ \texttt{g}, \texttt{nd} $\rightarrow$ \texttt{d}, \texttt{ng} $\rightarrow$ \texttt{g}, \texttt{mh} $\rightarrow$ \texttt{m}, \texttt{fh} $\rightarrow$ \texttt{f}, and \texttt{ts} $\rightarrow$ \texttt{s}.
+    \item \textbf{Stage 2 (Raw-corpus prefixes, 6 rules):} All six canonical Irish mutations absent or rare in the seed: \texttt{t-} $\rightarrow$ \texttt{""} (priority 90, 80.0\% corpus attestation), \texttt{n-} $\rightarrow$ \texttt{""} (71.9\%), vowel-guarded \texttt{h} $\rightarrow$ \texttt{""} (\texttt{\^{}[aeiou\'a\'e\'i\'o\'u]}, 62.0\%), \texttt{dt} $\rightarrow$ \texttt{t} (62.5\%), \texttt{sh} $\rightarrow$ \texttt{s} (51.0\%), and \texttt{ph} $\rightarrow$ \texttt{p} (48.7\%).
+    \item \textbf{Stage 3 (Corpus-checked suffixes, 11 rules):} Common plural/genitive patterns such as \texttt{a} $\rightarrow$ \texttt{""}, \texttt{e} $\rightarrow$ \texttt{""}, \texttt{\'i} $\rightarrow$ \texttt{""}, \texttt{a\'i} $\rightarrow$ \texttt{""}, \texttt{anna} $\rightarrow$ \texttt{""}, and palatalization patterns \texttt{igh} $\rightarrow$ \texttt{ch}, \texttt{is} $\rightarrow$ \texttt{s}, \texttt{in} $\rightarrow$ \texttt{n}, \texttt{il} $\rightarrow$ \texttt{l}, \texttt{la} $\rightarrow$ \texttt{il}, and \texttt{id} $\rightarrow$ \texttt{ead}.
+\end{itemize}
+
+As Fig.~\ref{fig:categories} demonstrates, these 31 rules achieve \textbf{97.6\%} on held-out lenition (401/411), \textbf{98.1\%} on eclipsis (157/160), \textbf{100.0\%} on \textit{t-}/\textit{ts}-prothesis (22/22), and \textbf{82.4\%} on \textit{h}-prothesis (14/17). Notice that \texttt{naive\_prefix\_miner} hits 100\% on the 17 \textit{h}-prothesis tokens only because it applies an unconditioned \texttt{h} $\rightarrow$ \texttt{""} deletion across words, lowering \texttt{identity} accuracy relative to corpus-conditioned systems. Moreover, composable chaining reaches \textbf{100.0\%} (68/68) on \texttt{prefix\_then\_lexicon} and \textbf{78.7\%} (37/47) on \texttt{prefix\_and\_suffix} test derivations.
+
+\subsection{Qualitative Error Analysis}
+Across the 50 stratified development errors (\texttt{docs/ERROR\_REVIEW.md}) out of 564 total dev errors, four clear failure modes account for the remaining gap below \texttt{gpt-5.4}:
+\begin{enumerate}
+    \item \textbf{Unseen suffix and palatalization inflections (46.3\% test accuracy on \texttt{suffix\_inflection}):} Examples like \textit{pre\'ata\'i} $\rightarrow$ \textit{pre\'ata}, \textit{foirne} $\rightarrow$ \textit{foireann}, \textit{francaigh} $\rightarrow$ \textit{francach}, and \textit{losc\'ain} $\rightarrow$ \textit{losc\'an} fail either because no rule handles broad/slender vowel-consonant resyllabification (\textit{-aigh} $\rightarrow$ \textit{-ach}) or because multiple suffix candidates compete when attestation in a 3,949-sentence raw corpus favors an inflected form. Composed \texttt{mutation\_plus\_inflection} forms (\textit{an phoill} $\rightarrow$ \textit{poill} instead of \textit{poll}, \textit{na huimhreacha} $\rightarrow$ \textit{uimhreacha} instead of \textit{uimhir}) solve the initial mutation correctly but miss the stem/suffix change.
+    \item \textbf{Stem-internal and suppletive alternations (2.7\% test accuracy):} Umlaut/ablaut pairs like \textit{\'air} $\rightarrow$ \textit{\'ar}, \textit{poist} $\rightarrow$ \textit{post}, \textit{fir} $\rightarrow$ \textit{fear}, \textit{coirp} $\rightarrow$ \textit{corp}, \textit{lae} $\rightarrow$ \textit{l\'a}, and \textit{mara} $\rightarrow$ \textit{muir} alter internal vowels rather than clean affixes.
+    \item \textbf{Suffix over-stripping on base and de-mutated forms:} Broad deletion rules like \texttt{e} $\rightarrow$ \texttt{""}, \texttt{a} $\rightarrow$ \texttt{""}, or \texttt{il} $\rightarrow$ \texttt{l} occasionally strip true base endings (\textit{cruinne} $\rightarrow$ \textit{cruinn}, \textit{r\'ealta} $\rightarrow$ \textit{r\'ealt}, \textit{scoil} $\rightarrow$ \textit{scol}). Interestingly, several errors logged under \texttt{prefix\_and\_suffix} (\textit{bhaile} $\rightarrow$ \textit{bail} instead of \textit{baile}, \textit{t-amhr\'ana\'i} $\rightarrow$ \textit{amhr\'an}, \textit{n-ithe} $\rightarrow$ \textit{ith}, \textit{bp\'airt\'i} $\rightarrow$ \textit{p\'airt}) actually solved the initial mutation cleanly and then failed because the suffix stage stripped an uninflected final vowel.
+    \item \textbf{Unhyphenated prothesis, false positives, and dataset noise:} Rare unhyphenated vowel eclipsis/prothesis (\textit{neilean} $\rightarrow$ \textit{eilean}, \textit{taire} $\rightarrow$ \textit{aire}), unmutated base stems starting with \textit{bh-} (\textit{do bheith} $\rightarrow$ \textit{beith} instead of \textit{bheith}), and UD typos or abbreviations (\textit{amhrana\'i} $\rightarrow$ \textit{amhr\'ana\'i}, \textit{Co.} $\rightarrow$ \textit{contae}) create a hard noise floor around 1--3\%.
+\end{enumerate}
+
+\subsection{Limitations}
+First, our benchmark isolates gold \texttt{NOUN} tokens rather than running joint POS tagging over raw text, where verbal and adjectival mutations overlap. Second, the suffix inventory targets productive endings and cannot model stem-internal vowel alternations cleanly. Third, our local agent evaluation tests one 8B family (\texttt{qwen3:8b}) because \texttt{qwen3.5:9b} crashed on Apple Silicon MLX; while the architecture is model-agnostic, prompt thresholds could vary on smaller 3B models.
+
+\section{Conclusion and Future Work}
+
+We showed that a local 8B language model fails when prompted directly on Irish noun morphology (60.7\% on held-out test), yet rises by +23.7 points to 84.5\% on the same test slice and 82.6\% across all 2,603 held-out test nouns when cast as a stateful fieldwork agent compiling persistent morphological rules. Unlabelled raw-corpus probing drives nearly 10 points of test generalization (+9.8 pts over seed-only induction), and decoupling agent rule discovery from deterministic inference yields zero runtime API cost and sub-10\,ms latency.
+
+Future work should address the remaining suffix and stem gap: (1) adding infix/palatalization templates (e.g., \textit{aiC} $\rightarrow$ \textit{aC}) gated by raw-corpus frequency; (2) learning left-context trigger probabilities over prepositions and articles (\textit{i}, \textit{an}, \textit{na}, \textit{sa}) to resolve ambiguous base forms like \textit{do bheith}; and (3) extending the workflow across Irish verbs, adjectives, and related Celtic treebanks such as Breton and Scottish Gaelic.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

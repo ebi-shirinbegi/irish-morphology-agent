@@ -80,7 +80,9 @@ configs/       pinned split protocol (protocol_v1.json)
 docs/          DATA_AUDIT.md, EXPERIMENTS.md, ERROR_REVIEW.md
 examples/      offline agent replay snapshot, error sample, final test reports
 notebooks/     01_irish_ud_exploration.ipynb
-scripts/       data audit, baselines, agent runner, final test, error export
+paper/         IEEE conference paper (paper.tex, references.bib, paper.pdf, figures/)
+report/        group technical report (group_report.docx)
+scripts/       data audit, baselines, agent runner, final test, error export, report builders
 src/           irish_agent package (agent, tools, store, morphology, providers, FastAPI, MCP)
 tests/         22 unit and integration tests (split isolation, rules, tools, servers)
 ```
@@ -88,4 +90,4 @@ tests/         22 unit and integration tests (split isolation, rules, tools, ser
 ## Credits
 
 Data comes from [UD Irish IDT](https://universaldependencies.org/treebanks/ga_idt/index.html) by Teresa Lynn and contributors (CC BY-SA 3.0).
-Authors: Mohammad Ebrahim SHARIFI, Yawen ZHANG, and Muhammad Ibrar Ul HASSAN (M2 TAL, Université Paris Cité).
+Authors: Mohammad Ebrahim SHARIFI, Yawen ZHANG, and Muhammad Ibrar Ul HASSAN (M2 Computational Linguistics (CL), Université Paris Cité).

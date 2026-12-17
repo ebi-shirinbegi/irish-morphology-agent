@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "irish-morphology-agent"
 version = "0.1.0"
-description = "Agentic morphological resource induction and lemmatization for Irish (M2 TAL, Universite Paris Cite)."
+description = "Agentic morphological resource induction and lemmatization for Irish (M2 Computational Linguistics (CL), Universite Paris Cite)."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

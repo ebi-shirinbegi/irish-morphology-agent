@@ -597,7 +597,7 @@ _DASHBOARD_HTML = """<!doctype html>
   <div>
     <div class="masthead-kicker">Irish Morphology Agent · Fieldwork Folio</div>
     <h1>Deilbhíocht na Gaeilge: Noun Lemmatization &amp; Rule Ledger</h1>
-    <p class="masthead-sub">M2 TAL, Université Paris Cité · Automated morphological rule induction and offline lookup</p>
+    <p class="masthead-sub">M2 Computational Linguistics (CL), Université Paris Cité · Automated morphological rule induction and offline lookup</p>
   </div>
   <div class="status-line" id="healthBadge">Loading local corpus...</div>
 </header>

@@ -102,14 +102,14 @@ Paired sentence-level bootstrap on `test_common_slice`:
 
 | Diagnostic Category | Count | `naive_prefix_miner` | `conditioned_corpus_miner` | `agent_qwen3:8b` (full) |
 | --- | ---: | ---: | ---: | ---: |
-| `identity` | 1,339 | 95.3% | 96.3% | 95.9% |
-| `prefix_lenition` | 411 | 85.4% | 90.0% | **97.6%** |
-| `prefix_eclipsis` | 160 | 53.8% | 86.2% | **98.1%** |
-| `prefix_t_prothesis` | 22 | 9.1% | 45.4% | **100.0%** |
-| `prefix_h_prothesis` | 17 | 100.0% | 17.6% | **82.4%** |
-| `suffix_inflection` | 441 | 3.6% | **48.1%** | 46.3% |
-| `mutation_plus_inflection` | 143 | 12.6% | 34.3% | **43.4%** |
+| `identity` | 1,339 | 95.2% | 96.0% | 95.9% |
+| `prefix_lenition` | 411 | 86.1% | 90.0% | **97.6%** |
+| `prefix_eclipsis` | 160 | 55.6% | 86.9% | **98.1%** |
+| `prefix_t_prothesis` | 22 | 4.5% | 27.3% | **100.0%** |
+| `prefix_h_prothesis` | 17 | **100.0%** | 17.6% | 82.4% |
+| `suffix_inflection` | 441 | 9.5% | **49.0%** | 46.3% |
+| `mutation_plus_inflection` | 143 | 16.1% | 34.3% | **43.4%** |
 | `stem_or_irregular` | 37 | 2.7% | 2.7% | 2.7% |
-| `typo_foreign_abbr` | 19 | 0.0% | 0.0% | 0.0% |
+| `typo_foreign_abbr` | 19 | **5.3%** | 0.0% | 0.0% |
 
 On held-out test, the compiled 31-rule resource solves **97.6%** of lenition, **98.1%** of eclipsis, **100.0%** of `t-`/`ts`-prothesis, **82.4%** of `h`-prothesis, **100.0%** (68/68) of `prefix_then_lexicon` composed forms, and **78.7%** (37/47) of `prefix_and_suffix` composed forms. The remaining gap vs `gpt-5.4` (94.1% on the slice) comes almost entirely from unseen plural/genitive suffix inflections (46.3%) and stem-internal alternations (2.7%), as documented in the 50 stratified error cases in `docs/ERROR_REVIEW.md`.
