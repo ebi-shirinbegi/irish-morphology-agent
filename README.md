@@ -87,7 +87,7 @@ Local `qwen3:8b` runs use Ollama at `$0` API cost. Put an optional OpenAI key in
 
 ```text
 configs/       pinned low-resource protocol (protocol_v1.json)
-docs/          DATA_AUDIT.md, EXPERIMENTS.md, ERROR_REVIEW.md, and figures/
+docs/          DATA_AUDIT.md, EXPERIMENTS.md, ERROR_REVIEW.md, RELATED_WORK.md, and figures/
 examples/      offline agent replay snapshot, 50 error cases, held-out test reports
 notebooks/     01_irish_ud_exploration.ipynb
 scripts/       audit, baselines, agent runner, final test, error export, figure plotter
