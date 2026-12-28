@@ -7,8 +7,9 @@ from collections import defaultdict
 import json
 from pathlib import Path
 
+from irish_agent.baselines import run_resource_predictions
 from irish_agent.data import REPO_ROOT, DatasetBundle
-from irish_agent.schemas import EvalNounExample, PredictionTrace
+from irish_agent.schemas import EvalNounExample, PredictionTrace, ResourceSnapshot
 
 
 def _diagnose(ex: EvalNounExample, pred: PredictionTrace) -> str:
@@ -39,11 +40,26 @@ def main() -> None:
         default=REPO_ROOT / "runs" / "agent_qwen3_graph_full" / "predictions" / "agent_qwen3_8b_full_dev_full.json",
     )
     parser.add_argument("--n", type=int, default=50)
+    parser.add_argument(
+        "--out-dir",
+        type=Path,
+        default=REPO_ROOT / "runs" / "error_review",
+        help="kept apart from docs/ERROR_REVIEW.md, which holds manual dictionary notes",
+    )
     args = parser.parse_args()
 
     bundle = DatasetBundle()
     ex_by_id = {ex.id: ex for ex in bundle.dev_nouns}
-    preds = [PredictionTrace.model_validate(x) for x in json.loads(args.predictions.read_text(encoding="utf-8"))]
+    if args.predictions.exists():
+        source = args.predictions
+        preds = [PredictionTrace.model_validate(x) for x in json.loads(source.read_text(encoding="utf-8"))]
+    else:
+        # a fresh clone has no runs/, so recompute predictions from the committed resource
+        source = REPO_ROOT / "examples" / "agent_qwen3" / "resource.json"
+        resource = ResourceSnapshot.model_validate_json(source.read_text(encoding="utf-8"))
+        preds = run_resource_predictions(bundle.dev_nouns, resource, attested_vocab=bundle.unlabelled_vocab)
+    source = source.resolve()
+    source_label = source.relative_to(REPO_ROOT) if source.is_relative_to(REPO_ROOT) else source
 
     by_cat: dict[str, list[tuple[EvalNounExample, PredictionTrace]]] = defaultdict(list)
     for p in preds:
@@ -103,13 +119,14 @@ def main() -> None:
             }
         )
 
-    out_json = REPO_ROOT / "examples" / "error_review_50.json"
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    out_json = args.out_dir / "error_review_50.json"
     out_json.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
 
     lines = [
         "# Qualitative Error Review (50 Stratified Dev Errors)",
         "",
-        f"Source predictions: `{args.predictions.relative_to(REPO_ROOT)}` (total dev errors: {sum(len(v) for v in by_cat.values())} / {len(preds)}).",
+        f"Source predictions: `{source_label}` (total dev errors: {sum(len(v) for v in by_cat.values())} / {len(preds)}).",
         "",
         "| # | Prev | Form | Predicted | Gold | Category | Method | Diagnosis |",
         "| ---: | --- | --- | --- | --- | --- | --- | --- |",
@@ -119,7 +136,7 @@ def main() -> None:
             f"| {i} | `{r['prev_word']}` | `{r['form']}` | `{r['predicted']}` | `{r['gold_lemma']}` | "
             f"{r['category']} | {r['method']} | {r['diagnosis']} |"
         )
-    out_md = REPO_ROOT / "docs" / "ERROR_REVIEW.md"
+    out_md = args.out_dir / "ERROR_REVIEW.md"
     out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Exported {len(rows)} stratified errors to {out_json} and {out_md}")
 

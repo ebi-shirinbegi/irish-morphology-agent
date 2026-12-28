@@ -56,6 +56,12 @@ def main() -> None:
     parser.add_argument("--openai-reasoning-effort", type=str, default="none")
     parser.add_argument("--ollama-model", type=str, default="qwen3:8b")
     parser.add_argument("--skip-llms", action="store_true")
+    parser.add_argument("--baselines-dir", type=Path, default=REPO_ROOT / "runs" / "baselines_v1")
+    parser.add_argument(
+        "--update-examples",
+        action="store_true",
+        help="overwrite the committed snapshot in examples/final_test_v1 (off by default)",
+    )
     args = parser.parse_args()
 
     out_dir: Path = args.out
@@ -112,42 +118,33 @@ def main() -> None:
     print("Test manifest:", json.dumps(test_manifest, indent=2), flush=True)
 
     # load frozen resources (zero retraining or tuning on test)
-    base_res_dir = REPO_ROOT / "runs" / "baselines_v1" / "resources"
-    frozen_systems: list[tuple[str, ResourceSnapshot, dict | None]] = [
-        ("identity", _load_resource(base_res_dir / "identity.json"), None),
-        ("seed_lookup", _load_resource(base_res_dir / "seed_lookup.json"), None),
-        ("naive_prefix_miner", _load_resource(base_res_dir / "naive_prefix_miner.json"), None),
-        (
-            "conditioned_prefix_miner",
-            _load_resource(base_res_dir / "conditioned_prefix_miner.json"),
-            bundle.unlabelled_vocab,
-        ),
-        (
-            "conditioned_corpus_miner",
-            _load_resource(base_res_dir / "conditioned_corpus_miner.json"),
-            bundle.unlabelled_vocab,
-        ),
-        (
-            "agent_qwen3_8b_full",
-            _load_resource(REPO_ROOT / "runs" / "agent_qwen3_graph_full" / "resource.json"),
-            bundle.unlabelled_vocab,
-        ),
-        (
-            "agent_qwen3_8b_no_corpus",
-            _load_resource(REPO_ROOT / "runs" / "agent_qwen3_no_corpus" / "resource.json"),
-            bundle.unlabelled_vocab,
-        ),
-        (
-            "agent_qwen3_8b_no_validation",
-            _load_resource(REPO_ROOT / "runs" / "agent_qwen3_no_validation" / "resource.json"),
-            bundle.unlabelled_vocab,
-        ),
-        (
-            "agent_qwen3_8b_no_persistence",
-            _load_resource(REPO_ROOT / "runs" / "agent_qwen3_no_persistence" / "resource.json"),
-            bundle.unlabelled_vocab,
-        ),
+    runs = REPO_ROOT / "runs"
+    base_res_dir = args.baselines_dir / "resources"
+    agent_path = runs / "agent_qwen3_graph_full" / "resource.json"
+    if not agent_path.exists():
+        # a fresh clone has no runs/, so use the committed snapshot of the same resource
+        agent_path = REPO_ROOT / "examples" / "agent_qwen3" / "resource.json"
+    vocab = bundle.unlabelled_vocab
+    candidates: list[tuple[str, Path, dict | None]] = [
+        ("identity", base_res_dir / "identity.json", None),
+        ("seed_lookup", base_res_dir / "seed_lookup.json", None),
+        ("naive_prefix_miner", base_res_dir / "naive_prefix_miner.json", None),
+        ("conditioned_prefix_miner", base_res_dir / "conditioned_prefix_miner.json", vocab),
+        ("conditioned_corpus_miner", base_res_dir / "conditioned_corpus_miner.json", vocab),
+        ("agent_qwen3_8b_full", agent_path, vocab),
+        ("agent_always_accept", runs / "agent_always_accept" / "resource.json", vocab),
+        ("agent_qwen3_8b_no_corpus", runs / "agent_qwen3_no_corpus" / "resource.json", vocab),
+        ("agent_qwen3_8b_no_validation", runs / "agent_qwen3_no_validation" / "resource.json", vocab),
+        ("agent_qwen3_8b_no_persistence", runs / "agent_qwen3_no_persistence" / "resource.json", vocab),
     ]
+    if not base_res_dir.exists():
+        parser.error(f"{base_res_dir} not found. Run scripts/run_baselines.py first.")
+    frozen_systems: list[tuple[str, ResourceSnapshot, dict | None]] = []
+    for name, path, attested in candidates:
+        if path.exists():
+            frozen_systems.append((name, _load_resource(path), attested))
+        else:
+            print(f"Skipping {name}: {path} not found (see README, Reproduce Experiments).", flush=True)
 
     full_reports: list[EvalReport] = []
     slice_reports: list[EvalReport] = []
@@ -238,7 +235,9 @@ def main() -> None:
 
     # paired bootstrap comparisons on test_full and test_common_slice
     paired: dict[str, dict] = {}
-    for base in ["seed_lookup", "naive_prefix_miner", "conditioned_prefix_miner", "conditioned_corpus_miner"]:
+    for base in ["seed_lookup", "naive_prefix_miner", "conditioned_prefix_miner", "conditioned_corpus_miner", "agent_always_accept"]:
+        if base not in full_preds_map:
+            continue
         paired[f"agent_vs_{base}_test_full"] = paired_sentence_bootstrap(
             test_nouns, full_preds_map[base], full_preds_map["agent_qwen3_8b_full"]
         )
@@ -259,13 +258,14 @@ def main() -> None:
     )
     (out_dir / "summary.md").write_text(summary_md, encoding="utf-8")
 
-    # copy compact metrics snapshot into examples/final_test_v1
-    ex_dir = REPO_ROOT / "examples" / "final_test_v1"
-    (ex_dir / "reports").mkdir(parents=True, exist_ok=True)
-    for fname in ("summary.md", "test_manifest.json", "paired_comparisons.json"):
-        shutil.copy2(out_dir / fname, ex_dir / fname)
-    for rfile in (out_dir / "reports").glob("*.json"):
-        shutil.copy2(rfile, ex_dir / "reports" / rfile.name)
+    # copy compact metrics snapshot into examples/final_test_v1 only on request
+    if args.update_examples:
+        ex_dir = REPO_ROOT / "examples" / "final_test_v1"
+        (ex_dir / "reports").mkdir(parents=True, exist_ok=True)
+        for fname in ("summary.md", "test_manifest.json", "paired_comparisons.json"):
+            shutil.copy2(out_dir / fname, ex_dir / fname)
+        for rfile in (out_dir / "reports").glob("*.json"):
+            shutil.copy2(rfile, ex_dir / "reports" / rfile.name)
 
     print("\n" + summary_md)
 

@@ -41,7 +41,7 @@ Standard open-ended ReAct loops stalled on `qwen3:8b`: `v1` saved 0 rules across
 
 ## Quickstart
 
-Requires Python 3.11+. One command creates `.venv`, fetches pinned UD Irish IDT `train` and `dev` splits with checksum checks, runs all 22 tests, and starts the offline web workbench at `http://127.0.0.1:8765`:
+Requires Python 3.11+. One command creates `.venv`, fetches pinned UD Irish IDT `train` and `dev` splits with checksum checks, runs all 23 tests, and starts the offline web workbench at `http://127.0.0.1:8765`:
 
 ```sh
 sh run.sh
@@ -71,15 +71,33 @@ Start the MCP tool server over `stdio`:
 
 ## Reproduce Experiments
 
-Local `qwen3:8b` runs use Ollama at `$0` API cost. Put an optional OpenAI key in `.env` (see `.env.example`) only if running the `gpt-5.4` comparison:
+These commands run offline from a fresh clone (after `sh run.sh` has created `.venv` and fetched the data), without Ollama or an API key:
 
 ```sh
 .venv/bin/python scripts/audit_data.py
-.venv/bin/python scripts/run_baselines.py --out runs/baselines_v2 --ollama-models qwen3:8b --few-shot
-.venv/bin/python scripts/run_agent.py --out runs/agent_qwen3_graph_full --model qwen3:8b --mode full --max-steps 20
-.venv/bin/python scripts/run_agent.py --out runs/agent_via_api --model qwen3:8b --via-api http://127.0.0.1:8765
-.venv/bin/python scripts/run_final_test.py --out runs/final_test_v1 --skip-llms
+.venv/bin/python scripts/run_baselines.py
+.venv/bin/python scripts/run_agent.py --provider always_accept --out runs/agent_always_accept
+.venv/bin/python scripts/run_final_test.py --skip-llms
 .venv/bin/python scripts/export_errors.py
+```
+
+Results go to `runs/`. `run_final_test.py` uses the committed `examples/agent_qwen3/resource.json` when there is no local agent run, skips systems that have not been run, and changes `examples/final_test_v1/` only with `--update-examples`.
+
+Local `qwen3:8b` runs use Ollama at `$0` API cost. Put an optional OpenAI key in `.env` (see `.env.example`) only if running the `gpt-5.4` comparison:
+
+```sh
+.venv/bin/python scripts/run_baselines.py --ollama-models qwen3:8b --few-shot
+.venv/bin/python scripts/run_agent.py --out runs/agent_qwen3_graph_full --mode full --max-steps 20
+.venv/bin/python scripts/run_agent.py --out runs/agent_qwen3_no_corpus --mode no_corpus_track --max-steps 20
+.venv/bin/python scripts/run_agent.py --out runs/agent_qwen3_no_validation --mode no_validation --max-steps 20
+.venv/bin/python scripts/run_agent.py --out runs/agent_qwen3_no_persistence --mode no_persistence --max-steps 20
+.venv/bin/python scripts/run_agent.py --out runs/agent_via_api --via-api http://127.0.0.1:8765
+```
+
+Figures need matplotlib and overwrite `docs/figures/`:
+
+```sh
+.venv/bin/pip install "matplotlib>=3.8,<4.0"
 .venv/bin/python scripts/generate_figures.py
 ```
 
@@ -88,11 +106,11 @@ Local `qwen3:8b` runs use Ollama at `$0` API cost. Put an optional OpenAI key in
 ```text
 configs/       pinned low-resource protocol (protocol_v1.json)
 docs/          DATA_AUDIT.md, EXPERIMENTS.md, ERROR_REVIEW.md, RELATED_WORK.md, and figures/
-examples/      offline agent replay snapshot, 50 error cases, held-out test reports
+examples/      offline agent replay snapshot, 50 error cases, held-out test reports, no-LLM control
 notebooks/     01_irish_ud_exploration.ipynb
 scripts/       audit, baselines, agent runner, final test, error export, figure plotter
 src/           irish_agent package (agent, tools, store, morphology, providers, FastAPI, MCP)
-tests/         22 unit and integration tests (split isolation, rules, tools, servers)
+tests/         23 unit and integration tests (split isolation, rules, tools, servers)
 ```
 
 ## Credits

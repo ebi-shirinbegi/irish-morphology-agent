@@ -6,8 +6,9 @@ import json
 from pathlib import Path
 
 from irish_agent.agent import AgentConfig, MorphologyFieldworkAgent
-from irish_agent.data import DatasetBundle
-from irish_agent.providers import LLMResponse
+from irish_agent.data import REPO_ROOT, DatasetBundle
+from irish_agent.providers import AlwaysAcceptProvider, LLMResponse
+from irish_agent.schemas import ResourceSnapshot
 from irish_agent.store import ResourceStore
 from irish_agent.tools import FieldworkToolkit
 
@@ -65,3 +66,17 @@ def test_three_stage_agent_runs_all_stages_and_persists(tmp_path: Path):
     assert summary["invalid_calls"] == 0
     assert len(store.read_traces()) >= 10
     assert store.load_checkpoint() is not None
+
+
+def test_always_accept_control_finds_the_same_rewrites_as_qwen3(tmp_path: Path):
+    store = ResourceStore(tmp_path / "control")
+    toolkit = FieldworkToolkit(DatasetBundle(), store)
+    MorphologyFieldworkAgent(AlwaysAcceptProvider(), toolkit, store, run_id="control").run()
+
+    snapshot = REPO_ROOT / "examples" / "agent_qwen3" / "resource.json"
+    qwen3 = ResourceSnapshot.model_validate_json(snapshot.read_text(encoding="utf-8"))
+
+    def rewrites(resource: ResourceSnapshot) -> set[tuple[str, str, str]]:
+        return {(r.kind, r.old, r.new) for r in resource.active_rules()}
+
+    assert rewrites(store.resource) == rewrites(qwen3)

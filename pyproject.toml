@@ -21,6 +21,9 @@ dependencies = [
 dev = [
     "pytest>=8.0,<10.0",
 ]
+figures = [
+    "matplotlib>=3.8,<4.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
