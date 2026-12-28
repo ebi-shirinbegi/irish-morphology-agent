@@ -1,6 +1,6 @@
 # Qualitative Error Review (50 Stratified Dev Errors)
 
-Source predictions: `runs/agent_qwen3_graph_full/predictions/agent_qwen3_8b_full_dev_full.json` (total dev errors: 564 / 2640).
+Source predictions: `runs/agent_qwen3_graph_full/predictions/agent_qwen3_8b_full_dev_full.json` (total dev errors: 568 / 2640; 4 repeated forms deduplicated during export).
 
 Dictionary Check: 20 rows checked against Ó Dónaill's *Foclóir Gaeilge-Béarla* on teanglann.ie; `-` means not checked.
 
