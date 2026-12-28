@@ -217,26 +217,27 @@ def make_test_comparison_figure() -> None:
     rep = root / "examples" / "final_test_v1" / "reports"
 
     full_specs = [
-        ("Identity baseline", "identity_test_full.json", light_gray),
-        ("Seed lookup", "seed_lookup_test_full.json", light_gray),
-        ("Naive prefix miner", "naive_prefix_miner_test_full.json", slate),
-        ("Agent (no corpus)", "agent_qwen3_8b_no_corpus_test_full.json", amber),
-        ("Cond. prefix miner", "conditioned_prefix_miner_test_full.json", slate),
-        ("Cond. corpus miner", "conditioned_corpus_miner_test_full.json", teal),
-        ("Agent qwen3:8b (full)", "agent_qwen3_8b_full_test_full.json", moss),
+        ("Identity baseline", rep / "identity_test_full.json", light_gray),
+        ("Seed lookup", rep / "seed_lookup_test_full.json", light_gray),
+        ("Naive prefix miner", rep / "naive_prefix_miner_test_full.json", slate),
+        ("Agent (no corpus)", rep / "agent_qwen3_8b_no_corpus_test_full.json", amber),
+        ("Cond. prefix miner", rep / "conditioned_prefix_miner_test_full.json", slate),
+        ("Cond. corpus miner", rep / "conditioned_corpus_miner_test_full.json", teal),
+        ("Control (no LLM)", root / "examples" / "always_accept_control" / "agent_always_accept_test_full.json", "#5c7a67"),
+        ("Agent qwen3:8b (full)", rep / "agent_qwen3_8b_full_test_full.json", moss),
     ]
 
     slice_specs = [
-        ("Seed lookup", "seed_lookup_test_common_slice.json", light_gray),
-        ("Direct qwen3:8b (0-shot)", "direct_qwen3_8b_zero_shot_test_common_slice.json", crimson),
-        ("Naive prefix miner", "naive_prefix_miner_test_common_slice.json", slate),
-        ("Cond. prefix miner", "conditioned_prefix_miner_test_common_slice.json", slate),
-        ("Cond. corpus miner", "conditioned_corpus_miner_test_common_slice.json", teal),
-        ("Agent qwen3:8b (full)", "agent_qwen3_8b_full_test_common_slice.json", moss),
-        ("Direct gpt-5.4 (0-shot)", "direct_gpt-5.4_zero_shot_test_common_slice.json", "#1d4ed8"),
+        ("Seed lookup", rep / "seed_lookup_test_common_slice.json", light_gray),
+        ("Direct qwen3:8b (0-shot)", rep / "direct_qwen3_8b_zero_shot_test_common_slice.json", crimson),
+        ("Naive prefix miner", rep / "naive_prefix_miner_test_common_slice.json", slate),
+        ("Cond. prefix miner", rep / "conditioned_prefix_miner_test_common_slice.json", slate),
+        ("Cond. corpus miner", rep / "conditioned_corpus_miner_test_common_slice.json", teal),
+        ("Agent qwen3:8b (full)", rep / "agent_qwen3_8b_full_test_common_slice.json", moss),
+        ("Direct gpt-5.4 (0-shot)", rep / "direct_gpt-5.4_zero_shot_test_common_slice.json", "#1d4ed8"),
     ]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.4, 3.0))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.4, 3.2))
 
     for ax, specs, title in [
         (ax1, full_specs, "(a) Frozen Held-Out Full Test (n = 2,603)"),
@@ -245,8 +246,8 @@ def make_test_comparison_figure() -> None:
         names = [s[0] for s in specs]
         colors = [s[2] for s in specs]
         accs, err_lo, err_hi = [], [], []
-        for _, fname, _ in specs:
-            d = _load_json(rep / fname)
+        for _, fpath, _ in specs:
+            d = _load_json(fpath)
             p = d["token_accuracy"] * 100.0
             ci = d["bootstrap_ci_95"]
             accs.append(p)
