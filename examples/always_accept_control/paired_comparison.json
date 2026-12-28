@@ -1,0 +1,14 @@
+{
+  "agent_vs_agent_always_accept_test_full": {
+    "acc_a": 0.8252,
+    "acc_b": 0.826,
+    "delta": 0.0008,
+    "delta_ci_95": [
+      -0.0023,
+      0.0038
+    ],
+    "p_value_bootstrap": 0.778,
+    "b_fixes_a": 10,
+    "b_breaks_a": 8
+  }
+}

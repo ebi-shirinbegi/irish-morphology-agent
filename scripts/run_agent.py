@@ -15,7 +15,7 @@ from irish_agent.evaluation import (
     paired_sentence_bootstrap,
 )
 from irish_agent.http_client import HttpFieldworkClient
-from irish_agent.providers import OllamaProvider, OpenAIProvider
+from irish_agent.providers import AlwaysAcceptProvider, OllamaProvider, OpenAIProvider
 from irish_agent.schemas import PredictionTrace, ResourceSnapshot
 from irish_agent.store import ResourceStore
 from irish_agent.tools import FieldworkToolkit
@@ -35,7 +35,12 @@ def _save_json(path: Path, obj: object) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True, help="Output run directory (must be fresh or resumable)")
-    parser.add_argument("--provider", choices=["ollama", "openai"], default="ollama")
+    parser.add_argument(
+        "--provider",
+        choices=["ollama", "openai", "always_accept"],
+        default="ollama",
+        help="always_accept is a no-LLM control that proposes every candidate unchanged",
+    )
     parser.add_argument("--model", type=str, default="qwen3:8b")
     parser.add_argument("--think", action="store_true", help="Enable Qwen3 thinking mode")
     parser.add_argument(
@@ -60,6 +65,8 @@ def main() -> None:
         help="Optional baseline run directory for paired bootstrap comparisons",
     )
     args = parser.parse_args()
+    if args.provider == "always_accept":
+        args.model = AlwaysAcceptProvider.model
 
     out_dir: Path = args.out
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -98,6 +105,8 @@ def main() -> None:
             num_predict=256,
             cache_dir=cache_dir,
         )
+    elif args.provider == "always_accept":
+        provider = AlwaysAcceptProvider()
     else:
         provider = OpenAIProvider(
             model=args.model,

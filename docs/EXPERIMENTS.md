@@ -98,6 +98,22 @@ Paired sentence-level bootstrap on `test_common_slice`:
 | `v6` (`agent_qwen3_v6`) | Stronger duplicate guard + unsupervised raw-corpus prefix scan | 26 | 14 / 12 | 71.2% | 69.3% | Raw regex string leaked onto consonant rules (`gh`, `ts`) |
 | **Final (`agent_qwen3_graph_full`)** | **3-stage stateful graph agent + constrained `vowel_only` boolean + 1-retry self-correction** | **38** | **31 / 6** | **78.5%** | **75.6%** | **Zero invalid calls, 0 seed regressions, beat every baseline (`p < 0.001`)** |
 
+### No-LLM Control (`always_accept`)
+
+This control was added after the held-out test had been evaluated, and nothing was tuned on it. It runs the same three stages, tools and validator, but replaces `qwen3:8b` with a provider that proposes every mined candidate unchanged. Rule flags fall back to the agent's defaults, and a rejected candidate is never revised.
+
+| System | Dev Full | Test Full (95% CI) | Active Rules |
+| --- | ---: | --- | ---: |
+| `conditioned_corpus_miner` | 75.3% | 79.7% (2075/2603) [77.8, 81.6] | 26 |
+| `agent_always_accept` (no LLM) | 79.1% | 82.5% (2148/2603) [80.7, 84.3] | 31 |
+| `agent_qwen3:8b` (full) | 78.5% | 82.6% (2150/2603) [80.7, 84.4] | 31 |
+
+- Both runs keep the same 31 rewrites. They differ only in flags (priority, minimum stem length, vowel guard, corpus guard) on 7 rules.
+- Paired sentence bootstrap on test, `agent_qwen3:8b` vs `agent_always_accept`: +0.1 pts, 95% CI `[-0.2, +0.4]`, `p = 0.78` (10 fixes, 8 breaks).
+- In the saved `qwen3:8b` trace, the model rejected one candidate (`ir -> r`) and proposed all the others.
+
+In this pipeline the gain over `conditioned_corpus_miner` therefore comes from candidate mining, the corpus scan and the validator. We found no measurable contribution from the model's accept/reject decisions. Artifacts: `examples/always_accept_control/`.
+
 ## 4. Morphological Category Breakdown on Held-Out Test (`test_full`, `n = 2,603`)
 
 | Diagnostic Category | Count | `naive_prefix_miner` | `conditioned_corpus_miner` | `agent_qwen3:8b` (full) |

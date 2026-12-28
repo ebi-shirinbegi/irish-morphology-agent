@@ -1,0 +1,16 @@
+{
+  "run_id": "agent_always_accept",
+  "model": "always_accept",
+  "prompt_version": "graph_fieldwork_v1",
+  "steps_completed": 39,
+  "stop_reason": "completed_all_stages",
+  "resource_version": 36,
+  "active_rules_count": 31,
+  "rejected_rules_count": 4,
+  "accepted_updates": 31,
+  "invalid_calls": 0,
+  "wall_seconds": 0.22,
+  "total_input_tokens": 0,
+  "total_output_tokens": 0,
+  "total_cost_usd": 0.0
+}

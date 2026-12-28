@@ -187,6 +187,46 @@ class OllamaProvider:
         )
 
 
+class AlwaysAcceptProvider:
+    """No-LLM control: proposes every mined candidate unchanged and never judges it.
+
+    Rule flags are left to the agent's defaults. If the validator rejects a proposal, the
+    control gives up on that candidate, because it has no way to revise it.
+    """
+
+    model = "always_accept"
+
+    def chat(
+        self,
+        messages: list[dict[str, Any]],
+        *,
+        json_mode: bool = True,
+        tools: list[dict[str, Any]] | None = None,
+        num_predict: int | None = None,
+    ) -> LLMResponse:
+        candidate = json.loads(messages[1]["content"])["candidate"]
+        if len(messages) > 2:  # validator feedback is present, so this is a retry
+            decision = {"action": "reject", "rationale": "Control does not revise rules."}
+        else:
+            decision = {
+                "action": "propose",
+                "old": candidate["old"],
+                "new": candidate["new"],
+                "rationale": "Accepted without judgement (no-LLM control).",
+            }
+        return LLMResponse(
+            content=json.dumps(decision, ensure_ascii=False),
+            parsed_json=decision,
+            tool_calls=[],
+            latency_seconds=0.0,
+            input_tokens=0,
+            output_tokens=0,
+            estimated_cost_usd=0.0,
+            cache_hit=False,
+            raw_model=self.model,
+        )
+
+
 def _load_dotenv() -> None:
     # load local .env file from repo root if present
     env_path = Path(__file__).resolve().parents[2] / ".env"
